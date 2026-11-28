@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Security &amp; Trust — ReadCheck for Confluence Cloud</title>
+    <meta name="description" content="Security architecture, Runs on Atlassian compliance, zero external egress, Forge SQL storage model, and minimal Confluence scopes for ReadCheck.">
+    <link rel="stylesheet" href="readcheck.css">
+    <link rel="icon" href="readcheck-icon.png">
+    <link rel="apple-touch-icon" href="readcheck-icon.png">
+    <link rel="canonical" href="https://mmcapitals.com/readcheck/security.html">
+    <link rel="stylesheet" href="../app-structure.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="brand" href="./" aria-label="ReadCheck home">
+                <img src="readcheck-icon.png" alt="" width="30" height="30">
+                <span>ReadCheck</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="../">All apps</a>
+                <a href="./">Support</a>
+                <a href="docs.html">Docs</a>
+                <a href="security.html" aria-current="page">Security</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap" id="main-content">
+        <h1>Security &amp; Trust Architecture</h1>
+        <p class="updated">Last updated: November 28, 2026</p>
+
+        <div class="callout callout-success">
+            <strong>100% Runs on Atlassian — zero external data egress</strong>
+            <p>
+                ReadCheck declares <strong>no</strong> <code>permissions.external.fetch</code> domains in its Forge
+                manifest. All application compute runs inside Atlassian Forge Functions, and all data stays exclusively
+                in Atlassian-managed Forge SQL and Forge KVS inside your Atlassian Cloud environment.
+            </p>
+        </div>
+
+        <h2>1. Architecture overview</h2>
+        <ul>
+            <li><strong>Compute:</strong> Atlassian Forge Functions (Node.js 24 LTS) — no vendor-operated servers, containers, or external cloud infrastructure.</li>
+            <li><strong>UI:</strong> Native UI Kit 2 (<code>@forge/react</code>) for the page byline badge &amp; modal; sandboxed Forge Custom UI for the Global Hub and Space Compliance dashboards.</li>
+            <li><strong>Storage:</strong> Per-installation Atlassian Forge SQL (relational compliance tables) and short-lived Forge KVS (TTL-bounded caches and batch cursors).</li>
+            <li><strong>Network egress:</strong> None. ReadCheck communicates solely with Atlassian's Confluence Cloud REST APIs and Forge storage APIs. No third-party analytics, email, or error-tracking services are integrated.</li>
+            <li><strong>Data residency:</strong> Inherits Atlassian Forge storage residency configured for your Confluence Cloud site.</li>
+        </ul>
+
+        <h2>2. Data stored inside Atlassian Cloud</h2>
+        <h3>Persistent relational tables (Forge SQL, per installation)</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Table</th>
+                        <th>Purpose</th>
+                        <th>Fields stored</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>page_policies</code></td>
+                        <td>Tracks configured Confluence policy pages.</td>
+                        <td><code>page_id</code>, <code>space_id</code>, <code>space_key</code>, <code>page_title</code>, <code>enabled</code>, <code>required_version</code>, <code>reconfirm_on_update</code>, <code>due_date</code>, <code>created_by</code>, timestamps.</td>
+                    </tr>
+                    <tr>
+                        <td><code>policy_targets</code></td>
+                        <td>Maps assigned Confluence users and groups.</td>
+                        <td><code>page_id</code>, <code>target_type</code> (<code>user</code>/<code>group</code>), <code>target_id</code>, <code>target_name</code>, timestamp.</td>
+                    </tr>
+                    <tr>
+                        <td><code>read_confirmations</code></td>
+                        <td>Immutable, append-only record of every version sign-off.</td>
+                        <td><code>page_id</code>, <code>page_version</code>, <code>account_id</code>, <code>user_display_name</code> (at confirmation time), <code>confirmed_at</code> (UTC).</td>
+                    </tr>
+                    <tr>
+                        <td><code>audit_events</code></td>
+                        <td>Immutable, append-only compliance event trail.</td>
+                        <td><code>page_id</code>, <code>event_type</code>, <code>actor_account_id</code>, <code>page_version</code>, <code>metadata_json</code>, <code>created_at</code> (UTC).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Ephemeral operational state (Forge KVS, automatic TTL)</h3>
+        <ul>
+            <li><code>summary-&lt;pageId&gt;</code> (TTL: 15 minutes) — Cached confirmation counts for fast byline rendering.</li>
+            <li><code>viewed-&lt;pageId&gt;-&lt;accountId&gt;</code> (TTL: 7 days) — Last rendered page version for stale-view protection before confirming.</li>
+            <li><code>bulk-run-&lt;runId&gt;</code> (TTL: 60 minutes) — Server-side batch cursor during Bulk Enable Policies.</li>
+            <li><code>history-run-&lt;runId&gt;</code> (TTL: 30 minutes) — Server-side pagination and access-check state during large history/audit exports.</li>
+        </ul>
+        <p><strong>Never stored:</strong> Page body content, attachments, comments, email addresses, passwords, session tokens, or IP addresses.</p>
+
+        <h2>3. Minimal Confluence permission scopes</h2>
+        <p>ReadCheck requests only read-only Confluence scopes plus app-scoped Forge storage (zero Confluence write scopes):</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scope</th>
+                        <th>Why it is required</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>storage:app</code></td>
+                        <td>Read and write policies, confirmations, audit events (Forge SQL), and short-lived operational cache/batch state (Forge KVS).</td>
+                    </tr>
+                    <tr>
+                        <td><code>read:page:confluence</code></td>
+                        <td>Read page title, version number, status, and user edit operations to enforce permissions and detect updates.</td>
+                    </tr>
+                    <tr>
+                        <td><code>read:hierarchical-content:confluence</code></td>
+                        <td>Traverse child pages and folders when applying policies to a page tree.</td>
+                    </tr>
+                    <tr>
+                        <td><code>read:space:confluence</code></td>
+                        <td>List spaces, resolve space keys/names, and verify space edit or space-admin permissions.</td>
+                    </tr>
+                    <tr>
+                        <td><code>read:content-details:confluence</code></td>
+                        <td>Read page version metadata and allowed user operations for per-page permission checks.</td>
+                    </tr>
+                    <tr>
+                        <td><code>read:content.metadata:confluence</code></td>
+                        <td>Read Confluence content metadata during API v2 lookups and page-updated trigger handling.</td>
+                    </tr>
+                    <tr>
+                        <td><code>read:group:confluence</code></td>
+                        <td>Search Confluence groups in the assignment picker and paginate group memberships dynamically.</td>
+                    </tr>
+                    <tr>
+                        <td><code>read:user:confluence</code></td>
+                        <td>Search Confluence users in the assignment picker and resolve display names and active account status.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>4. Application security controls</h2>
+        <ul>
+            <li><strong>Parameterized SQL only:</strong> Every Forge SQL query uses bound parameters (<code>?</code>) with zero string interpolation.</li>
+            <li><strong>Per-page backend authorization:</strong> Confluence permissions are verified on the backend via <code>api.asUser()</code> on every resolver; restricted page titles never leak.</li>
+            <li><strong>Backend license guard:</strong> Active Marketplace licensing is verified server-side on every resolver (fail-closed in production).</li>
+            <li><strong>Immutable compliance records:</strong> Historical rows in <code>read_confirmations</code> and <code>audit_events</code> are never overwritten or deleted during normal operation.</li>
+            <li><strong>CSV formula-injection protection:</strong> Exported text cells starting with spreadsheet formula triggers (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, carriage return) are neutralized before download.</li>
+            <li><strong>Safe error handling:</strong> Resolvers return structured error codes without exposing raw SQL errors or stack traces.</li>
+        </ul>
+
+        <h2>5. Vulnerability disclosure</h2>
+        <p>
+            Please report suspected security issues responsibly to
+            <a href="mailto:support@mmcapitals.com?subject=ReadCheck%20security">support@mmcapitals.com</a>. We
+            acknowledge security reports within <strong>1 business day</strong> and prioritize fixes by severity.
+        </p>
+    </main>
+
+    <footer>
+        <div class="wrap app-footer">
+            <nav aria-label="Footer navigation">
+                <a href="../">All apps</a>
+                <a href="./">Support</a>
+                <a href="docs.html">Docs</a>
+                <a href="security.html">Security</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+            <a class="footer-contact" href="mailto:support@mmcapitals.com?subject=ReadCheck%20support">support@mmcapitals.com</a>
+            <p>© 2026 Mohamed Makled</p>
+        </div>
+    </footer>
+</body>
+</html>

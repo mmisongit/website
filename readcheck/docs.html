@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Documentation — ReadCheck for Confluence Cloud</title>
+    <meta name="description" content="Complete user and administrator guide for ReadCheck — Read Confirmations &amp; Policy Sign-Off for Confluence Cloud.">
+    <link rel="stylesheet" href="readcheck.css">
+    <link rel="icon" href="readcheck-icon.png">
+    <link rel="apple-touch-icon" href="readcheck-icon.png">
+    <link rel="canonical" href="https://mmcapitals.com/readcheck/docs.html">
+    <link rel="stylesheet" href="../app-structure.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="brand" href="./" aria-label="ReadCheck home">
+                <img src="readcheck-icon.png" alt="" width="30" height="30">
+                <span>ReadCheck</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="../">All apps</a>
+                <a href="./">Support</a>
+                <a href="docs.html" aria-current="page">Docs</a>
+                <a href="security.html">Security</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap support-page" id="main-content">
+        <div class="page-intro">
+            <h1>ReadCheck documentation</h1>
+            <p>Step-by-step guide to page policies, automatic re-confirmation, employee inboxes, bulk assignment, and ISO 27001 / SOC 2 CSV audit exports.</p>
+        </div>
+
+        <nav class="support-toc" aria-label="On this page">
+            <a href="#byline">Byline &amp; confirm</a>
+            <a href="#reconfirm">Auto re-confirm</a>
+            <a href="#dashboards">Dashboards &amp; bulk</a>
+            <a href="#csv-exports">CSV exports</a>
+            <a href="#permissions">Permissions</a>
+        </nav>
+
+        <section class="support-section" id="byline" aria-labelledby="byline-title">
+            <h2 id="byline-title">1. Page byline badge &amp; modal</h2>
+            <p>Every Confluence page displays a live status badge right below the page title:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Badge state</th>
+                            <th>When it appears</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>ReadCheck</code></td>
+                            <td>Page is not currently tracked (editors can click to enable a policy).</td>
+                        </tr>
+                        <tr>
+                            <td><code>Confirm Read</code></td>
+                            <td>You are assigned to this policy and have not confirmed the required version yet.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Overdue: Confirm Read</code></td>
+                            <td>The policy due date has passed and your confirmation is still open.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Confirmed (vN)</code></td>
+                            <td>You have confirmed the current required version <code>vN</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>ReadCheck: X/Y</code></td>
+                            <td>You are not assigned yourself, but can edit the page and see live completion progress.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Inside the modal</h3>
+            <ul>
+                <li><strong>Confirm tab:</strong> Shows page version, required version, optional due date, and the <strong>"I have read and understood this page (vN)"</strong> button. Confirmations are idempotent and recorded with an exact UTC timestamp.</li>
+                <li><strong>Status tab (page editors):</strong> Progress bar, pending/overdue counts, and a sortable table of all resolved assignees (expanded dynamically from Confluence groups and individual users).</li>
+                <li><strong>Settings tab (page editors):</strong> Enable or disable tracking, search and assign Confluence groups/users, set an optional due date, toggle automatic re-confirmation on edits, or apply the same settings to all descendant child pages in one click.</li>
+            </ul>
+        </section>
+
+        <section class="support-section" id="reconfirm" aria-labelledby="reconfirm-title">
+            <h2 id="reconfirm-title">2. Automatic re-confirmation on page updates</h2>
+            <p>
+                When <strong>Require re-confirmation when page is updated</strong> is enabled (on by default),
+                publishing a new Confluence page version automatically increments <code>required_version</code> and
+                appends a <code>VERSION_BUMPED</code> record to the immutable audit trail.
+            </p>
+            <ul>
+                <li>Users who confirmed an earlier version move to <code>NEEDS_RECONFIRMATION</code> (or <code>OVERDUE</code> if the due date has passed).</li>
+                <li>All prior-version confirmations remain permanently preserved in Forge SQL and exportable in the Confirmation History CSV.</li>
+            </ul>
+        </section>
+
+        <section class="support-section" id="dashboards" aria-labelledby="dashboards-title">
+            <h2 id="dashboards-title">3. Dashboards &amp; bulk policy assignment</h2>
+
+            <h3>My Pending Reads (Global Hub)</h3>
+            <p>
+                Every user can open <strong>Apps &rarr; ReadCheck</strong> to view their personal inbox: a KPI strip
+                (<strong>Pending</strong>, <strong>Overdue</strong>, <strong>Completed</strong>) and an ordered list
+                of every active policy assigned directly or through any of their Confluence groups, with 1-click links
+                to each page.
+            </p>
+
+            <h3>Compliance Overview (Global Hub)</h3>
+            <p>
+                Policy owners see a site-wide KPI strip (Tracked Policies, Overall Completion %, Overdue Confirmations),
+                filters by Space, Status (All / Incomplete / Overdue / Complete), and title search. Expanding any row
+                shows per-user statuses and timestamps.
+            </p>
+
+            <h3>Space Compliance &amp; Bulk Enable Policies (Space Page)</h3>
+            <p>
+                Open <strong>ReadCheck</strong> in any Space sidebar to view compliance scoped to that space and click
+                <strong>Bulk enable policies</strong> to configure up to 1,000 pages in one run:
+            </p>
+            <ol>
+                <li>Pick the scope: <strong>Entire Space</strong> or a <strong>Parent Page + All Child Pages</strong> (including pages nested inside Confluence folders).</li>
+                <li>Verify the live preview count (for example, <em>"Will configure 24 pages"</em>).</li>
+                <li>Select target groups/users, optional due date, and auto-reconfirm toggle, then click Apply.</li>
+            </ol>
+            <p>
+                ReadCheck applies pages in server-side batches, verifies edit permission per page, skips restricted or
+                trashed pages safely, and records a single <code>BULK_ASSIGNED</code> audit summary.
+            </p>
+        </section>
+
+        <section class="support-section" id="csv-exports" aria-labelledby="csv-exports-title">
+            <h2 id="csv-exports-title">4. Auditor CSV exports</h2>
+            <p>
+                All exports are generated client-side in RFC 4180 format with a UTF-8 BOM (for clean opening in Excel and
+                Google Sheets), UTC timestamps in the filename, and automatic CSV formula-injection protection.
+            </p>
+
+            <h3>Export CSV — Current compliance status</h3>
+            <p>
+                <code>Space Key</code>, <code>Page Title</code>, <code>Page ID</code>, <code>Required Version</code>,
+                <code>User Name</code>, <code>Account ID</code>, <code>Assignment Source</code>, <code>Status</code>
+                (<code>CONFIRMED</code>, <code>PENDING</code>, <code>OVERDUE</code>, <code>NEEDS_RECONFIRMATION</code>),
+                <code>Confirmed Version</code>, <code>Confirmed At (UTC)</code>, <code>Due Date</code>.
+            </p>
+
+            <h3>Export history — Complete confirmation history</h3>
+            <p>
+                Every stored confirmation across all historical page versions, including former assignees, deactivated
+                accounts, and disabled, archived, or deleted policies:
+            </p>
+            <p>
+                <code>Space Key</code>, <code>Page Title</code>, <code>Page ID</code>, <code>Page Status</code>,
+                <code>Confirmed Version</code>, <code>Current Required Version</code>, <code>User Name (at confirmation)</code>,
+                <code>Account ID</code>, <code>Confirmed At (UTC)</code>.
+            </p>
+
+            <h3>Export audit log — Chronological audit trail</h3>
+            <p>
+                Every append-only audit event (<code>POLICY_ENABLED</code>, <code>POLICY_UPDATED</code>,
+                <code>POLICY_DISABLED</code>, <code>VERSION_BUMPED</code>, <code>READ_CONFIRMED</code>,
+                <code>BULK_ASSIGNED</code>):
+            </p>
+            <p>
+                <code>Time (UTC)</code>, <code>Space Key</code>, <code>Page Title</code>, <code>Page ID</code>,
+                <code>Page Status</code>, <code>Event</code>, <code>Actor Account ID</code>,
+                <code>Actor Name (current)</code>, <code>Page Version</code>, <code>Details</code>,
+                <code>Metadata (JSON)</code>.
+            </p>
+        </section>
+
+        <section class="support-section" id="permissions" aria-labelledby="permissions-title">
+            <h2 id="permissions-title">5. Permissions &amp; access rules</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Required Confluence permission</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Confirm reading a page &amp; view <em>My Pending Reads</em></td>
+                            <td>Confluence <strong>View</strong> permission on the page + assigned directly or via group.</td>
+                        </tr>
+                        <tr>
+                            <td>Manage policies, view Status tab &amp; Compliance Overview, Export CSV, Bulk Enable</td>
+                            <td>Confluence <strong>Edit</strong> permission on each affected page (verified per page as the user).</td>
+                        </tr>
+                        <tr>
+                            <td>Export Confirmation History / Audit Log for archived pages</td>
+                            <td>Confluence <strong>Edit</strong> permission on the page or <strong>Space Admin</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>Export Confirmation History / Audit Log for trashed or unavailable pages</td>
+                            <td><strong>Space Admin</strong> only (deny-by-default whenever Confluence cannot confirm access).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap app-footer">
+            <nav aria-label="Footer navigation">
+                <a href="../">All apps</a>
+                <a href="./">Support</a>
+                <a href="docs.html">Docs</a>
+                <a href="security.html">Security</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+            <a class="footer-contact" href="mailto:support@mmcapitals.com?subject=ReadCheck%20support">support@mmcapitals.com</a>
+            <p>© 2026 Mohamed Makled</p>
+        </div>
+    </footer>
+</body>
+</html>
