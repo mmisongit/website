@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ReadCheck support — Read Confirmations for Confluence Cloud</title>
+    <meta name="description" content="ReadCheck adds mandatory read confirmations, automatic re-confirmation on page edits, and auditor-ready CSV trails to Confluence Cloud. 100% Runs on Atlassian.">
+    <link rel="stylesheet" href="readcheck.css">
+    <link rel="icon" href="readcheck-icon.png">
+    <link rel="apple-touch-icon" href="readcheck-icon.png">
+    <link rel="canonical" href="https://mmcapitals.com/readcheck/">
+    <link rel="stylesheet" href="../app-structure.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="brand" href="./" aria-label="ReadCheck home">
+                <img src="readcheck-icon.png" alt="" width="30" height="30">
+                <span>ReadCheck</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="../">All apps</a>
+                <a href="./" aria-current="page">Support</a>
+                <a href="docs.html">Docs</a>
+                <a href="security.html">Security</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap support-page" id="main-content">
+        <div class="page-intro">
+            <h1>ReadCheck support</h1>
+            <p>
+                Audit-ready read confirmations and policy sign-off for Atlassian Confluence Cloud. Prove who read which
+                exact version of your ISO 27001, SOC 2, GDPR, HR, and SOP pages — and when. Built 100% on Atlassian
+                Forge (<strong>Runs on Atlassian</strong>) with zero external data egress.
+            </p>
+        </div>
+
+        <nav class="support-toc" aria-label="On this page">
+            <a href="#getting-started">Getting started</a>
+            <a href="#purchases">Pricing &amp; licensing</a>
+            <a href="#data-privacy">Data &amp; privacy</a>
+            <a href="#help">Help</a>
+        </nav>
+
+        <section class="support-section" id="getting-started" aria-labelledby="getting-started-title">
+            <h2 id="getting-started-title">Getting started</h2>
+            <ol>
+                <li>Install <strong>ReadCheck — Read Confirmations &amp; Policy Sign-Off</strong> from the Atlassian Marketplace on your Confluence Cloud site.</li>
+                <li>Open any policy page where you have Confluence edit permission and click <strong>ReadCheck</strong> in the page byline right below the page title.</li>
+                <li>In the <strong>Settings</strong> tab, enable read confirmations, assign Confluence <strong>Groups</strong> and/or <strong>Users</strong>, optionally pick a <strong>Due Date</strong>, and save (or apply to all child pages too).</li>
+                <li>Assigned readers see a highlighted <strong>Confirm Read</strong> badge on the page and in their personal <strong>Apps &rarr; ReadCheck &rarr; My Pending Reads</strong> inbox.</li>
+                <li>Track progress site-wide or per space, bulk-enable policies across entire spaces or page trees, and export current status, full confirmation history, or the chronological audit log as CSV in one click.</li>
+            </ol>
+            <p>For the full walkthrough of every screen, bulk assignment, and CSV column definitions, see the <a href="docs.html">Documentation &amp; User Guide</a>.</p>
+        </section>
+
+        <section class="support-section" id="purchases" aria-labelledby="purchases-title">
+            <h2 id="purchases-title">Pricing &amp; licensing</h2>
+            <h3>Paid via Atlassian Marketplace</h3>
+            <p>
+                ReadCheck is billed directly through the Atlassian Marketplace (<strong>Paid via Atlassian</strong>).
+                It is <strong>free for up to 10 Confluence users</strong> and uses seat-tiered monthly or annual pricing
+                above 10 users, including a free 30-day evaluation period.
+            </p>
+            <h3>Manage or cancel your subscription</h3>
+            <p>
+                Confluence administrators can manage seat tiers, billing details, renewals, and cancellations directly
+                in <strong>Atlassian Administration &rarr; Billing</strong>. ReadCheck verifies your active Marketplace
+                license on every backend request.
+            </p>
+        </section>
+
+        <section class="support-section" id="data-privacy" aria-labelledby="data-privacy-title">
+            <h2 id="data-privacy-title">Data &amp; privacy</h2>
+            <div class="callout callout-success">
+                <strong>100% Runs on Atlassian — zero external data egress</strong>
+                <p>
+                    All ReadCheck functions and relational compliance tables run exclusively on Atlassian Forge and
+                    Forge SQL inside your Atlassian Cloud environment. ReadCheck declares zero external fetch domains
+                    and uses no third-party servers, databases, or analytics SDKs.
+                </p>
+            </div>
+            <p>
+                ReadCheck never stores Confluence page body content, attachments, comments, or email addresses — only
+                the minimal page, group, user account, and UTC confirmation metadata needed for immutable audit trails.
+                Read the full <a href="security.html">Security &amp; Trust Architecture</a>,
+                <a href="privacy.html">Privacy Policy</a>, and <a href="terms.html">Terms of Service (EULA)</a>.
+            </p>
+        </section>
+
+        <section class="support-section" id="help" aria-labelledby="help-title">
+            <h2 id="help-title">Help &amp; troubleshooting</h2>
+
+            <h3>Why can't a user see a page in Compliance Overview?</h3>
+            <p>
+                ReadCheck enforces Confluence's native permissions on every call: the <strong>Compliance Overview</strong>
+                and <strong>Space Compliance</strong> dashboards only list tracked pages where the signed-in user has
+                Confluence <strong>Edit</strong> permission. Assigned readers without edit permission see their tasks in
+                <strong>My Pending Reads</strong>.
+            </p>
+
+            <h3>What happens when a policy page is edited?</h3>
+            <p>
+                When <strong>Require re-confirmation when page is updated</strong> is enabled, publishing a new page
+                version automatically bumps the required version and logs a <code>VERSION_BUMPED</code> audit event.
+                Users who confirmed an earlier version move to <code>NEEDS_RECONFIRMATION</code> while all historical
+                confirmations stay permanently intact and exportable via <strong>Export history</strong>.
+            </p>
+
+            <h3>What happens when an employee leaves or is deactivated?</h3>
+            <p>
+                Deactivated or deleted Confluence accounts are automatically excluded from active completion totals so
+                your compliance percentage stays accurate, while their past confirmations remain permanently preserved in
+                the <strong>Export history</strong> and <strong>Export audit log</strong> CSV exports.
+            </p>
+
+            <h3>Why did ReadCheck ask me to reload before confirming?</h3>
+            <p>
+                If a policy page was edited after you opened it, ReadCheck's stale-view guard asks you to reload the
+                page first so you always confirm the exact version you actually read.
+            </p>
+
+            <div class="contact-panel card">
+                <h3>Contact support</h3>
+                <p>
+                    Need setup help, want to report a bug, or have an InfoSec questionnaire? Email
+                    <a href="mailto:support@mmcapitals.com?subject=ReadCheck%20support">support@mmcapitals.com</a>.
+                    Target response time is <strong>1 business day</strong> (Monday–Friday, 09:00–17:00 CET/CEST).
+                </p>
+                <p>
+                    When reporting an issue, please include which screen you were using (Byline, Global Hub, Space Page,
+                    or CSV export), any error message shown, and the approximate UTC time. Do not include confidential
+                    policy content in support emails.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap app-footer">
+            <nav aria-label="Footer navigation">
+                <a href="../">All apps</a>
+                <a href="./">Support</a>
+                <a href="docs.html">Docs</a>
+                <a href="security.html">Security</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+            <a class="footer-contact" href="mailto:support@mmcapitals.com?subject=ReadCheck%20support">support@mmcapitals.com</a>
+            <p>© 2026 Mohamed Makled</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -36,6 +36,8 @@
 /patchlist/*  https://mmcapitals.com/patchlist/:splat  301
 /quella  https://mmcapitals.com/quella/  301
 /quella/*  https://mmcapitals.com/quella/:splat  301
+/readcheck  https://mmcapitals.com/readcheck/  301
+/readcheck/*  https://mmcapitals.com/readcheck/:splat  301
 /rerack  https://mmcapitals.com/rerack/  301
 /rerack/*  https://mmcapitals.com/rerack/:splat  301
 /stayfile  https://mmcapitals.com/stayfile/  301
