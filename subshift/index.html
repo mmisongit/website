@@ -35,8 +35,9 @@
             <p>
                 SubShift is a monday.com app for repeatable checklists. You save the steps of a process once, with
                 offsets and durations in business days. SubShift then creates them as subitems with the right dates,
-                skips weekends and your holidays, and moves the dates of later steps when one step slips. Every
-                date change shows a before/after preview first and can be undone in one click.
+                skipping your holidays and, if you turn it on, weekends. When one step slips, you pick its new date
+                in SubShift, check the before/after table of every later date it moves, and confirm. Nothing changes
+                before you confirm, and the last shift can be undone in one click.
             </p>
             <!-- PLACEHOLDER: install button (monday Partnership requirement). Needs the real install link from the
                  Developer Center Share tab. Do not publish until the link works (APP_PAGES.md, download badges).
@@ -54,7 +55,7 @@
         <section class="support-section" id="getting-started" aria-labelledby="getting-started-title">
             <h2 id="getting-started-title">Getting started</h2>
             <ol>
-                <li>Install SubShift in your monday.com account. SubShift is not listed in the monday.com apps marketplace yet; until it is, email us for the install link.</li>
+                <li>Install SubShift in your monday.com account. SubShift is not available in the monday.com apps marketplace yet; this page will link to it once it is.</li>
                 <li>Make sure the board's subitems have a Date or Timeline column. SubShift writes each subitem's due date (Date) or start and end (Timeline) there.</li>
                 <li>Add the <strong>SubShift Templates</strong> board view to your board and build a template: name the steps, choose which step each one starts after, and set offset and duration in business days. The preview shows the dates for a sample start date while you edit.</li>
                 <li>Open <strong>Board settings</strong> in the board view to choose the subitem date column, turn weekend skipping on or off and add company holidays.</li>
@@ -89,7 +90,7 @@
                 </p>
             </div>
             <p>
-                SubShift is set up to ask monday.com only for the permissions <code>boards:read</code> and
+                SubShift is planned to ask monday.com only for the permissions <code>boards:read</code> and
                 <code>boards:write</code>. It reads board columns, item and subitem names and dates, and writes
                 subitems and their dates. It does not read users, email addresses, updates or files. The
                 <a href="privacy.html">privacy policy</a> lists exactly what is stored and for how long.

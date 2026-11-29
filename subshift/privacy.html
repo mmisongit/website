@@ -54,16 +54,18 @@
         </p>
 
         <h2>2. Permissions SubShift requests</h2>
-        <p>SubShift is set up to request two monday.com permissions:</p>
+        <p>SubShift is planned to request only these two monday.com permissions. This page will be updated if the final app configuration differs.</p>
         <ul>
             <li><code>boards:read</code>: read board and subitem columns, item names and groups, item dates, and subitem names, dates and status labels on boards where you use SubShift.</li>
             <li><code>boards:write</code>: create subitems and write their dates and default status.</li>
         </ul>
         <p>
             SubShift does not look up users or teams, email addresses, updates, comments, files or workspaces.
-            As with every monday.com app, monday.com passes SubShift the signed-in user's ID, whether the user is a
-            viewer or guest, and the user's time zone offset. SubShift uses this only to show the app read-only to
-            viewers and guests and does not store it.
+            As with every monday.com app, monday.com passes the SubShift views the signed-in user's ID, whether the
+            user is a viewer or guest, and the user's time zone offset. SubShift uses the viewer and guest flags to
+            show the app read-only; the ID and time zone offset are received but not used. None of this is stored.
+            When an automation runs, the SubShift backend checks monday.com's signed token, which identifies the
+            account, user, board and item, and only acts within that scope.
         </p>
 
         <h2>3. Data SubShift stores</h2>
@@ -101,8 +103,9 @@
 
         <h2>6. Retention and deletion</h2>
         <ul>
-            <li>Templates and board settings are kept until you delete the template in the app.</li>
-            <li>Item links are kept and are replaced when you apply a template to the same item again. Undo snapshots are replaced by the next shift and cleared after an undo.</li>
+            <li>Board settings and templates are kept in one entry per board. Deleting a template in the app removes only that template; the board settings and the board's other templates stay.</li>
+            <li>Item links are kept and are replaced when you apply a template to the same item again.</li>
+            <li>Undo snapshots: after a completed shift, the next shift replaces the snapshot. If a shift was interrupted, the next shift adds to the existing snapshot so it keeps the oldest dates. A successful undo clears the snapshot.</li>
             <li>Subscription events are kept as a record of your plan.</li>
             <li>SubShift does not yet delete this data automatically when it is uninstalled. The data stays in monday.com's app storage, where only SubShift can read it. Automatic deletion after uninstall is in development; this page will say when it is in place.</li>
             <li>An account admin can ask for the account's SubShift data to be deleted by emailing <a href="mailto:support@mmcapitals.com?subject=SubShift%20data%20deletion">support@mmcapitals.com</a>. We reply with what will be deleted and confirm when it is done.</li>
