@@ -1,0 +1,143 @@
+/* Schengen calculator page. Colors follow Stayfile's "Akte" direction; stayfile.css sets the base theme. */
+:root {
+    --card: #ffffff;
+    --track: #ece8df;
+    --good: #2f6b3f;
+    --warn: #8a5a00;
+    --warn-bg: #fbf3df;
+    --over: #a3341f;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --card: #1b1f26;
+        --track: #2a2f38;
+        --good: #86c497;
+        --warn: #e6bd6a;
+        --warn-bg: #2b2415;
+        --over: #f0907c;
+    }
+}
+
+.tool-page h1 { margin-top: 0; text-wrap: balance; }
+.tool-page .lead { max-width: 60ch; font-size: 19px; }
+.tool-page h2 { scroll-margin-top: 24px; }
+.tool-page section { margin-top: 44px; }
+.tool-page li + li { margin-top: 8px; }
+
+.visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+}
+.calculator { margin-top: 28px; }
+.calculator h2 { margin-top: 0; }
+.calculator h2 + p { margin-top: 0; }
+.calculator h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.calculator hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+
+.trip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: end;
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 14px; color: var(--muted); }
+.calculator input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.calculator input:focus-visible, .calculator button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.trip-note { grid-column: 1 / -1; margin: 0; min-height: 1.4em; font-size: 14px; }
+.is-error { color: var(--over); }
+
+.calculator button {
+    min-height: 44px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--link);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+}
+.calculator button:hover { border-color: var(--link); }
+.calculator .trip-remove { border-color: transparent; padding-inline: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.check { max-width: 220px; margin-top: 20px; }
+
+.tally { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.tally p { margin: 0; color: var(--ink); }
+.tally-used strong { font-family: var(--mono); font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; }
+.tally-left { font-family: var(--mono); color: var(--good); }
+.tally.is-over .tally-left, .tally.is-over strong { color: var(--over); }
+
+.bar { height: 6px; margin-top: 12px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--link); border-radius: 3px; }
+.bar.is-over span { background: var(--over); }
+
+.period { margin: 20px 0 8px; font-size: 14px; }
+.strip { display: flex; height: 26px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.strip span { flex: 1 1 0; min-width: 0; }
+.strip .on { background: var(--link); }
+.strip-ends { display: flex; justify-content: space-between; margin-top: 4px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+.alert {
+    margin: 20px 0 0;
+    padding: 12px 14px;
+    color: var(--warn);
+    background: var(--warn-bg);
+    border-radius: 8px;
+}
+.facts { margin: 20px 0 0; padding-left: 20px; }
+.facts li { color: var(--ink); }
+
+.plan { display: grid; grid-template-columns: 120px minmax(0, 220px); gap: 12px; margin-top: 12px; }
+#plan-result { margin: 12px 0 0; min-height: 1.6em; color: var(--ink); }
+#plan-result.is-error { color: var(--over); }
+
+.countries { columns: 3 150px; padding-left: 20px; }
+.countries li { break-inside: avoid; }
+
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { min-height: 44px; padding: 12px 0; font-weight: 600; color: var(--ink); cursor: pointer; }
+.faq details p { margin: 0 0 16px; }
+
+.app-card { display: flex; gap: 16px; align-items: flex-start; }
+.app-card img { width: 56px; height: 56px; border-radius: 22.5%; flex: none; }
+.app-card h2 { margin: 0 0 6px; font-size: 20px; }
+.app-card p { margin: 0 0 8px; }
+.store-badge { display: inline-flex; padding: 11px; margin: 0 -11px -11px; }
+.store-badge img { display: block; width: auto; height: 44px; border-radius: 0; }
+
+.fine { font-size: 14px; }
+
+@media (max-width: 600px) {
+    .card { padding: 18px 16px; }
+    .trip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .trip .trip-remove { grid-column: 1 / -1; justify-self: start; padding-inline: 0; }
+    .trip-note { grid-row: 3; }
+    .plan { grid-template-columns: 1fr; }
+    .tally-used strong { font-size: 38px; }
+}
