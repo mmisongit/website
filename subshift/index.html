@@ -38,6 +38,10 @@
                 skips weekends and your holidays, and moves the dates of later steps when one step slips. Every
                 date change shows a before/after preview first and can be undone in one click.
             </p>
+            <!-- PLACEHOLDER: install button (monday Partnership requirement). Needs the real install link from the
+                 Developer Center Share tab. Do not publish until the link works (APP_PAGES.md, download badges).
+            <p><a class="install-link" href="INSTALL_LINK_FROM_SHARE_TAB">Install SubShift in monday.com</a></p>
+            -->
         </div>
 
         <nav class="support-toc" aria-label="On this page">
@@ -50,7 +54,7 @@
         <section class="support-section" id="getting-started" aria-labelledby="getting-started-title">
             <h2 id="getting-started-title">Getting started</h2>
             <ol>
-                <li>Install SubShift from the monday.com apps marketplace.</li>
+                <li>Install SubShift in your monday.com account. SubShift is not listed in the monday.com apps marketplace yet; until it is, email us for the install link.</li>
                 <li>Make sure the board's subitems have a Date or Timeline column. SubShift writes each subitem's due date (Date) or start and end (Timeline) there.</li>
                 <li>Add the <strong>SubShift Templates</strong> board view to your board and build a template: name the steps, choose which step each one starts after, and set offset and duration in business days. The preview shows the dates for a sample start date while you edit.</li>
                 <li>Open <strong>Board settings</strong> in the board view to choose the subitem date column, turn weekend skipping on or off and add company holidays.</li>
@@ -67,14 +71,12 @@
             <!-- Update with the final plan names and prices once issue #16 (plans) is merged and pricing is set in the monday Developer Center. -->
             <h2 id="purchases-title">Plans</h2>
             <p>
-                SubShift is billed through monday.com's built-in app billing. The charge appears on your monday.com
-                invoice; SubShift never asks for card details. The current plans, prices and trial are shown on
-                SubShift's page in the monday.com apps marketplace.
+                Plans and prices are not final yet. Paid plans will be billed through monday.com's built-in app
+                billing, so charges appear on your monday.com invoice and SubShift never asks for card details. Once
+                SubShift is listed, its plans, prices and any trial are shown on its page in the monday.com apps
+                marketplace, and account admins change or cancel the plan in monday.com.
             </p>
-            <p>
-                Account admins can upgrade, downgrade or cancel the SubShift plan in monday.com where they manage the
-                account's apps and billing. Subitems SubShift created stay on your boards if you cancel.
-            </p>
+            <p>Subitems SubShift created stay on your boards if you cancel.</p>
         </section>
 
         <section class="support-section" id="data-privacy" aria-labelledby="data-privacy-title">
@@ -87,8 +89,8 @@
                 </p>
             </div>
             <p>
-                SubShift asks monday.com only for the permissions <code>boards:read</code>, <code>boards:write</code>
-                and <code>me:read</code>. It reads board columns, item and subitem names and dates, and writes
+                SubShift is set up to ask monday.com only for the permissions <code>boards:read</code> and
+                <code>boards:write</code>. It reads board columns, item and subitem names and dates, and writes
                 subitems and their dates. It does not read users, email addresses, updates or files. The
                 <a href="privacy.html">privacy policy</a> lists exactly what is stored and for how long.
             </p>
@@ -125,8 +127,9 @@
 
             <h3>I can see templates but cannot change them</h3>
             <p>
-                Only members who can edit the board can create templates, add subitems or shift dates. Viewers see
-                templates and previews read-only.
+                Only members who can edit the board can create templates, add subitems or shift dates. For viewers
+                and guests SubShift is read-only; what they can see depends on their access to the board in
+                monday.com.
             </p>
 
             <div class="contact-panel card">

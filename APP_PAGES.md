@@ -93,3 +93,14 @@ monday.com shows an app's "How to use" link inside an iframe on monday.com and a
 installation, prerequisites and first use without navigation to the rest of the site. `subshift/how-to-use.html`
 is that page: no header, footer or links except the support address, `noindex`, and not in the sitemap. The full
 docs stay in `docs.html` with the shared navigation.
+monday also asks for images and a video on that page; the commented placeholders in the file show where they go
+(`subshift/media/`, from the deployed app).
+
+Before a monday.com submission the repository root also needs `monday-app-association.json` (domain proof). It holds
+the app's real client ID from the Developer Center, so add it only once that ID is known:
+
+```json
+{"apps":[{"clientID":"<client ID from the Developer Center>"}]}
+```
+
+The install button on the support page is commented out until the Share-tab install link works.

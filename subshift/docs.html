@@ -57,7 +57,7 @@
                 <li>The board needs at least one subitem. monday.com creates the subitem board only then, and SubShift reads the subitem columns from it.</li>
                 <li>The subitems need a <strong>Date</strong> or <strong>Timeline</strong> column. A Date column gets each subitem's end (due) date; a Timeline column gets its start and end.</li>
                 <li>If there is exactly one such column, SubShift uses it. If there are several, pick one in <strong>Board settings</strong>.</li>
-                <li>Creating templates, adding subitems and shifting dates needs edit rights on the board. Viewers see everything read-only.</li>
+                <li>Creating templates, adding subitems and shifting dates needs edit rights on the board. For viewers and guests SubShift is read-only; what they can see depends on their access to the board.</li>
             </ul>
         </section>
 
@@ -69,7 +69,7 @@
                 <li>Choose the direction:
                     <ul>
                         <li><strong>Forward from start date</strong>: steps are placed from the start date you pick when applying the template.</li>
-                        <li><strong>Backward from deadline</strong>: the whole plan is placed so its last step ends on the deadline you pick.</li>
+                        <li><strong>Backward from deadline</strong>: the whole plan is placed so its last step ends on the deadline you pick. If the deadline is not a business day (a weekend with weekend skipping on, or a holiday), the last step ends on the business day before.</li>
                     </ul>
                 </li>
                 <li>Add steps. For each step set:
@@ -107,7 +107,8 @@
             <p>With weekend skipping on, Client review runs Friday and Monday and skips the weekend in between.</p>
             <h3>Offsets in backward plans</h3>
             <p>
-                A backward plan is moved as one block so that its last step ends on the deadline. An offset that every
+                A backward plan is moved as one block so that its last step ends on the deadline (or the business day
+                before it, if the deadline is not a business day). An offset that every
                 first step shares therefore has no effect, and the editor warns about it. To keep a buffer before the
                 deadline, add a final step such as “Buffer” instead.
             </p>
@@ -202,8 +203,10 @@
             </ol>
             <p>
                 If the action cannot run, monday.com shows the reason in the automation's activity log, for example
-                “Item date required” when the chosen Date column is empty. If monday.com retries a run, SubShift
-                continues where it stopped instead of creating subitems twice.
+                “Item date required” when the chosen Date column is empty. If monday.com retries a run and the plan
+                is unchanged, SubShift continues where it stopped instead of creating subitems twice. If the template,
+                the date or the board settings changed in the meantime, or subitems from the run were removed, the
+                run stops with an error; trigger the automation again to apply the current plan.
             </p>
         </section>
 
