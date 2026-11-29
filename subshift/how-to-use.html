@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>How to use SubShift</title>
+    <meta name="description" content="Set up SubShift in monday.com: prerequisites, installation and your first template.">
+    <!-- monday.com embeds this page in an iframe as the listing's "How to use" link. Keep it free of site navigation. -->
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="subshift.css">
+    <link rel="icon" href="subshift-icon.png">
+    <link rel="canonical" href="https://mmcapitals.com/subshift/how-to-use.html">
+    <link rel="stylesheet" href="../app-structure.css">
+</head>
+<body>
+    <main class="wrap support-page" id="main-content">
+        <div class="page-intro">
+            <h1>How to use SubShift</h1>
+            <p>
+                SubShift creates subitems from templates with dates in business days and moves later dates when one
+                step slips, with a preview and undo.
+            </p>
+        </div>
+
+        <section class="support-section" aria-labelledby="needs-title">
+            <h2 id="needs-title">What you need</h2>
+            <ul>
+                <li>Edit rights on the board.</li>
+                <li>At least one subitem on the board, so monday.com creates the subitem columns.</li>
+                <li>A Date or Timeline column on the subitems. SubShift writes the dates there.</li>
+            </ul>
+        </section>
+
+        <!-- PLACEHOLDER: monday asks for images and a video on the how-to-use page. Capture them from the deployed app
+             on a monday developer account (marketing/marketplace/listing.md in sub-shift, sections 5 and 6), save them
+             next to this page and uncomment. Check the page inside the Developer Center iframe after deploy.
+        <figure>
+            <video src="media/subshift-how-to-use.mp4" poster="media/how-to-use-poster.png" controls preload="none" width="1280" height="720"></video>
+            <figcaption>SubShift in 60 seconds</figcaption>
+        </figure>
+        -->
+        <section class="support-section" aria-labelledby="setup-title">
+            <h2 id="setup-title">Set up in five steps</h2>
+            <ol>
+                <li><strong>Install</strong> SubShift in your monday.com account and allow access to your boards.</li>
+                <li><strong>Add the board view:</strong> on your board, add a view and choose <strong>SubShift Templates</strong>.</li>
+                <li><strong>Check Board settings:</strong> pick the subitem Date or Timeline column, turn <strong>Skip weekends</strong> on or off and add your holidays.</li>
+                <li><strong>Build a template:</strong> click <strong>New template</strong>, add steps, and for each step choose what it starts after, the offset and the duration in business days. The preview shows the resulting dates. Save.</li>
+                <li><strong>Apply it:</strong> open an item, add the <strong>SubShift</strong> item view, choose the template and a start date (or deadline), check the preview and click <strong>Create subitems</strong>.</li>
+            </ol>
+        </section>
+
+        <!-- PLACEHOLDER: step images (same source as the video), for example
+        <figure><img src="media/how-to-use-template.png" alt="SubShift Templates view with four steps and the date preview" width="1280" height="640"></figure>
+        <figure><img src="media/how-to-use-apply.png" alt="SubShift item view with the preview table and the Create subitems button" width="1280" height="640"></figure>
+        -->
+        <section class="support-section" aria-labelledby="next-title">
+            <h2 id="next-title">After that</h2>
+            <ul>
+                <li><strong>A date moves:</strong> in the item view, open <strong>Shift dates</strong>, choose how to shift, check the before/after table and confirm. <strong>Undo last shift</strong> restores the previous dates.</li>
+                <li><strong>Many items:</strong> in the board view, use <strong>Bulk apply template</strong> for up to 20 items at once.</li>
+                <li><strong>Automatically:</strong> create a custom automation, choose a trigger such as “When an item is created” and add the SubShift action with the template and the item's Date column.</li>
+            </ul>
+            <p>
+                Questions: <a href="mailto:support@mmcapitals.com?subject=SubShift%20support">support@mmcapitals.com</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

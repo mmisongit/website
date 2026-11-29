@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SubShift documentation: templates, shifting, undo, bulk apply</title>
+    <meta name="description" content="How to build SubShift subitem templates in monday.com, apply them by hand or by automation, shift dates with a preview, undo a shift and set holidays.">
+    <link rel="stylesheet" href="subshift.css">
+    <link rel="icon" href="subshift-icon.png">
+    <link rel="apple-touch-icon" href="subshift-icon.png">
+    <link rel="canonical" href="https://mmcapitals.com/subshift/docs.html">
+    <link rel="stylesheet" href="../app-structure.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="brand" href="./" aria-label="SubShift home">
+                <img src="subshift-icon.png" alt="" width="30" height="30">
+                <span>SubShift</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="../">All apps</a>
+                <a href="./">Support</a>
+                <a href="docs.html" aria-current="page">Docs</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap support-page" id="main-content">
+        <div class="page-intro">
+            <h1>SubShift documentation</h1>
+            <p>
+                SubShift has two parts in monday.com: the <strong>SubShift Templates</strong> board view, where you
+                build templates and set up the board, and the <strong>SubShift</strong> item view, where you apply a
+                template to one item and shift its dates. A custom automation action applies templates without
+                opening the app.
+            </p>
+        </div>
+
+        <nav class="support-toc" aria-label="On this page">
+            <a href="#before">Before you start</a>
+            <a href="#templates">Templates</a>
+            <a href="#holidays">Holidays</a>
+            <a href="#apply">Apply</a>
+            <a href="#shift">Shift &amp; undo</a>
+            <a href="#bulk">Bulk apply</a>
+            <a href="#automation">Automation</a>
+            <a href="#limits">Limits</a>
+        </nav>
+
+        <section class="support-section" id="before" aria-labelledby="before-title">
+            <h2 id="before-title">Before you start</h2>
+            <ul>
+                <li>The board needs at least one subitem. monday.com creates the subitem board only then, and SubShift reads the subitem columns from it.</li>
+                <li>The subitems need a <strong>Date</strong> or <strong>Timeline</strong> column. A Date column gets each subitem's end (due) date; a Timeline column gets its start and end.</li>
+                <li>If there is exactly one such column, SubShift uses it. If there are several, pick one in <strong>Board settings</strong>.</li>
+                <li>Creating templates, adding subitems and shifting dates needs edit rights on the board. For viewers and guests SubShift is read-only; what they can see depends on their access to the board.</li>
+            </ul>
+        </section>
+
+        <section class="support-section" id="templates" aria-labelledby="templates-title">
+            <h2 id="templates-title">1. Build a template</h2>
+            <p>Open the <strong>SubShift Templates</strong> board view and click <strong>New template</strong>. Templates belong to the board they were created on.</p>
+            <ol>
+                <li>Give the template a name and, if you like, a description.</li>
+                <li>Choose the direction:
+                    <ul>
+                        <li><strong>Forward from start date</strong>: steps are placed from the start date you pick when applying the template.</li>
+                        <li><strong>Backward from deadline</strong>: the whole plan is placed so its last step ends on the deadline you pick. If the deadline is not a business day (a weekend with weekend skipping on, or a holiday), the last step ends on the business day before.</li>
+                    </ul>
+                </li>
+                <li>Add steps. For each step set:
+                    <dl>
+                        <dt>Step name</dt>
+                        <dd>The subitem's name. <code>{{item_name}}</code> is replaced with the parent item's name, for example <code>Draft for {{item_name}}</code>.</dd>
+                        <dt>Starts after</dt>
+                        <dd>The start date of the plan, or an earlier step. SubShift does not let you save a loop (A after B after A).</dd>
+                        <dt>Offset</dt>
+                        <dd>Business days after the predecessor ends. <code>+1</code> starts on the next business day, <code>0</code> starts on the predecessor's last day, negative values overlap.</dd>
+                        <dt>Duration</dt>
+                        <dd>How many business days the step takes, counting the first and the last day.</dd>
+                        <dt>Default status (optional)</dt>
+                        <dd>A label from the subitem status column chosen in Board settings. Labels that no longer exist are skipped.</dd>
+                    </dl>
+                </li>
+                <li>Check the preview next to the steps. It shows the dates every step gets for a sample start date or deadline.</li>
+                <li>Save. Templates with errors cannot be saved; the editor says what to fix.</li>
+            </ol>
+            <p>Use <strong>Duplicate template</strong> to start a variant and <strong>Delete template</strong> to remove one. Deleting a template does not touch subitems created from it.</p>
+            <h3>Example</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Step</th><th>Starts after</th><th>Offset</th><th>Duration</th><th>Dates for start Mon 7 Dec 2026</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kickoff: {{item_name}}</td><td>Start date</td><td>0</td><td>1</td><td>Mon 7 Dec</td></tr>
+                        <tr><td>Draft</td><td>Kickoff</td><td>+1</td><td>3</td><td>Tue 8 – Thu 10 Dec</td></tr>
+                        <tr><td>Client review</td><td>Draft</td><td>+1</td><td>2</td><td>Fri 11 – Mon 14 Dec</td></tr>
+                        <tr><td>Launch</td><td>Client review</td><td>+1</td><td>1</td><td>Tue 15 Dec</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>With weekend skipping on, Client review runs Friday and Monday and skips the weekend in between.</p>
+            <h3>Offsets in backward plans</h3>
+            <p>
+                A backward plan is moved as one block so that its last step ends on the deadline (or the business day
+                before it, if the deadline is not a business day). An offset that every
+                first step shares therefore has no effect, and the editor warns about it. To keep a buffer before the
+                deadline, add a final step such as “Buffer” instead.
+            </p>
+        </section>
+
+        <section class="support-section" id="holidays" aria-labelledby="holidays-title">
+            <h2 id="holidays-title">2. Board settings and holidays</h2>
+            <p>Click <strong>Board settings</strong> in the board view. The settings apply to every template on this board.</p>
+            <ul>
+                <li><strong>Subitem column to fill</strong>: the Date or Timeline column on the subitems.</li>
+                <li><strong>Status column for default statuses</strong> (optional): the subitem status column that the steps' default statuses refer to.</li>
+                <li><strong>Skip weekends</strong>: when on, Saturdays and Sundays are not business days.</li>
+                <li><strong>Holidays</strong>: add each company holiday as a date. Holidays are never business days, so no step starts, ends or counts on them.</li>
+            </ul>
+            <p>
+                Holidays are stored per board. Add next year's holidays before you plan into it. Changing holidays
+                does not move existing subitems; the next shift uses the new calendar.
+            </p>
+        </section>
+
+        <section class="support-section" id="apply" aria-labelledby="apply-title">
+            <h2 id="apply-title">3. Apply a template to one item</h2>
+            <ol>
+                <li>Open the item and the <strong>SubShift</strong> item view, tab <strong>Apply template</strong>.</li>
+                <li>Choose a template.</li>
+                <li>Choose the start date (or deadline, for a backward template). If the item has a Date column, you can take the date from there or pick one.</li>
+                <li>Check the preview table: every subitem with its start and end date and default status.</li>
+                <li>Click <strong>Create subitems</strong>. SubShift creates them in dependency order and shows progress.</li>
+            </ol>
+            <p>
+                If creation stops part-way (for example a network error), the subitems already created stay and SubShift
+                offers <strong>Create the remaining</strong>. SubShift also remembers which subitem depends on which,
+                so it can shift them later. Applying another template to the same item adds its subitems, and shifting
+                then follows the newest template's subitems.
+            </p>
+        </section>
+
+        <section class="support-section" id="shift" aria-labelledby="shift-title">
+            <h2 id="shift-title">4. Shift dates and undo</h2>
+            <p>Open the item's <strong>SubShift</strong> view, tab <strong>Shift dates</strong>. It works on subitems created from a template. Choose how to shift:</p>
+            <dl>
+                <dt>Move all</dt>
+                <dd>Moves every subitem by the same number of business days, forward (positive) or back (negative).</dd>
+                <dt>New anchor date</dt>
+                <dd>Sets a new start date (or deadline, for backward plans) and moves the plan with it.</dd>
+                <dt>From one subitem</dt>
+                <dd>
+                    Pick the subitem that changed and its new start or due date. Only that subitem and the subitems
+                    that depend on it move. Choose whether the dependents <strong>move by the same amount</strong>
+                    (gaps you set by hand stay) or are <strong>recalculated from the template rules</strong>
+                    (offsets and durations from the template apply again and manual changes are reset).
+                </dd>
+            </dl>
+            <p>
+                The table below the form shows every affected subitem with its old and new date. Nothing is written
+                until you click <strong>Shift</strong>. Subitems you deleted are left out; the subitems that depended
+                on them follow the step before.
+            </p>
+            <h3>Undo last shift</h3>
+            <p>
+                Before writing, SubShift saves the current dates of every subitem it is about to change. Click
+                <strong>Undo last shift</strong> to see a preview of the restore and put those dates back. Undo covers
+                the most recent shift. If a shift was interrupted, the next shift keeps the oldest saved dates so undo
+                still restores the state from before the first attempt.
+            </p>
+        </section>
+
+        <section class="support-section" id="bulk" aria-labelledby="bulk-title">
+            <h2 id="bulk-title">5. Bulk apply to many items</h2>
+            <ol>
+                <li>In the board view, open <strong>Bulk apply template</strong>.</li>
+                <li>Choose the template, then the date: one date for all items, or each item's own date from a parent Date column.</li>
+                <li>Select 1 to 20 items. Filter by name or group, use <strong>Load more items</strong> for long boards, or <strong>Select eligible</strong> to pick only items that can be set up.</li>
+                <li>Check the counts. Each row shows how many subitems will be created or why the item is skipped: more than 100 subitems, no date in the chosen column, or already set up from a template.</li>
+                <li>Click <strong>Apply to N items</strong>. Items run one after another; the summary lists created, partial, skipped and failed items.</li>
+            </ol>
+            <p>
+                If an item stops part-way, apply the same template to it again while the board view is still open:
+                SubShift creates only the missing subitems.
+            </p>
+        </section>
+
+        <section class="support-section" id="automation" aria-labelledby="automation-title">
+            <h2 id="automation-title">6. Apply templates by automation</h2>
+            <p>SubShift adds an automation action that applies a template to an item, for example when an item is created or when its status changes.</p>
+            <ol>
+                <li>Build the template in the board view first and make sure the item has a Date column with the start date (or deadline).</li>
+                <li>Open the board's <strong>Automate</strong> menu and create a custom automation.</li>
+                <li>Choose the trigger, for example “When status changes to <em>Kickoff</em>” or “When an item is created”.</li>
+                <li>Add the SubShift action. Select the template (the list shows the templates of this board) and the parent item's Date column to start from.</li>
+                <li>Save the automation. When it runs, SubShift creates the subitems with the same rules and checks as the item view.</li>
+            </ol>
+            <p>
+                If the action cannot run, monday.com shows the reason in the automation's activity log, for example
+                “Item date required” when the chosen Date column is empty. If monday.com retries a run and the plan
+                is unchanged, SubShift continues where it stopped instead of creating subitems twice. If the template,
+                the date or the board settings changed in the meantime, or subitems from the run were removed, the
+                run stops with an error; trigger the automation again to apply the current plan.
+            </p>
+        </section>
+
+        <section class="support-section" id="limits" aria-labelledby="limits-title">
+            <h2 id="limits-title">Limits</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Limit</th><th>Value</th><th>Why</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Subitems per item</td><td>100</td><td>monday.com platform limit. SubShift checks it before creating anything.</td></tr>
+                        <tr><td>Items per bulk apply</td><td>20</td><td>Keeps a run within monday.com's API limits.</td></tr>
+                        <tr><td>Step name</td><td>255 characters</td><td>After <code>{{item_name}}</code> is filled in.</td></tr>
+                        <tr><td>Templates and holidays</td><td>Per board</td><td>Each board keeps its own templates and calendar.</td></tr>
+                        <tr><td>Automatic re-shift on manual edits</td><td>Not available</td><td>Shift dates in the item view after you change a subitem by hand.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Questions that this page does not answer: <a href="mailto:support@mmcapitals.com?subject=SubShift%20support">support@mmcapitals.com</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap app-footer">
+            <nav aria-label="Footer navigation">
+                <a href="../">All apps</a>
+                <a href="./">Support</a>
+                <a href="docs.html">Docs</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+            <a class="footer-contact" href="mailto:support@mmcapitals.com?subject=SubShift%20support">support@mmcapitals.com</a>
+            <p>© 2026 Mohamed Makled</p>
+        </div>
+    </footer>
+</body>
+</html>

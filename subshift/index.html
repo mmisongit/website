@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SubShift support: subitem templates and date shifting for monday.com</title>
+    <meta name="description" content="SubShift creates subitems from templates with business-day offsets and shifts their dates with a before/after preview and undo. Setup, plans, data and contact.">
+    <link rel="stylesheet" href="subshift.css">
+    <link rel="icon" href="subshift-icon.png">
+    <link rel="apple-touch-icon" href="subshift-icon.png">
+    <link rel="canonical" href="https://mmcapitals.com/subshift/">
+    <link rel="stylesheet" href="../app-structure.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="brand" href="./" aria-label="SubShift home">
+                <img src="subshift-icon.png" alt="" width="30" height="30">
+                <span>SubShift</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="../">All apps</a>
+                <a href="./" aria-current="page">Support</a>
+                <a href="docs.html">Docs</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap support-page" id="main-content">
+        <div class="page-intro">
+            <h1>SubShift support</h1>
+            <p>
+                SubShift is a monday.com app for repeatable checklists. You save the steps of a process once, with
+                offsets and durations in business days. SubShift then creates them as subitems with the right dates,
+                skipping your holidays and, if you turn it on, weekends. When one step slips, you pick its new date
+                in SubShift, check the before/after table of every later date it moves, and confirm. Nothing changes
+                before you confirm, and the last shift can be undone in one click.
+            </p>
+            <!-- PLACEHOLDER: install button (monday Partnership requirement). Needs the real install link from the
+                 Developer Center Share tab. Do not publish until the link works (APP_PAGES.md, download badges).
+            <p><a class="install-link" href="INSTALL_LINK_FROM_SHARE_TAB">Install SubShift in monday.com</a></p>
+            -->
+        </div>
+
+        <nav class="support-toc" aria-label="On this page">
+            <a href="#getting-started">Getting started</a>
+            <a href="#purchases">Plans</a>
+            <a href="#data-privacy">Data &amp; privacy</a>
+            <a href="#help">Help</a>
+        </nav>
+
+        <section class="support-section" id="getting-started" aria-labelledby="getting-started-title">
+            <h2 id="getting-started-title">Getting started</h2>
+            <ol>
+                <li>Install SubShift in your monday.com account. SubShift is not available in the monday.com apps marketplace yet; this page will link to it once it is.</li>
+                <li>Make sure the board's subitems have a Date or Timeline column. SubShift writes each subitem's due date (Date) or start and end (Timeline) there.</li>
+                <li>Add the <strong>SubShift Templates</strong> board view to your board and build a template: name the steps, choose which step each one starts after, and set offset and duration in business days. The preview shows the dates for a sample start date while you edit.</li>
+                <li>Open <strong>Board settings</strong> in the board view to choose the subitem date column, turn weekend skipping on or off and add company holidays.</li>
+                <li>Open an item, add the <strong>SubShift</strong> item view, pick a template and a start date (or deadline), check the preview and click <strong>Create subitems</strong>.</li>
+                <li>When a date moves, use the <strong>Shift dates</strong> tab in the item view. Undo the last shift there too.</li>
+            </ol>
+            <p>
+                The <a href="docs.html">documentation</a> covers templates, backward scheduling, shifting, bulk apply,
+                the automation recipe and holidays step by step.
+            </p>
+        </section>
+
+        <section class="support-section" id="purchases" aria-labelledby="purchases-title">
+            <!-- Update with the final plan names and prices once issue #16 (plans) is merged and pricing is set in the monday Developer Center. -->
+            <h2 id="purchases-title">Plans</h2>
+            <p>
+                Plans and prices are not final yet. Paid plans will be billed through monday.com's built-in app
+                billing, so charges appear on your monday.com invoice and SubShift never asks for card details. Once
+                SubShift is listed, its plans, prices and any trial are shown on its page in the monday.com apps
+                marketplace, and account admins change or cancel the plan in monday.com.
+            </p>
+            <p>Subitems SubShift created stay on your boards if you cancel.</p>
+        </section>
+
+        <section class="support-section" id="data-privacy" aria-labelledby="data-privacy-title">
+            <h2 id="data-privacy-title">Data &amp; privacy</h2>
+            <div class="callout">
+                <p>
+                    SubShift runs entirely on monday code, monday.com's own app hosting. Templates, links between
+                    subitems and undo snapshots are saved in monday.com's app storage. SubShift has no servers or
+                    databases of its own and sends no data to third parties, analytics or advertising services.
+                </p>
+            </div>
+            <p>
+                SubShift is planned to ask monday.com only for the permissions <code>boards:read</code> and
+                <code>boards:write</code>. It reads board columns, item and subitem names and dates, and writes
+                subitems and their dates. It does not read users, email addresses, updates or files. The
+                <a href="privacy.html">privacy policy</a> lists exactly what is stored and for how long.
+            </p>
+        </section>
+
+        <section class="support-section" id="help" aria-labelledby="help-title">
+            <h2 id="help-title">Help &amp; troubleshooting</h2>
+
+            <h3>SubShift asks me to add a subitem first</h3>
+            <p>
+                monday.com keeps subitems on a separate, hidden board that only exists once a board has its first
+                subitem. Add one subitem to any item, then reopen SubShift so it can find the subitem columns.
+            </p>
+
+            <h3>SubShift asks me to choose a subitem column</h3>
+            <p>
+                The subitems have more than one Date or Timeline column, or the column SubShift used was deleted.
+                Open the SubShift board view, click <strong>Board settings</strong> and pick the column to fill.
+            </p>
+
+            <h3>“Too many subitems”</h3>
+            <p>
+                monday.com allows at most 100 subitems per item. SubShift checks the existing subitems plus the
+                template's steps before it creates anything and stops if the total would be higher. Remove subitems
+                or use a shorter template.
+            </p>
+
+            <h3>A date landed on a holiday or a weekend</h3>
+            <p>
+                SubShift skips weekends only when <strong>Skip weekends</strong> is on, and only skips the holidays
+                listed in <strong>Board settings</strong> of that board. Holidays are set per board. Dates you
+                changed by hand stay as they are until you shift them with SubShift.
+            </p>
+
+            <h3>I can see templates but cannot change them</h3>
+            <p>
+                Only members who can edit the board can create templates, add subitems or shift dates. For viewers
+                and guests SubShift is read-only; what they can see depends on their access to the board in
+                monday.com.
+            </p>
+
+            <div class="contact-panel card">
+                <h3>Contact support</h3>
+                <p>
+                    Email <a href="mailto:support@mmcapitals.com?subject=SubShift%20support">support@mmcapitals.com</a>.
+                    We usually answer within one business day (Monday to Friday, CET/CEST).
+                </p>
+                <p>
+                    Please include your monday.com account URL, the board and item where it happened, which screen you
+                    used (board view, item view or automation) and any error message. A screenshot helps.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap app-footer">
+            <nav aria-label="Footer navigation">
+                <a href="../">All apps</a>
+                <a href="./">Support</a>
+                <a href="docs.html">Docs</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+            <a class="footer-contact" href="mailto:support@mmcapitals.com?subject=SubShift%20support">support@mmcapitals.com</a>
+            <p>© 2026 Mohamed Makled</p>
+        </div>
+    </footer>
+</body>
+</html>
