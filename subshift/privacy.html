@@ -72,9 +72,13 @@
             show the app read-only; they do not use the ID or time zone offset. When the views ask the SubShift
             backend to check a plan or to start the connection, they send monday.com's signed session token, which
             identifies the account and user and may carry the viewer and guest flags. The backend uses it to verify
-            the request and to refuse changes from viewers and guests. For some plan checks the views also send what
-            is being checked: board, item and template IDs, the planned subitem names, dates and status labels, or the
-            board's settings and templates. The only user ID SubShift stores is that of the person who connects it.
+            the request and to refuse changes from viewers and guests. Each plan check names the action being checked.
+            To apply a template in the item view, the views also send the board, item and template IDs, which plan the
+            preview used, a fingerprint (hash) of the planned application with its number of subitems and, on a retry,
+            the Free plan receipt; after a Free application finishes, they send that receipt back. To save board
+            settings or templates, they send the board ID and the board's settings and templates. Checks for the plan
+            status, bulk apply, shifting and undo send nothing else. The only user ID SubShift stores is that of the
+            person who connects it.
             When an automation runs, the SubShift backend checks monday.com's signed token, which identifies the
             account, user, board and item, and only acts within that scope.
         </p>
@@ -131,7 +135,6 @@
             <li>Board settings and templates are kept in one entry per board. Deleting a template in the app removes only that template; the board settings and the board's other templates stay.</li>
             <li>Item links are kept and are replaced when you apply a template to the same item again.</li>
             <li>Undo snapshots: after a completed shift, the next shift replaces the snapshot. If a shift was interrupted, the next shift adds to the existing snapshot so it keeps the oldest dates. A successful undo clears the snapshot.</li>
-            <li>Subscription events are kept as an audit record; they do not decide your plan.</li>
             <li>On uninstall, the connection tokens are replaced by a deletion marker.</li>
             <li>SubShift does not yet delete the other data automatically when it is uninstalled. The data stays in monday.com's app storage and secure storage, where only SubShift can read it. Automatic deletion after uninstall is in development; this page will say when it is in place.</li>
             <li>An account admin can ask for the account's SubShift data to be deleted by emailing <a href="mailto:support@mmcapitals.com?subject=SubShift%20data%20deletion">support@mmcapitals.com</a>. We reply with what will be deleted and confirm when it is done.</li>
