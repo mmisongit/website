@@ -86,3 +86,10 @@ and rebuild: the page then shows the badge, the Smart App Banner and the campaig
 
 `googlea8f929c71416cd02.html` in the repository root proves ownership of `https://mmcapitals.com/` to
 Google Search Console. Keep it: without the file the property loses its verification.
+
+## monday.com "How to use" pages
+
+monday.com shows an app's "How to use" link inside an iframe on monday.com and asks that it covers
+installation, prerequisites and first use without navigation to the rest of the site. `subshift/how-to-use.html`
+is that page: no header, footer or links except the support address, `noindex`, and not in the sitemap. The full
+docs stay in `docs.html` with the shared navigation.

@@ -44,6 +44,8 @@
 /rowshift/*  https://mmcapitals.com/rowshift/:splat  301
 /stayfile  https://mmcapitals.com/stayfile/  301
 /stayfile/*  https://mmcapitals.com/stayfile/:splat  301
+/subshift  https://mmcapitals.com/subshift/  301
+/subshift/*  https://mmcapitals.com/subshift/:splat  301
 /tabdock  https://mmcapitals.com/tabdock/  301
 /tabdock/*  https://mmcapitals.com/tabdock/:splat  301
 /windsit  https://mmcapitals.com/windsit/  301

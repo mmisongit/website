@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SubShift privacy policy</title>
+    <meta name="description" content="What SubShift for monday.com reads and stores, where it is stored, how long it is kept and how to have it deleted.">
+    <link rel="stylesheet" href="subshift.css">
+    <link rel="icon" href="subshift-icon.png">
+    <link rel="apple-touch-icon" href="subshift-icon.png">
+    <link rel="canonical" href="https://mmcapitals.com/subshift/privacy.html">
+    <link rel="stylesheet" href="../app-structure.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="brand" href="./" aria-label="SubShift home">
+                <img src="subshift-icon.png" alt="" width="30" height="30">
+                <span>SubShift</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="../">All apps</a>
+                <a href="./">Support</a>
+                <a href="docs.html">Docs</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap" id="main-content">
+        <h1>Privacy policy</h1>
+        <p class="updated">Last updated: November 29, 2026</p>
+        <p>
+            SubShift is a monday.com app provided by <strong>MMCapitals</strong> (Mohamed Makled, “we”). This policy
+            covers the SubShift app and its pages at <code>mmcapitals.com/subshift/</code>. Questions:
+            <a href="mailto:support@mmcapitals.com?subject=SubShift%20privacy">support@mmcapitals.com</a>.
+        </p>
+
+        <div class="callout">
+            <p>
+                <strong>Short version:</strong> SubShift runs entirely on monday code, monday.com's app hosting, and
+                saves its data in monday.com's app storage. We run no servers or databases of our own for SubShift,
+                use no analytics or advertising services, set no cookies and do not sell or share your data.
+            </p>
+        </div>
+
+        <h2>1. Roles</h2>
+        <p>
+            The monday.com account that installs SubShift decides which boards it is used on and is the controller of
+            that board data. monday.com hosts the app and its storage. We process the data only to provide SubShift's
+            features.
+        </p>
+
+        <h2>2. Permissions SubShift requests</h2>
+        <ul>
+            <li><code>boards:read</code>: read board and subitem columns, item names and groups, item dates, and subitem names, dates and status labels on boards where you use SubShift.</li>
+            <li><code>boards:write</code>: create subitems and write their dates and default status.</li>
+            <li><code>me:read</code>: basic information about the signed-in monday.com user. SubShift does not query, store or display profile data such as names or email addresses.</li>
+        </ul>
+        <p>SubShift does not read users or teams, email addresses, updates, comments, files or workspaces.</p>
+
+        <h2>3. Data SubShift stores</h2>
+        <p>SubShift stores the following in monday.com's app storage for your account:</p>
+        <ul>
+            <li><strong>Board settings and templates</strong> (one entry per board): board ID, the chosen subitem date, timeline and status column IDs, the weekend setting, holiday dates, and each template's name, description, direction, step names, offsets, durations and default status labels, with timestamps.</li>
+            <li><strong>Item links</strong> (one entry per item a template was applied to): item, board and subitem IDs, which subitem depends on which, the template's ID and name, the start date or deadline, the date column, when it was applied and, for automation runs, the run ID.</li>
+            <li><strong>Undo snapshots</strong> (one entry per item that was shifted): the IDs, names and previous dates of the subitems that the last shift changed, and when. After a successful undo the snapshot is cleared.</li>
+            <li><strong>Subscription events</strong> sent by monday.com's billing: your monday.com account ID, the event type and time, and the plan details (plan ID, trial status, billing period, renewal date, remaining days, pricing version, maximum seats). These are kept in monday.com's encrypted secure storage.</li>
+        </ul>
+        <p>
+            Your boards, items and subitems themselves stay in monday.com. SubShift reads them when you open the app or
+            when an automation runs and only keeps the data listed above. The access tokens monday.com issues for each
+            request are short-lived and never stored. The app writes no board data to logs.
+        </p>
+        <p>
+            In your browser, SubShift remembers which tab of the item view you used last in the browser's session
+            storage. It is cleared when you close the tab.
+        </p>
+
+        <h2>4. Purpose and legal basis</h2>
+        <p>
+            We use the data only to provide SubShift: to build and apply templates, calculate dates, shift and restore
+            dates, run the automation action and apply your plan. Processing on behalf of your account is based on the
+            contract for the app (Art. 6(1)(b) GDPR). When you email support, we use your message to answer you
+            (Art. 6(1)(b) or (f) GDPR).
+        </p>
+
+        <h2>5. Hosting and service providers</h2>
+        <ul>
+            <li><strong>monday.com</strong> hosts the SubShift app on monday code and its storage, and processes billing. See <a href="https://monday.com/l/privacy/privacy-policy/">monday.com's privacy policy</a>.</li>
+            <li>SubShift sends no data to any other service.</li>
+            <li><strong>These web pages</strong> are hosted on GitHub Pages, which receives ordinary connection data such as IP address and requested page to deliver them. The pages use no cookies, analytics or third-party scripts. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+        </ul>
+
+        <h2>6. Retention and deletion</h2>
+        <ul>
+            <li>Templates and board settings are kept until you delete them in the app or uninstall SubShift.</li>
+            <li>Item links are kept while the item uses SubShift and are replaced when you apply a template again. Undo snapshots are replaced by the next shift and cleared after an undo.</li>
+            <li>When SubShift is uninstalled from an account, the data SubShift stored for that account is deleted within 10 days.</li>
+            <li>To have your account's SubShift data deleted earlier, an account admin can email <a href="mailto:support@mmcapitals.com?subject=SubShift%20data%20deletion">support@mmcapitals.com</a>.</li>
+            <li>Support emails are kept only as long as needed to handle the request and meet legal obligations.</li>
+        </ul>
+
+        <h2>7. Security</h2>
+        <p>
+            Every request from monday.com to the SubShift backend is checked against monday.com's signed token before
+            anything is read or written. SubShift only acts on boards and items the signed-in user, or the automation's
+            user, can access in monday.com, and all traffic is encrypted in transit.
+        </p>
+
+        <h2>8. Your rights</h2>
+        <p>
+            Board data belongs to your monday.com account, so requests about it are best directed to your account
+            admin. For data we process ourselves you can request access, correction, deletion, restriction or
+            portability and object to processing based on legitimate interest by emailing
+            <a href="mailto:support@mmcapitals.com?subject=SubShift%20privacy">support@mmcapitals.com</a>. You can also
+            complain to a data protection supervisory authority.
+        </p>
+
+        <h2>9. Changes</h2>
+        <p>We update this page when SubShift's data handling changes. The date at the top shows the latest revision.</p>
+    </main>
+
+    <footer>
+        <div class="wrap app-footer">
+            <nav aria-label="Footer navigation">
+                <a href="../">All apps</a>
+                <a href="./">Support</a>
+                <a href="docs.html">Docs</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+            <a class="footer-contact" href="mailto:support@mmcapitals.com?subject=SubShift%20support">support@mmcapitals.com</a>
+            <p>© 2026 Mohamed Makled</p>
+        </div>
+    </footer>
+</body>
+</html>
