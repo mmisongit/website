@@ -81,3 +81,8 @@ test cases: `node --test stayfile/tests/`. Change the rule in both places.
 Stayfile is not public on the App Store yet. After release, set `APP_STORE_LIVE = True` in `content.py`
 and rebuild: the page then shows the badge, the Smart App Banner and the campaign link
 (`ct=web-schengen-calculator`).
+
+## Search Console (mmcapitals.com)
+
+`googlea8f929c71416cd02.html` in the repository root proves ownership of `https://mmcapitals.com/` to
+Google Search Console. Keep it: without the file the property loses its verification.
