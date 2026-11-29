@@ -31,7 +31,7 @@
 
     <main class="wrap" id="main-content">
         <h1>Privacy policy</h1>
-        <p class="updated">Last updated: November 29, 2026</p>
+        <p class="updated">Last updated: November 30, 2026</p>
         <p>
             SubShift is a monday.com app provided by <strong>MMCapitals</strong> (Mohamed Makled, “we”). This policy
             covers the SubShift app and its pages at <code>mmcapitals.com/subshift/</code>. Questions:
@@ -80,24 +80,30 @@
         </p>
 
         <h2>3. Data SubShift stores</h2>
-        <p>SubShift stores the following in monday.com's app storage and secure storage:</p>
+        <p>
+            SubShift stores the following in monday.com's app storage and secure storage. The SubShift views and
+            backend can both read the first three kinds of entry.
+        </p>
         <ul>
-            <li><strong>Board settings and templates</strong> (one entry per board): board ID, the chosen subitem date, timeline and status column IDs, the weekend setting, holiday dates, and each template's name, description, direction, step names, offsets, durations and default status labels, with timestamps.</li>
-            <li><strong>Item links</strong> (one entry per item a template was applied to): item, board and subitem IDs, which subitem depends on which, the template's ID and name, the start date or deadline, the date column, when it was applied and, for automation runs, the run ID. The link also keeps a copy of the applied plan so an interrupted run can be resumed: each subitem's name as created (which can include the parent item's name), its dates, default status label, offset and duration.</li>
-            <li><strong>Undo snapshots</strong> (one entry per item that was shifted): the IDs, names and previous dates of the subitems that the last shift changed, and when. After a successful undo the snapshot is cleared.</li>
-            <li><strong>Subscription events</strong> sent by monday.com's billing: your monday.com account ID, the event type and time, and the plan details (plan ID, trial status, billing period, renewal date, remaining days, pricing version, maximum seats). These are kept in monday.com's encrypted secure storage. They are an audit record only. SubShift does not store your plan; it asks monday.com for it when needed.</li>
-            <li><strong>Connection</strong> (one per account): the access and refresh tokens from connecting SubShift, the connecting user's ID, when the connection was made and a connection ID, in monday.com's encrypted secure storage. On uninstall, or if monday.com no longer accepts the connection, the entry is replaced by a deletion marker holding the removal time and the connection ID. While the tokens are being renewed, a temporary lock entry (a random ID and an expiry time) is kept in secure storage.</li>
-            <li><strong>Free plan usage</strong>: a counter per calendar month (UTC) of Free plan applications started, in monday.com's app storage, and for finished applications a marker in secure storage holding a random receipt ID and the time. The marker contains no account or user ID.</li>
+            <li><strong>Board settings and templates</strong> (one entry per board): board ID, the chosen subitem date, timeline and status column IDs, whether SubShift writes to the date or the timeline column, the weekend setting, holiday dates, and each template's ID, name, description, direction and steps, with timestamps. For each step: its ID and text, which step it follows, offset, duration and default status label. Step text is saved as written in the template, so a placeholder such as <code>{{item_name}}</code> is not filled in.</li>
+            <li><strong>Item links</strong> (one entry per item a template was applied to): item, board, subitem board and subitem IDs, the template step each subitem came from, which subitem depends on which, offsets and durations, the template's ID and name, the direction, the start date or deadline, the date column and its type, when it was applied and a hash (fingerprint) of the apply plan with its number of subitems. A Free plan application completed in the item view adds a fingerprint of its receipt; an automation run adds the run ID.</li>
+            <li><strong>Undo snapshots</strong> (one entry per item that was shifted): item, subitem board and date column IDs, the column type, the IDs and previous dates of the subitems in the last shift (after an interrupted shift, also those from that shift), when the snapshot was made and whether a shift is still unfinished. After a successful undo the snapshot is cleared.</li>
+            <li><strong>Free plan usage</strong>: in app storage, a number per calendar month (UTC) that counts the Free plan applications requested. To stop a finished application's receipt from being used again, the backend stores the random receipt ID and the time in a backend-only entry that is set to expire after one hour. That entry contains no account or user ID.</li>
+            <li><strong>Connection</strong> (one per account, filed under the account ID, in monday.com's encrypted secure storage): the access and refresh tokens from connecting SubShift, when the access token expires (if monday.com reports it), the connecting user's ID, when the connection was made and a connection ID. If monday.com no longer accepts the connection, the entry is replaced by a deletion marker holding the removal time and the connection ID. While the tokens are being renewed, a temporary lock entry (a random ID and an expiry time) is kept in secure storage.</li>
         </ul>
         <p>
             monday.com's install and billing messages also contain details such as an admin's name, email address and
-            user ID and the account name. SubShift receives these and does not store them.
+            user ID and the account name. SubShift receives these and does not store them. Subscription events are not
+            stored either, and SubShift does not keep your plan; it asks monday.com for it when needed. For install,
+            uninstall and subscription messages, the backend writes a log line with the event type and your account ID;
+            for an uninstall it also notes how the message was handled.
         </p>
         <p>
-            Your boards, items and subitems themselves stay in monday.com. SubShift reads them when you open the app,
-            when it checks a Free plan limit, or when an automation runs and only keeps the data listed above. The short-lived tokens monday.com issues for
-            each request are never stored. The connection token is kept only in secure storage and is never logged or
-            shown. The app writes no board data to logs.
+            Your boards, items and subitems themselves stay in monday.com. SubShift reads them when you use the app or
+            an automation runs and only keeps the data described in this section. Item and subitem names are read from
+            monday.com when needed and are not copied into SubShift's storage. The short-lived tokens monday.com issues
+            for each request are never stored. The connection token is kept only in secure storage and is never logged
+            or shown. The app writes no board data to logs.
         </p>
         <p>
             In your browser, SubShift remembers which tab of the item view you used last in the browser's session
@@ -139,7 +145,7 @@
             SubShift's own short-lived signed links and the sign-in cookie. The views change boards and items under the
             signed-in user's monday.com permissions, and automations use the token monday.com issues for that run. To
             check Free plan limits, the backend uses the account's connection, so with the connecting member's access
-            it reads the board's settings and templates, the item's link and which board the item is on. All traffic
+            it reads the board's settings and templates and the item's link. All traffic
             is encrypted in transit.
         </p>
 
