@@ -73,12 +73,14 @@
             backend to check a plan or to start the connection, they send monday.com's signed session token, which
             identifies the account and user and may carry the viewer and guest flags. The backend uses it to verify
             the request and to refuse changes from viewers and guests. Each plan check names the action being checked.
-            To apply a template in the item view, the views also send the board, item and template IDs, which plan the
-            preview used, a fingerprint (hash) of the planned application with its number of subitems and, on a retry,
-            the Free plan receipt; after a Free application finishes, they send that receipt back. To save board
-            settings or templates, they send the board ID and the board's settings and templates. Checks for the plan
-            status, bulk apply, shifting and undo send nothing else. The only user ID SubShift stores is that of the
-            person who connects it.
+            To apply a template in the item view, the views also send the board, item and template IDs, which SubShift
+            plan (Free, Pro or Team) the preview was based on, a fingerprint (hash) of the planned subitems and their
+            number and, on a retry, the Free plan receipt; after a Free application finishes, they send that receipt
+            back. The receipt is a token signed by the SubShift backend and valid for 15 minutes; its readable part
+            names the account, user, board, item and template it was issued for. To save board settings or templates,
+            the views send the board ID and the board's settings and templates. Checks for the plan status, bulk apply,
+            shifting and undo send nothing else. The only user ID SubShift stores is that of the person who connects
+            it.
             When an automation runs, the SubShift backend checks monday.com's signed token, which identifies the
             account, user, board and item, and only acts within that scope.
         </p>
@@ -90,9 +92,9 @@
         </p>
         <ul>
             <li><strong>Board settings and templates</strong> (one entry per board): board ID, the chosen subitem date, timeline and status column IDs, whether SubShift writes to the date or the timeline column, the weekend setting, holiday dates, and each template's ID, name, description, direction and steps, with timestamps. For each step: its ID and text, which step it follows, offset, duration and default status label. Step text is saved as written in the template, so a placeholder such as <code>{{item_name}}</code> is not filled in.</li>
-            <li><strong>Item links</strong> (one entry per item a template was applied to): item, board, subitem board and subitem IDs, the template step each subitem came from, which subitem depends on which, offsets and durations, the template's ID and name, the direction, the start date or deadline, the date column and its type, when it was applied and a hash (fingerprint) of the apply plan with its number of subitems. A Free plan application completed in the item view adds a fingerprint of its receipt; an automation run adds the run ID.</li>
+            <li><strong>Item links</strong> (one entry per item a template was applied to): item, board, subitem board and subitem IDs, the template step each subitem came from, which subitem depends on which, offsets and durations, the template's ID and name, the direction, the start date or deadline, the date column and its type, when it was applied and a fingerprint (hash) of the planned subitems and their number. A Free plan application completed in the item view adds a fingerprint of its receipt; an automation run adds the run ID.</li>
             <li><strong>Undo snapshots</strong> (one entry per item that was shifted): item, subitem board and date column IDs, the column type, the IDs and previous dates of the subitems in the last shift (after an interrupted shift, also those from that shift), when the snapshot was made and whether a shift is still unfinished. After a successful undo the snapshot is cleared.</li>
-            <li><strong>Free plan usage</strong>: in app storage, a number per calendar month (UTC) that counts the Free plan applications requested. To stop a finished application's receipt from being used again, the backend stores the random receipt ID and the time in a backend-only entry that is set to expire after one hour. That entry contains no account or user ID.</li>
+            <li><strong>Free plan usage</strong>: in app storage, a number per calendar month (UTC) that counts the Free plan applications requested. To stop a finished application's receipt from being used again, the backend stores the random receipt ID and the time in a backend-only entry that is set to expire after one hour. That entry is kept with the account's other SubShift data and contains no user ID.</li>
             <li><strong>Connection</strong> (one per account, filed under the account ID, in monday.com's encrypted secure storage): the access and refresh tokens from connecting SubShift, when the access token expires (if monday.com reports it), the connecting user's ID, when the connection was made and a connection ID. If monday.com no longer accepts the connection, the entry is replaced by a deletion marker holding the removal time and the connection ID. While the tokens are being renewed, a temporary lock entry (a random ID and an expiry time) is kept in secure storage.</li>
         </ul>
         <p>
@@ -135,7 +137,7 @@
             <li>Board settings and templates are kept in one entry per board. Deleting a template in the app removes only that template; the board settings and the board's other templates stay.</li>
             <li>Item links are kept and are replaced when you apply a template to the same item again.</li>
             <li>Undo snapshots: after a completed shift, the next shift replaces the snapshot. If a shift was interrupted, the next shift adds to the existing snapshot so it keeps the oldest dates. A successful undo clears the snapshot.</li>
-            <li>On uninstall, the connection tokens are replaced by a deletion marker.</li>
+            <li>When monday.com's signed uninstall message names the account, SubShift revokes the connection and deletes the account's SubShift data it can still reach; anything left is removed on request (see below).</li>
             <li>SubShift does not yet delete the other data automatically when it is uninstalled. The data stays in monday.com's app storage and secure storage, where only SubShift can read it. Automatic deletion after uninstall is in development; this page will say when it is in place.</li>
             <li>An account admin can ask for the account's SubShift data to be deleted by emailing <a href="mailto:support@mmcapitals.com?subject=SubShift%20data%20deletion">support@mmcapitals.com</a>. We reply with what will be deleted and confirm when it is done.</li>
             <li>Support emails are kept only as long as needed to handle the request and meet legal obligations.</li>
