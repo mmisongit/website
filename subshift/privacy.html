@@ -54,13 +54,18 @@
         </p>
 
         <h2>2. Permissions SubShift requests</h2>
-        <p>SubShift is planned to request only these two monday.com permissions. This page will be updated if the final app configuration differs.</p>
+        <p>SubShift is planned to request only these three monday.com permissions. This page will be updated if the final app configuration differs.</p>
         <ul>
             <li><code>boards:read</code>: read board and subitem columns, item names and groups, item dates, and subitem names, dates and status labels on boards where you use SubShift.</li>
             <li><code>boards:write</code>: create subitems and write their dates and default status.</li>
+            <li><code>me:read</code>: read the ID of the person who connects SubShift, once, to confirm the connection belongs to them.</li>
         </ul>
         <p>
-            SubShift does not look up users or teams, email addresses, updates, comments, files or workspaces.
+            An account member connects SubShift once through monday.com's sign-in. The SubShift backend uses that
+            connection to check the account's plan and to count Free plan applications.
+        </p>
+        <p>
+            Apart from that one check, SubShift does not look up users or teams, email addresses, updates, comments, files or workspaces.
             As with every monday.com app, monday.com passes the SubShift views the signed-in user's ID, whether the
             user is a viewer or guest, and the user's time zone offset. SubShift uses the viewer and guest flags to
             show the app read-only; the ID and time zone offset are received but not used. None of this is stored.
@@ -75,15 +80,20 @@
             <li><strong>Item links</strong> (one entry per item a template was applied to): item, board and subitem IDs, which subitem depends on which, the template's ID and name, the start date or deadline, the date column, when it was applied and, for automation runs, the run ID. The link also keeps a copy of the applied plan so an interrupted run can be resumed: each subitem's name as created (which can include the parent item's name), its dates, default status label, offset and duration.</li>
             <li><strong>Undo snapshots</strong> (one entry per item that was shifted): the IDs, names and previous dates of the subitems that the last shift changed, and when. After a successful undo the snapshot is cleared.</li>
             <li><strong>Subscription events</strong> sent by monday.com's billing: your monday.com account ID, the event type and time, and the plan details (plan ID, trial status, billing period, renewal date, remaining days, pricing version, maximum seats). These are kept in monday.com's encrypted secure storage.</li>
+            <li><strong>Connection</strong> (one per account): the access and refresh tokens from connecting SubShift, the connecting user's ID, when the connection was made and a connection ID, in monday.com's encrypted secure storage. On uninstall the tokens are replaced by a deletion marker.</li>
+            <li><strong>Plan record</strong>: the latest plan information for your account, used to decide which features are available.</li>
+            <li><strong>Free plan usage</strong>: a monthly counter of Free plan applications and a marker for each finished Free application.</li>
         </ul>
         <p>
             Your boards, items and subitems themselves stay in monday.com. SubShift reads them when you open the app or
-            when an automation runs and only keeps the data listed above. The access tokens monday.com issues for each
-            request are short-lived and never stored. The app writes no board data to logs.
+            when an automation runs and only keeps the data listed above. The short-lived tokens monday.com issues for
+            each request are never stored. The connection token is kept only in secure storage and is never logged or
+            shown. The app writes no board data to logs.
         </p>
         <p>
             In your browser, SubShift remembers which tab of the item view you used last in the browser's session
-            storage. It is cleared when you close the tab.
+            storage. It is cleared when you close the tab. Connecting SubShift sets one short-lived HttpOnly sign-in
+            cookie on the SubShift backend's address; it is deleted after sign-in or after 10 minutes.
         </p>
 
         <h2>4. Purpose and legal basis</h2>
@@ -107,7 +117,8 @@
             <li>Item links are kept and are replaced when you apply a template to the same item again.</li>
             <li>Undo snapshots: after a completed shift, the next shift replaces the snapshot. If a shift was interrupted, the next shift adds to the existing snapshot so it keeps the oldest dates. A successful undo clears the snapshot.</li>
             <li>Subscription events are kept as a record of your plan.</li>
-            <li>SubShift does not yet delete this data automatically when it is uninstalled. The data stays in monday.com's app storage, where only SubShift can read it. Automatic deletion after uninstall is in development; this page will say when it is in place.</li>
+            <li>On uninstall, the connection tokens are replaced by a deletion marker.</li>
+            <li>SubShift does not yet delete the other data automatically when it is uninstalled. The data stays in monday.com's app storage, where only SubShift can read it. Automatic deletion after uninstall is in development; this page will say when it is in place.</li>
             <li>An account admin can ask for the account's SubShift data to be deleted by emailing <a href="mailto:support@mmcapitals.com?subject=SubShift%20data%20deletion">support@mmcapitals.com</a>. We reply with what will be deleted and confirm when it is done.</li>
             <li>Support emails are kept only as long as needed to handle the request and meet legal obligations.</li>
         </ul>
