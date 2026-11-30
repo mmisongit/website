@@ -25,6 +25,8 @@ from content import INDEXNOW_KEY, SITE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 HOST = SITE.split("://", 1)[1]
+# Cloudflare's bot check answers Python's default "Python-urllib" agent with 403, so name ourselves.
+UA = {"User-Agent": "unroller-indexnow/1.0 (+https://unroller.app)"}
 
 
 def changed_urls(rev_range):
@@ -51,7 +53,7 @@ def wait_until_live(urls, timeout=900):
         still = []
         for url in pending:
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers=UA), timeout=20) as r:
                     ok = r.status == 200
             except urllib.error.URLError:
                 ok = False
@@ -67,7 +69,7 @@ def wait_until_live(urls, timeout=900):
 def submit(urls):
     body = {"host": HOST, "key": INDEXNOW_KEY, "keyLocation": f"{SITE}/{INDEXNOW_KEY}.txt", "urlList": urls}
     req = urllib.request.Request("https://api.indexnow.org/indexnow", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json; charset=utf-8"})
+                                 headers={"Content-Type": "application/json; charset=utf-8", **UA})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             print(f"IndexNow: HTTP {r.status} for {len(urls)} URLs")
