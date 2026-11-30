@@ -100,7 +100,7 @@
             <li><code>access-&lt;pageId&gt;-&lt;shard&gt;</code> (TTL: 2 days; a single entry at most about 4 days) — Cached result of the check whether an assignee can view the page, keyed by a one-way hash of the account ID.</li>
             <li><code>bulk-run-&lt;runId&gt;</code> (TTL: 60 minutes) — Server-side batch state during Bulk Enable Policies, including the chosen assignees and the user who started the run.</li>
             <li><code>history-run-&lt;runId&gt;</code> (TTL: 30 minutes) — Server-side pagination and access-check state during large history/audit exports, including the requesting user's account ID.</li>
-            <li>Personal data reporting state (no TTL) — When the current reporting cycle started, its period, and how far it has scanned. It holds the last reported account ID only while a cycle runs, and the accounts with a pending name refresh until that refresh is done.</li>
+            <li>Personal data reporting state (no TTL) — When the current reporting cycle started, its period, and how far it has scanned. While a cycle runs it also holds the cycle's position, which is the ID of an already reported account that is not closed, and it holds the accounts with a pending name refresh until that refresh is done.</li>
         </ul>
         <p><strong>Never stored:</strong> Page body content, attachments, comments, email addresses, passwords, session tokens, or IP addresses.</p>
 
@@ -161,8 +161,8 @@
 
         <h2>4. Application security controls</h2>
         <ul>
-            <li><strong>Parameterized SQL only:</strong> Every value reaches Forge SQL as a bound parameter (<code>?</code>). No user or Confluence input is ever interpolated into SQL text.</li>
-            <li><strong>Per-page backend authorization:</strong> The signed-in user's permission on a page is checked on the backend as that user (<code>api.asUser()</code>), so restricted page titles never leak. Calls as the app (<code>api.asApp()</code>) are limited to: group members and user details, whether an assignee can view a page, a page's version and status where no user is present or the user cannot read it (page-updated event, badge fallback, trashed pages in exports), and personal data reporting.</li>
+            <li><strong>Parameterized SQL:</strong> All user and Confluence data is passed to Forge SQL as bound parameters (<code>?</code>). Only fixed constants from the code, such as column lists or a <code>LIMIT</code>, are part of the SQL text.</li>
+            <li><strong>Per-page backend authorization:</strong> The signed-in user's permission on a page is checked on the backend as that user (<code>api.asUser()</code>), so titles of pages restricted for the user are not shown. One exception by design: space admins can export the history and audit log of a page in the trash, with its stored title. Calls as the app (<code>api.asApp()</code>) are limited to: group members and user details, whether an assignee can view a page, a page's version and status where no user is present or the user cannot read it (page-updated event, badge fallback, trashed pages in exports), and personal data reporting.</li>
             <li><strong>Backend license guard:</strong> Active Marketplace licensing is verified server-side on every resolver (fail-closed in production).</li>
             <li><strong>Immutable compliance records:</strong> Rows in <code>read_confirmations</code> and <code>audit_events</code> are never deleted. They change in two cases only: a display name is refreshed, and a closed Atlassian account is pseudonymised (see the <a href="privacy.html">Privacy Policy</a>).</li>
             <li><strong>CSV formula-injection protection:</strong> Exported text cells starting with spreadsheet formula triggers (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, carriage return) are neutralized before download.</li>
