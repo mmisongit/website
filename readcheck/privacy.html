@@ -32,10 +32,10 @@
 
     <main class="wrap" id="main-content">
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 28, 2026</p>
+        <p class="updated">Last updated: November 30, 2026</p>
         <p>
             <strong>ReadCheck — Read Confirmations &amp; Policy Sign-Off</strong> ("ReadCheck") is provided by
-            <strong>MMCapitals</strong> (Mohamed Makled, "we"). For privacy questions, contact
+            <strong>MMCapitals</strong> (Mohamed Makled, Leebgasse 89, 1100 Wien, Austria, "we"). For privacy questions, contact
             <a href="mailto:support@mmcapitals.com?subject=ReadCheck%20privacy">support@mmcapitals.com</a>.
         </p>
 
@@ -51,9 +51,12 @@
         <h2>1. Roles &amp; scope</h2>
         <p>
             This Privacy Policy covers the ReadCheck Confluence Cloud app and its documentation pages on
-            <code>mmcapitals.com/readcheck/</code>. When an organization installs ReadCheck, that organization is the
-            <strong>Data Controller</strong> of its Confluence workspace data, and Atlassian hosts all app compute and
-            storage within the Atlassian Forge platform.
+            <code>mmcapitals.com/readcheck/</code>. MMCapitals (Mohamed Makled) is responsible for the app and for this
+            policy. When an organization installs ReadCheck, that organization is the <strong>controller</strong> of the
+            workspace data the app processes. ReadCheck processes that data only on the organization's behalf and only
+            to provide its features; it runs entirely on the Atlassian Forge platform, where Atlassian hosts all app
+            compute and storage. We cannot access an organization's ReadCheck data: it is never sent to us, and Forge
+            gives app vendors no access to a customer's Forge SQL or Forge KVS data.
         </p>
 
         <h2>2. Data processed and stored inside Atlassian Cloud</h2>
@@ -89,16 +92,18 @@
         <h2>4. Hosting, data residency &amp; sub-processors</h2>
         <ul>
             <li><strong>App compute &amp; storage:</strong> 100% hosted by Atlassian on Forge Functions, Forge SQL, and Forge KVS.</li>
-            <li><strong>Data residency:</strong> Follows the Atlassian Forge storage residency of your Confluence Cloud site.</li>
+            <li><strong>Storage location:</strong> Forge hosted storage keeps ReadCheck's data in the same location as your Confluence Cloud site and moves it with the site when your admin changes the site's data residency (for example EU, US, or Australia). Without pinned data residency, Atlassian decides the region as it does for Confluence itself. See <a href="https://support.atlassian.com/security-and-access-policies/docs/understand-data-residency/">Atlassian data residency</a>.</li>
             <li><strong>Sub-processors (app):</strong> The ReadCheck app uses no sub-processors outside Atlassian Cloud and has no external network egress.</li>
             <li><strong>Documentation website:</strong> The pages at <code>mmcapitals.com/readcheck/</code> are hosted on GitHub Pages, which receives ordinary connection information such as IP addresses and requested URLs to serve them. These pages add no cookies, analytics, or third-party scripts. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
         </ul>
 
         <h2>5. Retention &amp; deletion</h2>
         <ul>
-            <li><strong>Ephemeral caches (Forge KVS):</strong> Expire automatically via strict TTLs (15 minutes to 7 days).</li>
-            <li><strong>Compliance records (Forge SQL):</strong> Retained per installation while ReadCheck remains installed so immutable audit trails remain available.</li>
-            <li><strong>Uninstallation:</strong> Uninstalling ReadCheck from Confluence Cloud triggers Atlassian Forge's standard per-installation storage deletion lifecycle for Forge SQL and Forge KVS data.</li>
+            <li><strong>Ephemeral caches (Forge KVS):</strong> Page-access results and confirm-dialog markers store only a one-way hash of the account ID, never the ID itself, and expire after about 2 days (a single page-access entry at most about 4 days) and 7 days. Export state (the requesting user's account ID) expires after 30 minutes, bulk-assignment state (the chosen assignees) after 60 minutes. Forge may keep expired entries for up to 48 hours before deleting them.</li>
+            <li><strong>Compliance records (Forge SQL):</strong> Retained per installation while ReadCheck remains installed, so audit trails remain available. Confirmations and audit events are never deleted or changed, except that names are refreshed and closed accounts are pseudonymised (next point).</li>
+            <li><strong>Closed and changed Atlassian accounts:</strong> ReadCheck reports the account IDs it keeps in its compliance records (Forge SQL) to Atlassian's personal data reporting API once per reporting cycle (7 days by default, or the period Atlassian sets). When Atlassian reports an account as closed, its account ID and name are replaced by a random pseudonym and "Closed account" in all of ReadCheck's records (Forge SQL), including the audit log, and removed from the caches of the affected pages. If this fails, it is retried daily until done. The confirmation itself (page, version, time) stays, so compliance totals remain correct without identifying the person. When Atlassian reports a changed profile, the stored display name is refreshed, so exports show the latest known name.</li>
+            <li><strong>Uninstallation:</strong> Atlassian soft-deletes ReadCheck's Forge SQL and Forge KVS data and keeps it for the retention period Atlassian defines for Forge hosted storage, then deletes it permanently. Data is not restored automatically when ReadCheck is reinstalled; within 21 days of uninstalling, Atlassian can re-link it on request with the customer's consent.</li>
+            <li><strong>Downloaded CSV exports:</strong> Files you download leave Atlassian Cloud and fall under your organization's own storage and retention rules.</li>
             <li><strong>Support emails:</strong> Retained only as long as needed to answer your request and satisfy legal obligations.</li>
         </ul>
 
@@ -112,7 +117,7 @@
             For personal data we process ourselves (support correspondence), you may request access, correction,
             deletion, restriction, or portability, and object to processing based on legitimate interest, by emailing
             <a href="mailto:support@mmcapitals.com?subject=ReadCheck%20privacy">support@mmcapitals.com</a>. You also
-            have the right to lodge a complaint with a data protection supervisory authority.
+            have the right to lodge a complaint with a data protection supervisory authority; ours is the Austrian Data Protection Authority (<a href="https://www.dsb.gv.at/">Datenschutzbehörde</a>, Barichgasse 40–42, 1030 Wien).
         </p>
 
         <h2>7. Changes</h2>
