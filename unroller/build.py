@@ -543,7 +543,7 @@ def write_redirects():
     lines += [f"{src:<18}{dst:<26}200" for src, dst in rewrites]
     # Before /guides/:slug, which would otherwise treat index.md as a slug and add a trailing slash.
     lines.append(f"{'/guides/index.md':<18}{'/unroller/guides/index.md':<26}200")
-    lines.append(f"{'/compare/index.md':<18}{'/unroller/compare/index.md':<26}200")
+    lines.append(f"{'/compare/index.md':<18} {'/unroller/compare/index.md':<26}200")
     lines += [f"{'/guides/:slug':<18}{'/guides/:slug/':<26}301",
               f"{'/compare/:slug':<18}{'/compare/:slug/':<26}301",
               f"{'/robots.txt':<18}{'/unroller/robots.txt':<26}200",
@@ -558,6 +558,9 @@ def write_redirects():
         lines.append(f"/{name}  https://mmcapitals.com/{name}/  301")
         lines.append(f"/{name}/*  https://mmcapitals.com/{name}/:splat  301")
     lines.append("/portfolio.css  https://mmcapitals.com/portfolio.css  301")
+    bad = [line for line in lines if line and not line.startswith("#") and len(line.split()) != 3]
+    if bad:  # a path as wide as its column runs into the next field and Cloudflare misreads the rule
+        sys.exit("malformed _redirects rules:\n" + "\n".join(bad))
     (REPO / "_redirects").write_text("\n".join(lines) + "\n")
     print(f"wrote _redirects ({len(others)} other app folders)")
 
