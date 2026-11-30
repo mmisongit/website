@@ -501,6 +501,8 @@ def write_redirects():
              "# First matching rule wins. Only the trailing-slash URLs are served, so Google sees one URL per page.", ""]
     lines += [f"{'/de':<18}{'/de/':<26}301", f"{'/guides':<18}{'/guides/':<26}301"]
     lines += [f"{src:<18}{dst:<26}200" for src, dst in rewrites]
+    # Before /guides/:slug, which would otherwise treat index.md as a slug and add a trailing slash.
+    lines.append(f"{'/guides/index.md':<18}{'/unroller/guides/index.md':<26}200")
     lines += [f"{'/guides/:slug':<18}{'/guides/:slug/':<26}301",
               f"{'/robots.txt':<18}{'/unroller/robots.txt':<26}200",
               f"{'/sitemap.xml':<18}{'/unroller/sitemap.xml':<26}200",

@@ -7,6 +7,7 @@
 /de/              /unroller/de/             200
 /guides/          /unroller/guides/         200
 /guides/:slug/    /unroller/guides/:slug/   200
+/guides/index.md  /unroller/guides/index.md 200
 /guides/:slug     /guides/:slug/            301
 /robots.txt       /unroller/robots.txt      200
 /sitemap.xml      /unroller/sitemap.xml     200
