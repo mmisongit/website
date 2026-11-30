@@ -1,7 +1,7 @@
 """English guides for unroller.app/guides/. One guide per search intent; build.py renders them.
 
 Text may contain [link text](/guides/slug/) links. Keep each guide answer-first and honest about
-what Unroller does (swiping is free, deleting needs Pro).
+what Unroller does (swiping and the first 15 deletions are free, then deleting needs Pro).
 """
 
 GUIDES_INDEX = {

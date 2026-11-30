@@ -1,0 +1,31 @@
+# Unroller
+
+> Unroller is an iPhone app that cleans up your photo library by swiping: left to delete, right to keep, one month at a time.
+
+Unroller shows photos and videos one at a time. Swipe left to mark for deletion, right to keep, and confirm the marked items in one go. They go to Recently Deleted in the Photos app, where they can be restored for 30 days. Works on iOS 17 or later. Photos are sorted on the device and never uploaded.
+
+- Made for: iPhone users with a large, messy camera roll who want to decide photo by photo, in short sessions, and see how much storage they free.
+- Also included: month-by-month progress, categories (Screenshots, Live Photos, largest files first, not in any album), a duplicate and similar-photo finder, a video compressor, an album cleaner, a photo-to-PDF converter and a hidden folder.
+- Not for: people who want photos deleted automatically without looking at them, Android users, or anyone looking for a cloud backup.
+- Pricing: Swiping, sorting and your stats are free, and so are your first 15 deletions. After that, deleting and the extra tools need Unroller Pro. As of November 2026, Pro costs $39.99 a year, $9.99 a month or $24.99 once for lifetime access in the US. Some offers in the app differ, and the app always shows your price before you buy. You can cancel a subscription in your Apple Account settings.
+
+## Pages
+
+- [Unroller home](https://unroller.app/index.md): what the app does, features, privacy, pricing and FAQ
+- [Unroller auf Deutsch](https://unroller.app/de/index.md): the German home page
+- [Guides](https://unroller.app/guides/index.md): step-by-step guides for cleaning up iPhone photos
+
+## Guides
+
+- [iPhone storage still full after deleting photos? Here's why and how to fix it](https://unroller.app/guides/iphone-storage-full-after-deleting-photos/index.md): Deleted photos keep using space for 30 days. Six things to check when the storage number won't move.
+- [How to sort iPhone photos by size and find your largest files](https://unroller.app/guides/sort-iphone-photos-by-size/index.md): The Photos app can't sort by file size. How to find the photos and videos that take up the most space.
+- [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/index.md): Clear the bulk categories first, then go month by month. A practical order that keeps it from taking all weekend.
+- [How to find and delete duplicate photos on iPhone](https://unroller.app/guides/delete-duplicate-photos-iphone/index.md): Merge exact copies with the built-in Duplicates album, and deal with the near-identical shots it misses.
+- [How to delete all screenshots on iPhone at once](https://unroller.app/guides/delete-all-screenshots-iphone/index.md): Clear the Screenshots album in a few taps, keep the ones you still need and stop new ones from piling up.
+
+## Optional
+
+- [Unroller on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=web-llms&mt=8): download, ratings, screenshots
+- [Privacy policy](https://unroller.app/privacy)
+- [Support](https://unroller.app/support)
+- [Terms](https://unroller.app/terms)

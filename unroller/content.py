@@ -6,6 +6,24 @@ SITE = "https://unroller.app"
 # campaign token (ct, max 40 characters), so installs show up per page under Analytics > Campaigns.
 PROVIDER_TOKEN = "127515296"
 
+# One sentence that says what Unroller is. Use it word for word on the site, in llms.txt, the App Store
+# promotional text and directory profiles (AlternativeTo, Product Hunt), so every source tells the same story.
+ONE_LINER = ("Unroller is an iPhone app that cleans up your photo library by swiping: "
+             "left to delete, right to keep, one month at a time.")
+
+# Prices on the main paywall (offering value_first_v1). Check with `asc subscriptions pricing summary` and
+# `asc iap pricing summary` whenever prices change, and update PRICES_AS_OF with them.
+PRICES_AS_OF = "November 2026"
+PRICING_EN = ("Swiping, sorting and your stats are free, and so are your first 15 deletions. After that, deleting "
+              "and the extra tools need Unroller Pro. As of " + PRICES_AS_OF + ", Pro costs $39.99 a year, $9.99 a "
+              "month or $24.99 once for lifetime access in the US. Some offers in the app differ, and the app "
+              "always shows your price before you buy. You can cancel a subscription in your Apple Account settings.")
+PRICING_DE = ("Wischen, Sortieren und deine Statistik sind kostenlos, die ersten 15 Löschungen auch. Danach brauchst "
+              "du zum Löschen und für die Zusatz-Tools Unroller Pro. Stand " + PRICES_AS_OF + " kostet Pro in "
+              "Deutschland 44,99 € im Jahr, 9,99 € im Monat oder einmalig 29,99 € für immer. Manche Angebote in der "
+              "App weichen davon ab, und die App zeigt dir deinen Preis immer vor dem Kauf. Ein Abo kündigst du in "
+              "den Einstellungen deines Apple Accounts.")
+
 PAGES = {
     "en": {
         "path": "/",
@@ -20,7 +38,7 @@ PAGES = {
         "skip": "Skip to content",
         "h1": "Swipe to delete photos and clean up your camera roll",
         "lead": "Unroller shows your iPhone photos one at a time. Swipe left to delete, swipe right to keep, and watch the freed storage add up. You work through your library a month at a time, so a backlog of 20,000 photos turns into short sessions you actually finish.",
-        "note": "Swiping and sorting are free. Deleting photos and the extra tools need Unroller Pro.",
+        "note": "Swiping, sorting and your first 15 deletions are free. After that, deleting and the extra tools need Unroller Pro.",
         "rating": "{rating} out of 5 on the US App Store ({count} ratings)",
         "badge_alt": "Download on the App Store",
         "hero_images": [
@@ -58,8 +76,8 @@ PAGES = {
             "link": "Read the privacy policy",
         },
         "pricing": {
-            "h2": "Free to sort, Pro to delete",
-            "text": "Swiping through and sorting your whole library is free. Unroller Pro unlocks deleting and the extra tools. The app shows the current prices before you buy, and you can manage or cancel a subscription in your Apple Account settings.",
+            "h2": "Free to sort, Pro to keep deleting",
+            "text": PRICING_EN,
         },
         "faq_h2": "Questions about cleaning up iPhone photos",
         "faq": [
@@ -83,7 +101,7 @@ PAGES = {
             ("Does Unroller delete photos from iCloud too?",
              "If iCloud Photos is turned on, a photo deleted on your iPhone is deleted on all your devices and in iCloud. Unroller uses the normal Photos deletion, so deleted items go to Recently Deleted first and can be restored for 30 days."),
             ("Is Unroller free?",
-             "You can swipe through and sort your entire library for free. Deleting photos and the extra tools, such as the duplicate finder and the video compressor, need Unroller Pro."),
+             "Partly. Swiping through and sorting your whole library is free, and so are your first 15 deletions. After that, deleting and the extra tools, such as the video compressor and the PDF converter, need Unroller Pro. In the US, Pro costs $39.99 a year, $9.99 a month or $24.99 once (as of November 2026)."),
             ("Are my photos uploaded anywhere?",
              "No. Unroller processes your photo library on your iPhone and never uploads photos or videos. The privacy policy has the details."),
         ],
@@ -103,7 +121,7 @@ PAGES = {
         "skip": "Zum Inhalt springen",
         "h1": "iPhone-Fotos aussortieren, einfach per Wischen",
         "lead": "Unroller zeigt dir deine Fotos einzeln. Nach links wischen löscht, nach rechts behält, und du siehst, wie viel Speicher frei wird. Du gehst die Mediathek Monat für Monat durch. So werden aus 20.000 Fotos kurze Runden, die du wirklich schaffst.",
-        "note": "Wischen und Sortieren sind kostenlos. Zum Löschen und für die Zusatz-Tools brauchst du Unroller Pro.",
+        "note": "Wischen, Sortieren und deine ersten 15 Löschungen sind kostenlos. Danach brauchst du zum Löschen und für die Zusatz-Tools Unroller Pro.",
         "rating": "{rating} von 5 Sternen im deutschen App Store ({count} Bewertungen)",
         "badge_alt": "Download on the App Store",
         "hero_images": [
@@ -141,8 +159,8 @@ PAGES = {
             "link": "Zur Datenschutzerklärung (Englisch)",
         },
         "pricing": {
-            "h2": "Kostenlos sortieren, mit Pro löschen",
-            "text": "Die ganze Mediathek durchwischen und sortieren ist kostenlos. Unroller Pro schaltet das Löschen und die Zusatz-Tools frei. Die aktuellen Preise siehst du in der App vor dem Kauf, und ein Abo verwaltest oder kündigst du in den Einstellungen deines Apple Accounts.",
+            "h2": "Kostenlos sortieren, mit Pro weiter löschen",
+            "text": PRICING_DE,
         },
         "faq_h2": "Fragen zum Aufräumen der iPhone-Fotos",
         "faq": [
@@ -161,7 +179,7 @@ PAGES = {
             ("Löscht Unroller Fotos auch aus iCloud?",
              "Wenn iCloud-Fotos aktiv ist, wird ein auf dem iPhone gelöschtes Foto auf allen Geräten und in iCloud gelöscht. Unroller nutzt das normale Löschen der Fotos-App. Gelöschte Bilder landen also zuerst in „Zuletzt gelöscht“ und lassen sich 30 Tage lang wiederherstellen."),
             ("Ist Unroller kostenlos?",
-             "Du kannst deine ganze Mediathek kostenlos durchwischen und sortieren. Zum Löschen und für Zusatz-Tools wie Duplikat-Finder und Video-Kompressor brauchst du Unroller Pro."),
+             "Teilweise. Die ganze Mediathek durchwischen und sortieren ist kostenlos, die ersten 15 Löschungen auch. Danach brauchst du zum Löschen und für Zusatz-Tools wie Video-Kompressor und PDF-Konverter Unroller Pro. In Deutschland kostet Pro 44,99 € im Jahr, 9,99 € im Monat oder einmalig 29,99 € (Stand November 2026)."),
             ("Werden meine Fotos hochgeladen?",
              "Nein. Unroller verarbeitet deine Mediathek auf dem iPhone und lädt keine Fotos oder Videos hoch. Details stehen in der Datenschutzerklärung."),
         ],
