@@ -57,7 +57,7 @@ Not in the Photos app, which shows the size of one item at a time. In Unroller, 
 
 Go to Settings > Camera > Formats and choose High Efficiency, which takes about half the space of Most Compatible. In Settings > Camera > Record Video, 1080p at 30 fps uses far less space than 4K at 60 fps.
 
-## Related guides
+## Related
 
 - [iPhone storage still full after deleting photos? Here's why and how to fix it](https://unroller.app/guides/iphone-storage-full-after-deleting-photos/)
 - [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/)

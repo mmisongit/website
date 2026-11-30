@@ -224,7 +224,7 @@ GUIDES = [
             ("What should I delete first to free up the most space?",
              "Videos, because one long 4K video can be as big as hundreds of photos. After that, duplicates and screenshots, then everything else month by month."),
         ],
-        "related": ["iphone-storage-full-after-deleting-photos", "sort-iphone-photos-by-size"],
+        "related": ["iphone-storage-full-after-deleting-photos", "sort-iphone-photos-by-size", "swipewipe-vs-unroller"],
     },
     {
         "slug": "delete-duplicate-photos-iphone",
@@ -286,7 +286,7 @@ GUIDES = [
             ("Why doesn't my iPhone find all my duplicates?",
              "The built-in tool only flags identical or nearly identical images. Similar photos taken a second apart count as different pictures. For those you need to compare them yourself or use an app that groups similar shots."),
         ],
-        "related": ["clean-up-camera-roll-fast", "delete-all-screenshots-iphone"],
+        "related": ["clean-up-camera-roll-fast", "delete-all-screenshots-iphone", "gemini-photos-alternatives"],
     },
     {
         "slug": "delete-all-screenshots-iphone",

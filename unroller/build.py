@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content import APP_ID, ONE_LINER, PAGES, PRICING_EN, PROVIDER_TOKEN, SITE  # noqa: E402
+from compare import COMPARE_INDEX, COMPARISONS  # noqa: E402
 from guides import GUIDES, GUIDES_INDEX  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent          # unroller/
@@ -21,7 +22,13 @@ ASSETS = "/unroller/assets/"
 RATINGS = ROOT / "ratings.json"
 AUTHOR = {"@type": "Person", "name": "Mohamed Makled"}
 e = html.escape
-GUIDE_BY_SLUG = {g["slug"]: g for g in GUIDES}
+for _g in GUIDES:
+    _g["base"] = "guides"
+for _c in COMPARISONS:
+    _c["base"] = "compare"
+ARTICLES = GUIDES + COMPARISONS
+GUIDE_BY_SLUG = {g["slug"]: g for g in ARTICLES}
+SECTION_NAME = {"guides": "Guides", "compare": "Compare"}
 
 
 # ---------- shared pieces ----------
@@ -52,8 +59,13 @@ def store_url(campaign):
     return f"https://apps.apple.com/app/id{APP_ID}"
 
 
-def guide_url(slug=None):
-    return f"/guides/{slug}/" if slug else "/guides/"
+def guide_url(slug=None, base="guides"):
+    return f"/{base}/{slug}/" if slug else f"/{base}/"
+
+
+def article_url(slug):
+    """URL of a guide or comparison page by slug."""
+    return guide_url(slug, GUIDE_BY_SLUG[slug]["base"])
 
 
 def md_url(path):
@@ -99,7 +111,7 @@ def head(lang, og_locale, title, description, path, graph, alternates="", preloa
     <link rel="alternate" type="text/markdown" href="{md_url(path)}">
 {alternates}    <meta name="apple-itunes-app" content="app-id={APP_ID}">
     <meta name="theme-color" content="#073781">
-    <meta property="og:type" content="{'article' if path.startswith('/guides/') and path != '/guides/' else 'website'}">
+    <meta property="og:type" content="{'article' if path.count('/') >= 3 else 'website'}">
     <meta property="og:site_name" content="Unroller">
     <meta property="og:locale" content="{og_locale}">
     <meta property="og:title" content="{e(title)}">
@@ -197,7 +209,8 @@ def render_landing(lang, page, rating):
     steps = "\n".join(f"                <li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in page["how"]["steps"])
     features = "\n".join(f"                <li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in page["features"]["items"])
     feature_shots = "\n".join(f"                {shot(f, a)}" for f, a in page["features"]["images"])
-    extra_foot = f'                <a href="{guide_url()}">Guides</a>\n' if lang == "en" else ""
+    extra_foot = (f'                <a href="{guide_url()}">Guides</a>\n'
+                  f'                <a href="{guide_url(base="compare")}">Compare apps</a>\n') if lang == "en" else ""
     extra_foot += f'                <a href="{sw["path"]}" hreflang="{sw["lang"]}" lang="{sw["lang"]}">{e(sw["label"])}</a>\n'
 
     return head(page["html_lang"], page["og_locale"], page["title"], page["description"], page["path"], graph,
@@ -268,7 +281,8 @@ def render_landing(lang, page, rating):
 # ---------- guides ----------
 
 EN = PAGES["en"]
-GUIDE_NAV = [("Guides", guide_url(), ""), ("FAQ", "/#faq", ""), ("Download", store_url("web-guides"), "")]
+GUIDE_NAV = [("Guides", guide_url(), ""), ("Compare", guide_url(base="compare"), ""), ("FAQ", "/#faq", ""),
+             ("Download", store_url("web-guides"), "")]
 
 
 def callout(campaign):
@@ -281,10 +295,22 @@ def callout(campaign):
                 </aside>"""
 
 
+def table_html(table):
+    head = "".join(f'<th scope="col">{e(h)}</th>' for h in table["head"])
+    rows = "\n".join("                        <tr>" + f'<th scope="row">{e(r[0])}</th>'
+                     + "".join(f"<td>{e(c)}</td>" for c in r[1:]) + "</tr>" for r in table["rows"])
+    return (f'                <div class="table-wrap">\n                    <table class="compare-table">\n'
+            f'                        <caption>{e(table["caption"])}</caption>\n'
+            f'                        <thead><tr>{head}</tr></thead>\n                        <tbody>\n{rows}\n'
+            f'                        </tbody>\n                    </table>\n                </div>')
+
+
 def render_guide(guide):
-    path = guide_url(guide["slug"])
+    base = guide["base"]
+    path = guide_url(guide["slug"], base)
     url = SITE + path
-    campaign = ("guide-" + guide["slug"])[:40]
+    section_url, section_name = guide_url(base=base), SECTION_NAME[base]
+    campaign = (("guide-" if base == "guides" else "vs-") + guide["slug"])[:40]
     body = []
     for section in guide["sections"]:
         parts = [f'            <section>\n                <h2>{e(section["h2"])}</h2>']
@@ -292,6 +318,8 @@ def render_guide(guide):
         if section.get("steps"):
             items = "\n".join(f"                    <li>{inline(s)}</li>" for s in section["steps"])
             parts.append(f'                <ol class="howto">\n{items}\n                </ol>')
+        if section.get("table"):
+            parts.append(table_html(section["table"]))
         if section.get("figure"):
             file, alt, caption = section["figure"]
             parts.append(f'                <figure>\n                    {shot(file, alt)}\n'
@@ -302,7 +330,7 @@ def render_guide(guide):
         parts.append("            </section>")
         body.append("\n".join(parts))
     related = "\n".join(
-        f'                <li><a href="{guide_url(s)}">{e(GUIDE_BY_SLUG[s]["h1"])}</a></li>' for s in guide["related"])
+        f'                <li><a href="{article_url(s)}">{e(GUIDE_BY_SLUG[s]["h1"])}</a></li>' for s in guide["related"])
     graph = [
         {"@type": "Article", "@id": url + "#article", "headline": guide["h1"], "description": guide["description"],
          "image": SITE + ASSETS + "og.jpg", "datePublished": guide["published"],
@@ -310,7 +338,7 @@ def render_guide(guide):
          "mainEntityOfPage": url, "inLanguage": "en", "about": {"@id": SITE + "/#app"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Unroller", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + guide_url()},
+            {"@type": "ListItem", "position": 2, "name": section_name, "item": SITE + section_url},
             {"@type": "ListItem", "position": 3, "name": guide["h1"], "item": url}]},
         faq_schema(url, guide["faq"]),
     ]
@@ -323,7 +351,7 @@ def render_guide(guide):
 {topbar('/', GUIDE_NAV)}
     </header>
     <main id="main-content" class="wrap article">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Unroller</a> › <a href="{guide_url()}">Guides</a></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Unroller</a> › <a href="{section_url}">{section_name}</a></nav>
         <article>
             <h1>{e(guide['h1'])}</h1>
             <p class="byline">By Mohamed Makled, developer of Unroller · Updated <time datetime="{date}">{pretty}</time></p>
@@ -335,7 +363,7 @@ def render_guide(guide):
             </section>
         </article>
         <aside class="related" aria-labelledby="related-title">
-            <h2 id="related-title">Related guides</h2>
+            <h2 id="related-title">Related</h2>
             <ul>
 {related}
             </ul>
@@ -344,31 +372,31 @@ def render_guide(guide):
 """ + footer(EN["footer"], f'                <a href="{guide_url()}">Guides</a>\n')
 
 
-def render_guides_index():
-    path = guide_url()
+def render_guides_index(index=GUIDES_INDEX, items=GUIDES, base="guides", campaign="web-guides-index"):
+    path = guide_url(base=base)
     url = SITE + path
     cards = "\n".join(
-        f'                <li><a href="{guide_url(g["slug"])}"><h2>{e(g["h1"])}</h2><p>{e(g["card"])}</p></a></li>'
-        for g in GUIDES)
-    graph = [{"@type": "CollectionPage", "@id": url, "url": url, "name": GUIDES_INDEX["h1"],
-              "description": GUIDES_INDEX["description"], "inLanguage": "en",
-              "hasPart": [{"@type": "Article", "headline": g["h1"], "url": SITE + guide_url(g["slug"])} for g in GUIDES]},
+        f'                <li><a href="{guide_url(g["slug"], base)}"><h2>{e(g["h1"])}</h2><p>{e(g["card"])}</p></a></li>'
+        for g in items)
+    graph = [{"@type": "CollectionPage", "@id": url, "url": url, "name": index["h1"],
+              "description": index["description"], "inLanguage": "en",
+              "hasPart": [{"@type": "Article", "headline": g["h1"], "url": SITE + guide_url(g["slug"], base)} for g in items]},
              {"@type": "BreadcrumbList", "itemListElement": [
                  {"@type": "ListItem", "position": 1, "name": "Unroller", "item": SITE + "/"},
-                 {"@type": "ListItem", "position": 2, "name": "Guides", "item": url}]}]
-    return head("en", "en_US", GUIDES_INDEX["title"], GUIDES_INDEX["description"], path, graph) + f"""<body>
+                 {"@type": "ListItem", "position": 2, "name": SECTION_NAME[base], "item": url}]}]
+    return head("en", "en_US", index["title"], index["description"], path, graph) + f"""<body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="guide-header">
 {topbar('/', GUIDE_NAV)}
     </header>
     <main id="main-content" class="wrap article">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Unroller</a> › Guides</nav>
-        <h1>{e(GUIDES_INDEX['h1'])}</h1>
-        <p class="article-lead">{e(GUIDES_INDEX['intro'])}</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Unroller</a> › {SECTION_NAME[base]}</nav>
+        <h1>{e(index['h1'])}</h1>
+        <p class="article-lead">{e(index['intro'])}</p>
         <ul class="guide-cards">
 {cards}
         </ul>
-{callout('web-guides-index')}
+{callout(campaign)}
     </main>
 """ + footer(EN["footer"])
 
@@ -408,6 +436,10 @@ def render_guide_md(guide):
         out += [md_links(p) + "\n" for p in section.get("paras", [])]
         if section.get("steps"):
             out += [f"{i}. {md_links(t)}" for i, t in enumerate(section["steps"], 1)] + [""]
+        if section.get("table"):
+            t = section["table"]
+            out += ["| " + " | ".join(t["head"]) + " |", "|" + "---|" * len(t["head"])]
+            out += ["| " + " | ".join(row) + " |" for row in t["rows"]] + ["", f"*{t['caption']}*", ""]
         if section.get("figure"):
             file, alt, caption = section["figure"]
             out += [f"![{alt}]({SITE}{ASSETS}{file})", "", f"*{caption}*", ""]
@@ -417,13 +449,13 @@ def render_guide_md(guide):
                     f"your first 15 deletions are free; after that, deleting needs Unroller Pro. "
                     f"[Download on the App Store]({store_url(('md-' + guide['slug'])[:40])})", ""]
     out += ["## Questions", ""] + md_faq(guide["faq"])
-    out += ["## Related guides", ""] + [f"- [{GUIDE_BY_SLUG[s]['h1']}]({SITE}{guide_url(s)})" for s in guide["related"]]
+    out += ["## Related", ""] + [f"- [{GUIDE_BY_SLUG[s]['h1']}]({SITE}{article_url(s)})" for s in guide["related"]]
     return "\n".join(out) + "\n"
 
 
-def render_guides_index_md():
-    out = [f"# {GUIDES_INDEX['h1']}", "", GUIDES_INDEX["intro"], ""]
-    out += [f"- [{g['h1']}]({SITE}{guide_url(g['slug'])}): {g['card']}" for g in GUIDES]
+def render_guides_index_md(index=GUIDES_INDEX, items=GUIDES, base="guides"):
+    out = [f"# {index['h1']}", "", index["intro"], ""]
+    out += [f"- [{g['h1']}]({SITE}{guide_url(g['slug'], base)}): {g['card']}" for g in items]
     return "\n".join(out) + "\n"
 
 
@@ -445,8 +477,11 @@ def render_llms_txt():
            f"- [Unroller home]({SITE}/index.md): what the app does, features, privacy, pricing and FAQ",
            f"- [Unroller auf Deutsch]({SITE}/de/index.md): the German home page",
            f"- [Guides]({SITE}/guides/index.md): step-by-step guides for cleaning up iPhone photos", "",
+           f"- [Comparisons]({SITE}/compare/index.md): Unroller compared with other photo cleaner apps", "",
            "## Guides", ""]
     out += [f"- [{g['h1']}]({SITE}{md_url(guide_url(g['slug']))}): {g['card']}" for g in GUIDES]
+    out += ["", "## Comparisons", ""]
+    out += [f"- [{c['h1']}]({SITE}{md_url(guide_url(c['slug'], 'compare'))}): {c['card']}" for c in COMPARISONS]
     out += ["", "## Optional", "",
             f"- [Unroller on the App Store]({store_url('web-llms')}): download, ratings, screenshots",
             f"- [Privacy policy]({SITE}/privacy)", f"- [Support]({SITE}/support)", f"- [Terms]({SITE}/terms)", ""]
@@ -457,7 +492,8 @@ def write_headers():
     """Write /_headers (Cloudflare Pages only): markdown twins point at their HTML page as canonical."""
     lines = ["# Generated by unroller/build.py. Cloudflare Pages (unroller.app) only; GitHub Pages ignores it.", ""]
     pairs = [("/index.md", "/"), ("/de/index.md", "/de/"), ("/guides/index.md", "/guides/"),
-             ("/guides/:slug/index.md", "/guides/:slug/")]
+             ("/guides/:slug/index.md", "/guides/:slug/"), ("/compare/index.md", "/compare/"),
+             ("/compare/:slug/index.md", "/compare/:slug/")]
     for src, canonical in pairs:
         lines += [src, "  Content-Type: text/markdown; charset=utf-8",
                   f'  Link: <{SITE}{canonical}>; rel="canonical"', ""]
@@ -473,12 +509,14 @@ def outputs():
     files = [(ROOT / p["path"].lstrip("/") / "index.html", {"title": p["title"], "description": p["description"]})
              for p in PAGES.values()]
     files.append((ROOT / "guides" / "index.html", GUIDES_INDEX))
-    files += [(ROOT / "guides" / g["slug"] / "index.html", g) for g in GUIDES]
+    files.append((ROOT / "compare" / "index.html", COMPARE_INDEX))
+    files += [(ROOT / g["base"] / g["slug"] / "index.html", g) for g in ARTICLES]
     return files
 
 
 def write_meta_files():
     paths = [p["path"] for p in PAGES.values()] + [guide_url()] + [guide_url(g["slug"]) for g in GUIDES]
+    paths += [guide_url(base="compare")] + [guide_url(c["slug"], "compare") for c in COMPARISONS]
     paths += ["/support", "/privacy", "/terms"]
     urls = "\n".join(f"  <url><loc>{SITE}{p}</loc></url>" for p in paths)
     (ROOT / "sitemap.xml").write_text(
@@ -496,25 +534,33 @@ def write_redirects():
     others = sorted(p.name for p in REPO.iterdir()
                     if p.is_dir() and not p.name.startswith(".") and p.name not in UNROLLER_FOLDERS)
     rewrites = [("/", "/unroller/"), ("/de/", "/unroller/de/"), ("/guides/", "/unroller/guides/"),
-                ("/guides/:slug/", "/unroller/guides/:slug/")]
+                ("/guides/:slug/", "/unroller/guides/:slug/"), ("/compare/", "/unroller/compare/"),
+                ("/compare/:slug/", "/unroller/compare/:slug/")]
     lines = ["# Generated by unroller/build.py. Cloudflare Pages (unroller.app) only; GitHub Pages ignores it.",
              "# First matching rule wins. Only the trailing-slash URLs are served, so Google sees one URL per page.", ""]
-    lines += [f"{'/de':<18}{'/de/':<26}301", f"{'/guides':<18}{'/guides/':<26}301"]
+    lines += [f"{'/de':<18}{'/de/':<26}301", f"{'/guides':<18}{'/guides/':<26}301",
+              f"{'/compare':<18}{'/compare/':<26}301"]
     lines += [f"{src:<18}{dst:<26}200" for src, dst in rewrites]
     # Before /guides/:slug, which would otherwise treat index.md as a slug and add a trailing slash.
     lines.append(f"{'/guides/index.md':<18}{'/unroller/guides/index.md':<26}200")
+    lines.append(f"{'/compare/index.md':<18} {'/unroller/compare/index.md'}  200")
     lines += [f"{'/guides/:slug':<18}{'/guides/:slug/':<26}301",
+              f"{'/compare/:slug':<18}{'/compare/:slug/':<26}301",
               f"{'/robots.txt':<18}{'/unroller/robots.txt':<26}200",
               f"{'/sitemap.xml':<18}{'/unroller/sitemap.xml':<26}200",
               f"{'/llms.txt':<18}{'/unroller/llms.txt':<26}200",
               f"{'/index.md':<18}{'/unroller/index.md':<26}200",
               f"{'/de/index.md':<18}{'/unroller/de/index.md':<26}200",
-              f"{'/guides/*':<18}{'/unroller/guides/:splat':<26}200", "",
+              f"{'/guides/*':<18}{'/unroller/guides/:splat':<26}200",
+              f"{'/compare/*':<18}{'/unroller/compare/:splat':<26}200", "",
               "# Other apps live on mmcapitals.com, not on unroller.app."]
     for name in others:
         lines.append(f"/{name}  https://mmcapitals.com/{name}/  301")
         lines.append(f"/{name}/*  https://mmcapitals.com/{name}/:splat  301")
     lines.append("/portfolio.css  https://mmcapitals.com/portfolio.css  301")
+    bad = [line for line in lines if line and not line.startswith("#") and len(line.split()) != 3]
+    if bad:  # a path as wide as its column runs into the next field and Cloudflare misreads the rule
+        sys.exit("malformed _redirects rules:\n" + "\n".join(bad))
     (REPO / "_redirects").write_text("\n".join(lines) + "\n")
     print(f"wrote _redirects ({len(others)} other app folders)")
 
@@ -526,7 +572,7 @@ def local_file(ref):
         return ROOT / ref.lstrip("/") / "index.html"
     if ref in ("/index.md", "/de/index.md", "/llms.txt"):
         return ROOT / ref.lstrip("/")
-    if ref.startswith("/guides/"):
+    if ref.startswith(("/guides/", "/compare/")):
         return ROOT / ref.lstrip("/") if ref.endswith(".md") else ROOT / ref.lstrip("/") / "index.html"
     return REPO / ref.lstrip("/")
 
@@ -559,7 +605,7 @@ def check():
                      "elevate", "streamline", "it's not just"):
             if word in doc.lower():
                 problems.append(f"{name}: contains '{word}'")
-    for g in GUIDES:
+    for g in ARTICLES:
         words = sum(len(plain(t).split()) for s in g["sections"]
                     for t in s.get("paras", []) + s.get("steps", []) + s.get("after", []))
         words += sum(len(p.split()) for p in g["intro"])
@@ -567,7 +613,7 @@ def check():
             problems.append(f"guide {g['slug']}: {words} words (aim for 450-1200)")
         for slug in g["related"]:
             if slug not in GUIDE_BY_SLUG:
-                problems.append(f"guide {g['slug']}: unknown related guide {slug}")
+                problems.append(f"page {g['slug']}: unknown related page {slug}")
     if problems:
         print("\n".join(problems))
         sys.exit(1)
@@ -585,13 +631,16 @@ def main():
     for lang, page in PAGES.items():
         write(ROOT / page["path"].lstrip("/") / "index.html", render_landing(lang, page, ratings[page["store_country"]]))
     write(ROOT / "guides" / "index.html", render_guides_index())
-    for guide in GUIDES:
-        write(ROOT / "guides" / guide["slug"] / "index.html", render_guide(guide))
+    write(ROOT / "compare" / "index.html",
+          render_guides_index(COMPARE_INDEX, COMPARISONS, "compare", "web-compare-index"))
+    for article in ARTICLES:
+        write(ROOT / article["base"] / article["slug"] / "index.html", render_guide(article))
     for lang, page in PAGES.items():
         write(ROOT / page["path"].lstrip("/") / "index.md", render_landing_md(lang, page))
     write(ROOT / "guides" / "index.md", render_guides_index_md())
-    for guide in GUIDES:
-        write(ROOT / "guides" / guide["slug"] / "index.md", render_guide_md(guide))
+    write(ROOT / "compare" / "index.md", render_guides_index_md(COMPARE_INDEX, COMPARISONS, "compare"))
+    for article in ARTICLES:
+        write(ROOT / article["base"] / article["slug"] / "index.md", render_guide_md(article))
     write(ROOT / "llms.txt", render_llms_txt())
     write_meta_files()
     write_redirects()

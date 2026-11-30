@@ -53,7 +53,8 @@ No. Photos keeps the highest-quality version and combines the details of both co
 
 The built-in tool only flags identical or nearly identical images. Similar photos taken a second apart count as different pictures. For those you need to compare them yourself or use an app that groups similar shots.
 
-## Related guides
+## Related
 
 - [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/)
 - [How to delete all screenshots on iPhone at once](https://unroller.app/guides/delete-all-screenshots-iphone/)
+- [Gemini Photos alternatives, now that it's called CleanMy®Phone](https://unroller.app/compare/gemini-photos-alternatives/)
