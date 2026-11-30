@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content import APP_ID, PAGES, PROVIDER_TOKEN, SITE  # noqa: E402
+from content import APP_ID, ONE_LINER, PAGES, PRICING_EN, PROVIDER_TOKEN, SITE  # noqa: E402
 from guides import GUIDES, GUIDES_INDEX  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent          # unroller/
@@ -56,6 +56,11 @@ def guide_url(slug=None):
     return f"/guides/{slug}/" if slug else "/guides/"
 
 
+def md_url(path):
+    """Markdown twin of a page: /guides/x/ -> /guides/x/index.md (served by _redirects, canonical via _headers)."""
+    return path + "index.md"
+
+
 def inline(text):
     """Escape text and turn [label](/path/) into links."""
     return re.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", r'<a href="\2">\1</a>', e(text))
@@ -91,6 +96,7 @@ def head(lang, og_locale, title, description, path, graph, alternates="", preloa
     <title>{e(title)}</title>
     <meta name="description" content="{e(description)}">
     <link rel="canonical" href="{url}">
+    <link rel="alternate" type="text/markdown" href="{md_url(path)}">
 {alternates}    <meta name="apple-itunes-app" content="app-id={APP_ID}">
     <meta name="theme-color" content="#073781">
     <meta property="og:type" content="{'article' if path.startswith('/guides/') and path != '/guides/' else 'website'}">
@@ -269,7 +275,7 @@ def callout(campaign):
     return f"""                <aside class="callout" aria-label="Unroller">
                     <img class="callout-icon" src="{ASSETS}unroller-icon.jpg" alt="" width="64" height="64" loading="lazy">
                     <div>
-                        <p><strong>Unroller</strong> shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping is free; deleting needs Unroller Pro.</p>
+                        <p><strong>Unroller</strong> shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro.</p>
                         {badge(EN['badge_alt'], store_url(campaign))}
                     </div>
                 </aside>"""
@@ -367,6 +373,99 @@ def render_guides_index():
 """ + footer(EN["footer"])
 
 
+# ---------- markdown twins and llms.txt (for AI crawlers and answer engines) ----------
+
+def md_links(text):
+    """Make [label](/path/) links absolute, so they still work when the markdown is read on its own."""
+    return re.sub(r"\]\((/[^)\s]*)\)", lambda m: f"]({SITE}{m.group(1)})", text)
+
+
+def md_faq(items):
+    return [line for q, a, *_ in items for line in (f"### {q}", "", a, "")]
+
+
+def render_landing_md(lang, page):
+    link = store_url(page["campaign"] + "-md")
+    out = [f"# {page['h1']}", "", f"> {page['description']}", "", page["lead"], "", page["note"], "",
+           f"[{page['badge_alt']}]({link})", "", f"## {page['how']['h2']}", ""]
+    out += [f"{i}. **{t}**: {d}" for i, (t, d) in enumerate(page["how"]["steps"], 1)]
+    out += ["", f"## {page['features']['h2']}", ""]
+    out += [f"- **{t}**: {d}" for t, d in page["features"]["items"]]
+    out += ["", f"## {page['privacy']['h2']}", "", f"{page['privacy']['text']} [{page['privacy']['link']}]({SITE}/privacy)",
+            "", f"## {page['pricing']['h2']}", "", page["pricing"]["text"], "", f"## {page['faq_h2']}", ""]
+    out += md_faq(page["faq"])
+    if lang == "en":
+        out += ["## Guides", ""] + [f"- [{g['h1']}]({SITE}{guide_url(g['slug'])})" for g in GUIDES] + [""]
+    return "\n".join(out)
+
+
+def render_guide_md(guide):
+    date = guide.get("modified", guide["published"])
+    out = [f"# {guide['h1']}", "", f"By Mohamed Makled, developer of Unroller. Updated {date}.", ""]
+    out += [md_links(p) + "\n" for p in guide["intro"]]
+    for section in guide["sections"]:
+        out += [f"## {section['h2']}", ""]
+        out += [md_links(p) + "\n" for p in section.get("paras", [])]
+        if section.get("steps"):
+            out += [f"{i}. {md_links(t)}" for i, t in enumerate(section["steps"], 1)] + [""]
+        if section.get("figure"):
+            file, alt, caption = section["figure"]
+            out += [f"![{alt}]({SITE}{ASSETS}{file})", "", f"*{caption}*", ""]
+        out += [md_links(p) + "\n" for p in section.get("after", [])]
+        if section.get("cta"):
+            out += [f"**Unroller** shows your photos one at a time. Swipe left to delete, right to keep. Swiping and "
+                    f"your first 15 deletions are free; after that, deleting needs Unroller Pro. "
+                    f"[Download on the App Store]({store_url(('md-' + guide['slug'])[:40])})", ""]
+    out += ["## Questions", ""] + md_faq(guide["faq"])
+    out += ["## Related guides", ""] + [f"- [{GUIDE_BY_SLUG[s]['h1']}]({SITE}{guide_url(s)})" for s in guide["related"]]
+    return "\n".join(out) + "\n"
+
+
+def render_guides_index_md():
+    out = [f"# {GUIDES_INDEX['h1']}", "", GUIDES_INDEX["intro"], ""]
+    out += [f"- [{g['h1']}]({SITE}{guide_url(g['slug'])}): {g['card']}" for g in GUIDES]
+    return "\n".join(out) + "\n"
+
+
+def render_llms_txt():
+    """llms.txt (llmstxt.org): what Unroller is, who it is for, and the pages worth reading, as markdown links."""
+    out = ["# Unroller", "", f"> {ONE_LINER}", "",
+           "Unroller shows photos and videos one at a time. Swipe left to mark for deletion, right to keep, and "
+           "confirm the marked items in one go. They go to Recently Deleted in the Photos app, where they can be "
+           "restored for 30 days. Works on iOS 17 or later. Photos are sorted on the device and never uploaded.", "",
+           "- Made for: iPhone users with a large, messy camera roll who want to decide photo by photo, in short "
+           "sessions, and see how much storage they free.",
+           "- Also included: month-by-month progress, categories (Screenshots, Live Photos, largest files first, "
+           "not in any album), a duplicate and similar-photo finder, a video compressor, an album cleaner, "
+           "a photo-to-PDF converter and a hidden folder.",
+           "- Not for: people who want photos deleted automatically without looking at them, Android users, or "
+           "anyone looking for a cloud backup.",
+           f"- Pricing: {PRICING_EN}", "",
+           "## Pages", "",
+           f"- [Unroller home]({SITE}/index.md): what the app does, features, privacy, pricing and FAQ",
+           f"- [Unroller auf Deutsch]({SITE}/de/index.md): the German home page",
+           f"- [Guides]({SITE}/guides/index.md): step-by-step guides for cleaning up iPhone photos", "",
+           "## Guides", ""]
+    out += [f"- [{g['h1']}]({SITE}{md_url(guide_url(g['slug']))}): {g['card']}" for g in GUIDES]
+    out += ["", "## Optional", "",
+            f"- [Unroller on the App Store]({store_url('web-llms')}): download, ratings, screenshots",
+            f"- [Privacy policy]({SITE}/privacy)", f"- [Support]({SITE}/support)", f"- [Terms]({SITE}/terms)", ""]
+    return "\n".join(out)
+
+
+def write_headers():
+    """Write /_headers (Cloudflare Pages only): markdown twins point at their HTML page as canonical."""
+    lines = ["# Generated by unroller/build.py. Cloudflare Pages (unroller.app) only; GitHub Pages ignores it.", ""]
+    pairs = [("/index.md", "/"), ("/de/index.md", "/de/"), ("/guides/index.md", "/guides/"),
+             ("/guides/:slug/index.md", "/guides/:slug/")]
+    for src, canonical in pairs:
+        lines += [src, "  Content-Type: text/markdown; charset=utf-8",
+                  f'  Link: <{SITE}{canonical}>; rel="canonical"', ""]
+    lines += ["/llms.txt", "  Content-Type: text/plain; charset=utf-8", ""]
+    (REPO / "_headers").write_text("\n".join(lines))
+    print("wrote _headers")
+
+
 # ---------- output and checks ----------
 
 def outputs():
@@ -404,7 +503,11 @@ def write_redirects():
     lines += [f"{src:<18}{dst:<26}200" for src, dst in rewrites]
     lines += [f"{'/guides/:slug':<18}{'/guides/:slug/':<26}301",
               f"{'/robots.txt':<18}{'/unroller/robots.txt':<26}200",
-              f"{'/sitemap.xml':<18}{'/unroller/sitemap.xml':<26}200", "",
+              f"{'/sitemap.xml':<18}{'/unroller/sitemap.xml':<26}200",
+              f"{'/llms.txt':<18}{'/unroller/llms.txt':<26}200",
+              f"{'/index.md':<18}{'/unroller/index.md':<26}200",
+              f"{'/de/index.md':<18}{'/unroller/de/index.md':<26}200",
+              f"{'/guides/*':<18}{'/unroller/guides/:splat':<26}200", "",
               "# Other apps live on mmcapitals.com, not on unroller.app."]
     for name in others:
         lines.append(f"/{name}  https://mmcapitals.com/{name}/  301")
@@ -419,8 +522,10 @@ def local_file(ref):
     ref = ref.split("?")[0]
     if ref in ("/", "/de/"):
         return ROOT / ref.lstrip("/") / "index.html"
+    if ref in ("/index.md", "/de/index.md", "/llms.txt"):
+        return ROOT / ref.lstrip("/")
     if ref.startswith("/guides/"):
-        return ROOT / ref.lstrip("/") / "index.html"
+        return ROOT / ref.lstrip("/") if ref.endswith(".md") else ROOT / ref.lstrip("/") / "index.html"
     return REPO / ref.lstrip("/")
 
 
@@ -480,8 +585,15 @@ def main():
     write(ROOT / "guides" / "index.html", render_guides_index())
     for guide in GUIDES:
         write(ROOT / "guides" / guide["slug"] / "index.html", render_guide(guide))
+    for lang, page in PAGES.items():
+        write(ROOT / page["path"].lstrip("/") / "index.md", render_landing_md(lang, page))
+    write(ROOT / "guides" / "index.md", render_guides_index_md())
+    for guide in GUIDES:
+        write(ROOT / "guides" / guide["slug"] / "index.md", render_guide_md(guide))
+    write(ROOT / "llms.txt", render_llms_txt())
     write_meta_files()
     write_redirects()
+    write_headers()
     check()
 
 

@@ -10,6 +10,10 @@
 /guides/:slug     /guides/:slug/            301
 /robots.txt       /unroller/robots.txt      200
 /sitemap.xml      /unroller/sitemap.xml     200
+/llms.txt         /unroller/llms.txt        200
+/index.md         /unroller/index.md        200
+/de/index.md      /unroller/de/index.md     200
+/guides/*         /unroller/guides/:splat   200
 
 # Other apps live on mmcapitals.com, not on unroller.app.
 /apps  https://mmcapitals.com/apps/  301
