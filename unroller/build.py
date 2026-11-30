@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content import APP_ID, ONE_LINER, PAGES, PRICING_EN, PROVIDER_TOKEN, SITE  # noqa: E402
+from content import APP_ID, INDEXNOW_KEY, ONE_LINER, PAGES, PRICING_EN, PROVIDER_TOKEN, SITE  # noqa: E402
 from compare import COMPARE_INDEX, COMPARISONS  # noqa: E402
 from guides import GUIDES, GUIDES_INDEX  # noqa: E402
 
@@ -549,6 +549,7 @@ def write_redirects():
               f"{'/robots.txt':<18}{'/unroller/robots.txt':<26}200",
               f"{'/sitemap.xml':<18}{'/unroller/sitemap.xml':<26}200",
               f"{'/llms.txt':<18}{'/unroller/llms.txt':<26}200",
+              f"/{INDEXNOW_KEY}.txt  /unroller/{INDEXNOW_KEY}.txt  200",
               f"{'/index.md':<18}{'/unroller/index.md':<26}200",
               f"{'/de/index.md':<18}{'/unroller/de/index.md':<26}200",
               f"{'/guides/*':<18}{'/unroller/guides/:splat':<26}200",
@@ -642,6 +643,7 @@ def main():
     for article in ARTICLES:
         write(ROOT / article["base"] / article["slug"] / "index.md", render_guide_md(article))
     write(ROOT / "llms.txt", render_llms_txt())
+    write(ROOT / f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY + "\n")
     write_meta_files()
     write_redirects()
     write_headers()

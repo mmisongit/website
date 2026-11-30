@@ -1,0 +1,28 @@
+# Tells IndexNow (Bing and others) which unroller.app pages changed in a push to main.
+# The pages go live through Cloudflare Pages; unroller/indexnow.py waits until they answer before submitting.
+name: IndexNow for unroller.app
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["unroller/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Submit changed pages
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            python3 unroller/indexnow.py --all
+          else
+            python3 unroller/indexnow.py --range "${{ github.event.before }}..${{ github.sha }}"
+          fi

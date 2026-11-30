@@ -17,6 +17,7 @@
 /robots.txt       /unroller/robots.txt      200
 /sitemap.xml      /unroller/sitemap.xml     200
 /llms.txt         /unroller/llms.txt        200
+/9a8389a71be0620930c565fa48a1e245.txt  /unroller/9a8389a71be0620930c565fa48a1e245.txt  200
 /index.md         /unroller/index.md        200
 /de/index.md      /unroller/de/index.md     200
 /guides/*         /unroller/guides/:splat   200
