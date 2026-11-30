@@ -6,6 +6,10 @@ SITE = "https://unroller.app"
 # campaign token (ct, max 40 characters), so installs show up per page under Analytics > Campaigns.
 PROVIDER_TOKEN = "127515296"
 
+# IndexNow key (public by design): Bing, and through it ChatGPT search and Copilot, learn about changed pages
+# right after a deploy. build.py publishes it at /{INDEXNOW_KEY}.txt; .github/workflows/indexnow.yml submits.
+INDEXNOW_KEY = "9a8389a71be0620930c565fa48a1e245"
+
 # One sentence that says what Unroller is. Use it word for word on the site, in llms.txt, the App Store
 # promotional text and directory profiles (AlternativeTo, Product Hunt), so every source tells the same story.
 ONE_LINER = ("Unroller is an iPhone app that cleans up your photo library by swiping: "
