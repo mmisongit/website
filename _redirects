@@ -11,7 +11,7 @@
 /compare/         /unroller/compare/        200
 /compare/:slug/   /unroller/compare/:slug/  200
 /guides/index.md  /unroller/guides/index.md 200
-/compare/index.md /unroller/compare/index.md200
+/compare/index.md  /unroller/compare/index.md  200
 /guides/:slug     /guides/:slug/            301
 /compare/:slug    /compare/:slug/           301
 /robots.txt       /unroller/robots.txt      200

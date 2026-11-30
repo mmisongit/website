@@ -543,7 +543,7 @@ def write_redirects():
     lines += [f"{src:<18}{dst:<26}200" for src, dst in rewrites]
     # Before /guides/:slug, which would otherwise treat index.md as a slug and add a trailing slash.
     lines.append(f"{'/guides/index.md':<18}{'/unroller/guides/index.md':<26}200")
-    lines.append(f"{'/compare/index.md':<18} {'/unroller/compare/index.md':<26}200")
+    lines.append(f"{'/compare/index.md':<18} {'/unroller/compare/index.md'}  200")
     lines += [f"{'/guides/:slug':<18}{'/guides/:slug/':<26}301",
               f"{'/compare/:slug':<18}{'/compare/:slug/':<26}301",
               f"{'/robots.txt':<18}{'/unroller/robots.txt':<26}200",
