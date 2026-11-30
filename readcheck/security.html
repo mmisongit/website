@@ -32,7 +32,7 @@
 
     <main class="wrap" id="main-content">
         <h1>Security &amp; Trust Architecture</h1>
-        <p class="updated">Last updated: November 28, 2026</p>
+        <p class="updated">Last updated: November 30, 2026</p>
 
         <div class="callout callout-success">
             <strong>100% Runs on Atlassian — zero external data egress</strong>
@@ -76,13 +76,18 @@
                     </tr>
                     <tr>
                         <td><code>read_confirmations</code></td>
-                        <td>Immutable, append-only record of every version sign-off.</td>
-                        <td><code>page_id</code>, <code>page_version</code>, <code>account_id</code>, <code>user_display_name</code> (at confirmation time), <code>confirmed_at</code> (UTC).</td>
+                        <td>Record of every version sign-off. Rows are never deleted.</td>
+                        <td><code>page_id</code>, <code>page_version</code>, <code>account_id</code>, <code>user_display_name</code> (latest known name), <code>confirmed_at</code> (UTC).</td>
                     </tr>
                     <tr>
                         <td><code>audit_events</code></td>
-                        <td>Immutable, append-only compliance event trail.</td>
+                        <td>Append-only compliance event trail. Rows are never deleted.</td>
                         <td><code>page_id</code>, <code>event_type</code>, <code>actor_account_id</code>, <code>page_version</code>, <code>metadata_json</code>, <code>created_at</code> (UTC).</td>
+                    </tr>
+                    <tr>
+                        <td><code>account_registry</code></td>
+                        <td>Accounts ReadCheck stores data about, for Atlassian's personal data reporting.</td>
+                        <td><code>account_id</code>, <code>stored_at</code>, <code>refreshed_at</code>, <code>pseudonym</code> (set only while a closed account is being pseudonymised).</td>
                     </tr>
                 </tbody>
             </table>
@@ -91,14 +96,16 @@
         <h3>Ephemeral operational state (Forge KVS, automatic TTL)</h3>
         <ul>
             <li><code>summary-&lt;pageId&gt;</code> (TTL: 15 minutes) — Cached confirmation counts for fast byline rendering.</li>
-            <li><code>viewed-&lt;pageId&gt;-&lt;accountId&gt;</code> (TTL: 7 days) — Last rendered page version for stale-view protection before confirming.</li>
-            <li><code>bulk-run-&lt;runId&gt;</code> (TTL: 60 minutes) — Server-side batch cursor during Bulk Enable Policies.</li>
-            <li><code>history-run-&lt;runId&gt;</code> (TTL: 30 minutes) — Server-side pagination and access-check state during large history/audit exports.</li>
+            <li><code>viewed-&lt;pageId&gt;-&lt;hash&gt;</code> (TTL: 7 days) — Last rendered page version for stale-view protection before confirming. Keyed by a one-way hash of the account ID, never the ID itself.</li>
+            <li><code>access-&lt;pageId&gt;-&lt;shard&gt;</code> (TTL: 2 days; a single entry at most about 4 days) — Cached result of the check whether an assignee can view the page, keyed by a one-way hash of the account ID.</li>
+            <li><code>bulk-run-&lt;runId&gt;</code> (TTL: 60 minutes) — Server-side batch state during Bulk Enable Policies, including the chosen assignees and the user who started the run.</li>
+            <li><code>history-run-&lt;runId&gt;</code> (TTL: 30 minutes) — Server-side pagination and access-check state during large history/audit exports, including the requesting user's account ID.</li>
+            <li>Personal data reporting progress (no TTL) — Position of the current reporting cycle (the last reported account ID while a cycle runs) and accounts with a pending name refresh; both are emptied when the cycle or refresh completes.</li>
         </ul>
         <p><strong>Never stored:</strong> Page body content, attachments, comments, email addresses, passwords, session tokens, or IP addresses.</p>
 
         <h2>3. Minimal Confluence permission scopes</h2>
-        <p>ReadCheck requests only read-only Confluence scopes plus app-scoped Forge storage (zero Confluence write scopes):</p>
+        <p>ReadCheck requests only read-only Confluence scopes, app-scoped Forge storage, and Atlassian's personal data reporting (zero Confluence write scopes):</p>
         <div class="table-wrap">
             <table>
                 <thead>
@@ -126,11 +133,15 @@
                     </tr>
                     <tr>
                         <td><code>read:content-details:confluence</code></td>
-                        <td>Read page version metadata and allowed user operations for per-page permission checks.</td>
+                        <td>Read page version metadata and allowed user operations for per-page permission checks, and search users by name in the assignment picker.</td>
                     </tr>
                     <tr>
                         <td><code>read:content.metadata:confluence</code></td>
-                        <td>Read Confluence content metadata during API v2 lookups and page-updated trigger handling.</td>
+                        <td>Required by Atlassian to receive the page-updated event, which triggers re-confirmation when a tracked page is edited.</td>
+                    </tr>
+                    <tr>
+                        <td><code>read:content.permission:confluence</code></td>
+                        <td>Check whether an assignee can view the page, so users without access are not counted as pending.</td>
                     </tr>
                     <tr>
                         <td><code>read:group:confluence</code></td>
@@ -139,6 +150,10 @@
                     <tr>
                         <td><code>read:user:confluence</code></td>
                         <td>Search Confluence users in the assignment picker and resolve display names and active account status.</td>
+                    </tr>
+                    <tr>
+                        <td><code>report:personal-data</code></td>
+                        <td>Report stored account IDs to Atlassian's personal data reporting API and pseudonymise the data of closed accounts.</td>
                     </tr>
                 </tbody>
             </table>
@@ -149,7 +164,7 @@
             <li><strong>Parameterized SQL only:</strong> Every Forge SQL query uses bound parameters (<code>?</code>) with zero string interpolation.</li>
             <li><strong>Per-page backend authorization:</strong> Confluence permissions are verified on the backend via <code>api.asUser()</code> on every resolver; restricted page titles never leak.</li>
             <li><strong>Backend license guard:</strong> Active Marketplace licensing is verified server-side on every resolver (fail-closed in production).</li>
-            <li><strong>Immutable compliance records:</strong> Historical rows in <code>read_confirmations</code> and <code>audit_events</code> are never overwritten or deleted during normal operation.</li>
+            <li><strong>Immutable compliance records:</strong> Rows in <code>read_confirmations</code> and <code>audit_events</code> are never deleted. They change in two cases only: a display name is refreshed, and a closed Atlassian account is pseudonymised (see the <a href="privacy.html">Privacy Policy</a>).</li>
             <li><strong>CSV formula-injection protection:</strong> Exported text cells starting with spreadsheet formula triggers (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, carriage return) are neutralized before download.</li>
             <li><strong>Safe error handling:</strong> Resolvers return structured error codes without exposing raw SQL errors or stack traces.</li>
         </ul>

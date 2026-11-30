@@ -69,6 +69,10 @@
                             <td>The policy due date has passed and your confirmation is still open.</td>
                         </tr>
                         <tr>
+                            <td><code>Re-confirm Read</code></td>
+                            <td>You confirmed an earlier version; the page has changed and needs your confirmation again.</td>
+                        </tr>
+                        <tr>
                             <td><code>Confirmed (vN)</code></td>
                             <td>You have confirmed the current required version <code>vN</code>.</td>
                         </tr>
@@ -146,8 +150,12 @@
             <p>
                 <code>Space Key</code>, <code>Page Title</code>, <code>Page ID</code>, <code>Required Version</code>,
                 <code>User Name</code>, <code>Account ID</code>, <code>Assignment Source</code>, <code>Status</code>
-                (<code>CONFIRMED</code>, <code>PENDING</code>, <code>OVERDUE</code>, <code>NEEDS_RECONFIRMATION</code>),
-                <code>Confirmed Version</code>, <code>Confirmed At (UTC)</code>, <code>Due Date</code>.
+                (<code>CONFIRMED</code>, <code>PENDING</code>, <code>OVERDUE</code>, <code>NEEDS_RECONFIRMATION</code>,
+                <code>NO_ACCESS</code>), <code>Confirmed Version</code>, <code>Confirmed At (UTC)</code>, <code>Due Date</code>.
+            </p>
+            <p>
+                <code>NO_ACCESS</code> marks assignees who cannot view the page. They are listed but not counted
+                towards completion.
             </p>
 
             <h3>Export history — Complete confirmation history</h3>
@@ -157,15 +165,19 @@
             </p>
             <p>
                 <code>Space Key</code>, <code>Page Title</code>, <code>Page ID</code>, <code>Page Status</code>,
-                <code>Confirmed Version</code>, <code>Current Required Version</code>, <code>User Name (at confirmation)</code>,
+                <code>Confirmed Version</code>, <code>Current Required Version</code>, <code>User Name</code>,
                 <code>Account ID</code>, <code>Confirmed At (UTC)</code>.
+            </p>
+            <p>
+                <code>User Name</code> is the latest known display name; the account ID is the lasting identifier.
+                Closed Atlassian accounts appear as "Closed account" with a pseudonymous ID.
             </p>
 
             <h3>Export audit log — Chronological audit trail</h3>
             <p>
                 Every append-only audit event (<code>POLICY_ENABLED</code>, <code>POLICY_UPDATED</code>,
                 <code>POLICY_DISABLED</code>, <code>VERSION_BUMPED</code>, <code>READ_CONFIRMED</code>,
-                <code>BULK_ASSIGNED</code>):
+                <code>BULK_ASSIGNED</code>, <code>ACCOUNT_ANONYMIZED</code>):
             </p>
             <p>
                 <code>Time (UTC)</code>, <code>Space Key</code>, <code>Page Title</code>, <code>Page ID</code>,
@@ -199,8 +211,12 @@
                             <td>Confluence <strong>Edit</strong> permission on the page or <strong>Space Admin</strong>.</td>
                         </tr>
                         <tr>
-                            <td>Export Confirmation History / Audit Log for trashed or unavailable pages</td>
-                            <td><strong>Space Admin</strong> only (deny-by-default whenever Confluence cannot confirm access).</td>
+                            <td>Export Confirmation History / Audit Log for pages in the trash</td>
+                            <td><strong>Space Admin</strong> of the page's space only.</td>
+                        </tr>
+                        <tr>
+                            <td>Pages restricted for you, or that neither you nor ReadCheck can read</td>
+                            <td>Never included in any export (deny-by-default whenever Confluence cannot confirm access).</td>
                         </tr>
                     </tbody>
                 </table>
