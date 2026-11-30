@@ -70,11 +70,11 @@
                         </tr>
                         <tr>
                             <td><code>Re-confirm Read</code></td>
-                            <td>You confirmed an earlier version; the page has changed and needs your confirmation again.</td>
+                            <td>You confirmed an earlier version; the page has changed and needs your confirmation again. Once the due date has passed, this shows as <code>Overdue: Confirm Read</code>.</td>
                         </tr>
                         <tr>
                             <td><code>Confirmed (vN)</code></td>
-                            <td>You have confirmed the current required version <code>vN</code>.</td>
+                            <td>Your confirmation covers the required version. <code>vN</code> is the version you confirmed.</td>
                         </tr>
                         <tr>
                             <td><code>ReadCheck: X/Y</code></td>
@@ -97,7 +97,7 @@
             <p>
                 When <strong>Require re-confirmation when page is updated</strong> is enabled (on by default),
                 publishing a new Confluence page version automatically increments <code>required_version</code> and
-                appends a <code>VERSION_BUMPED</code> record to the immutable audit trail.
+                adds a <code>VERSION_BUMPED</code> record to the audit trail.
             </p>
             <ul>
                 <li>Users who confirmed an earlier version move to <code>NEEDS_RECONFIRMATION</code> (or <code>OVERDUE</code> if the due date has passed).</li>
@@ -154,14 +154,15 @@
                 <code>NO_ACCESS</code>), <code>Confirmed Version</code>, <code>Confirmed At (UTC)</code>, <code>Due Date</code>.
             </p>
             <p>
-                <code>NO_ACCESS</code> marks assignees who cannot view the page. They are listed but not counted
-                towards completion.
+                <code>NO_ACCESS</code> marks assignees who still owe a confirmation and cannot view the page. They
+                are listed but not counted towards completion.
             </p>
 
             <h3>Export history — Complete confirmation history</h3>
             <p>
-                Every stored confirmation across all historical page versions, including former assignees, deactivated
-                accounts, and disabled, archived, or deleted policies:
+                Every stored confirmation for the pages you may export (see Permissions), across all historical page
+                versions, including former assignees, deactivated accounts, disabled policies, and archived or
+                trashed pages:
             </p>
             <p>
                 <code>Space Key</code>, <code>Page Title</code>, <code>Page ID</code>, <code>Page Status</code>,
@@ -175,7 +176,7 @@
 
             <h3>Export audit log — Chronological audit trail</h3>
             <p>
-                Every append-only audit event (<code>POLICY_ENABLED</code>, <code>POLICY_UPDATED</code>,
+                Every audit event for the pages and spaces you may export (<code>POLICY_ENABLED</code>, <code>POLICY_UPDATED</code>,
                 <code>POLICY_DISABLED</code>, <code>VERSION_BUMPED</code>, <code>READ_CONFIRMED</code>,
                 <code>BULK_ASSIGNED</code>, <code>ACCOUNT_ANONYMIZED</code>):
             </p>
@@ -207,16 +208,24 @@
                             <td>Confluence <strong>Edit</strong> permission on each affected page (verified per page as the user).</td>
                         </tr>
                         <tr>
+                            <td>Export Confirmation History / Audit Log for current pages</td>
+                            <td>Confluence <strong>Edit</strong> permission on the page.</td>
+                        </tr>
+                        <tr>
                             <td>Export Confirmation History / Audit Log for archived pages</td>
-                            <td>Confluence <strong>Edit</strong> permission on the page or <strong>Space Admin</strong>.</td>
+                            <td>Confluence <strong>Edit</strong> permission on the page, or <strong>Space Admin</strong> if you can view the page.</td>
                         </tr>
                         <tr>
                             <td>Export Confirmation History / Audit Log for pages in the trash</td>
                             <td><strong>Space Admin</strong> of the page's space only.</td>
                         </tr>
                         <tr>
-                            <td>Pages restricted for you, or that neither you nor ReadCheck can read</td>
-                            <td>Never included in any export (deny-by-default whenever Confluence cannot confirm access).</td>
+                            <td>Space-wide bulk runs in the Audit Log</td>
+                            <td>Permission to add pages in that space, or <strong>Space Admin</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>Current or archived pages that are restricted for you, and pages that neither you nor ReadCheck can read (for example permanently deleted ones)</td>
+                            <td>Never included in the history or audit log export (deny-by-default whenever Confluence cannot confirm access).</td>
                         </tr>
                     </tbody>
                 </table>
