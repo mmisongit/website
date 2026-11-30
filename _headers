@@ -16,5 +16,13 @@
   Content-Type: text/markdown; charset=utf-8
   Link: <https://unroller.app/guides/:slug/>; rel="canonical"
 
+/compare/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://unroller.app/compare/>; rel="canonical"
+
+/compare/:slug/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://unroller.app/compare/:slug/>; rel="canonical"
+
 /llms.txt
   Content-Type: text/plain; charset=utf-8

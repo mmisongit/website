@@ -3,18 +3,24 @@
 
 /de               /de/                      301
 /guides           /guides/                  301
+/compare          /compare/                 301
 /                 /unroller/                200
 /de/              /unroller/de/             200
 /guides/          /unroller/guides/         200
 /guides/:slug/    /unroller/guides/:slug/   200
+/compare/         /unroller/compare/        200
+/compare/:slug/   /unroller/compare/:slug/  200
 /guides/index.md  /unroller/guides/index.md 200
+/compare/index.md /unroller/compare/index.md200
 /guides/:slug     /guides/:slug/            301
+/compare/:slug    /compare/:slug/           301
 /robots.txt       /unroller/robots.txt      200
 /sitemap.xml      /unroller/sitemap.xml     200
 /llms.txt         /unroller/llms.txt        200
 /index.md         /unroller/index.md        200
 /de/index.md      /unroller/de/index.md     200
 /guides/*         /unroller/guides/:splat   200
+/compare/*        /unroller/compare/:splat  200
 
 # Other apps live on mmcapitals.com, not on unroller.app.
 /apps  https://mmcapitals.com/apps/  301

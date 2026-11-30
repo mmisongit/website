@@ -61,7 +61,8 @@ Apps that use Apple's Photos framework delete through the same system as the Pho
 
 Videos, because one long 4K video can be as big as hundreds of photos. After that, duplicates and screenshots, then everything else month by month.
 
-## Related guides
+## Related
 
 - [iPhone storage still full after deleting photos? Here's why and how to fix it](https://unroller.app/guides/iphone-storage-full-after-deleting-photos/)
 - [How to sort iPhone photos by size and find your largest files](https://unroller.app/guides/sort-iphone-photos-by-size/)
+- [Swipewipe vs Unroller: which swipe photo cleaner should you use?](https://unroller.app/compare/swipewipe-vs-unroller/)

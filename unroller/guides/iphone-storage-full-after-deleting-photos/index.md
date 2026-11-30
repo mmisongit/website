@@ -51,7 +51,7 @@ They stay in the Recently Deleted album for 30 days, then iOS removes them for g
 
 Usually iCloud Photos had not finished syncing the deletion, so another device or iCloud put the photo back. Let the sync finish on Wi-Fi, then delete the photo again if it is still there.
 
-## Related guides
+## Related
 
 - [How to sort iPhone photos by size and find your largest files](https://unroller.app/guides/sort-iphone-photos-by-size/)
 - [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/)

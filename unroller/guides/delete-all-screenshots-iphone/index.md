@@ -58,7 +58,7 @@ Yes, once you also delete them from Recently Deleted. A single screenshot is sma
 
 There is no setting that keeps screenshots out of Photos entirely. After taking one, you can tap the preview, tap Done and choose Save to Files or Delete Screenshot instead of saving it to your library.
 
-## Related guides
+## Related
 
 - [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/)
 - [How to find and delete duplicate photos on iPhone](https://unroller.app/guides/delete-duplicate-photos-iphone/)

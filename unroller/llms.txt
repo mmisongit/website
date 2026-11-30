@@ -15,6 +15,8 @@ Unroller shows photos and videos one at a time. Swipe left to mark for deletion,
 - [Unroller auf Deutsch](https://unroller.app/de/index.md): the German home page
 - [Guides](https://unroller.app/guides/index.md): step-by-step guides for cleaning up iPhone photos
 
+- [Comparisons](https://unroller.app/compare/index.md): Unroller compared with other photo cleaner apps
+
 ## Guides
 
 - [iPhone storage still full after deleting photos? Here's why and how to fix it](https://unroller.app/guides/iphone-storage-full-after-deleting-photos/index.md): Deleted photos keep using space for 30 days. Six things to check when the storage number won't move.
@@ -22,6 +24,12 @@ Unroller shows photos and videos one at a time. Swipe left to mark for deletion,
 - [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/index.md): Clear the bulk categories first, then go month by month. A practical order that keeps it from taking all weekend.
 - [How to find and delete duplicate photos on iPhone](https://unroller.app/guides/delete-duplicate-photos-iphone/index.md): Merge exact copies with the built-in Duplicates album, and deal with the near-identical shots it misses.
 - [How to delete all screenshots on iPhone at once](https://unroller.app/guides/delete-all-screenshots-iphone/index.md): Clear the Screenshots album in a few taps, keep the ones you still need and stop new ones from piling up.
+
+## Comparisons
+
+- [Swipewipe vs Unroller: which swipe photo cleaner should you use?](https://unroller.app/compare/swipewipe-vs-unroller/index.md): Both apps swipe month by month. Swipewipe adds memories features, Unroller focuses on storage and offers a lifetime purchase.
+- [Slidebox alternatives: other ways to clean up your iPhone photos](https://unroller.app/compare/slidebox-alternatives/index.md): When Slidebox is still the right app, and which alternative fits if you care more about storage, memories or automatic scans.
+- [Gemini Photos alternatives, now that it's called CleanMy®Phone](https://unroller.app/compare/gemini-photos-alternatives/index.md): Gemini Photos was renamed CleanMy®Phone. When it's still the best pick, and which app fits if you want to decide photo by photo.
 
 ## Optional
 
