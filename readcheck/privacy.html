@@ -32,7 +32,7 @@
 
     <main class="wrap" id="main-content">
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 28, 2026</p>
+        <p class="updated">Last updated: November 30, 2026</p>
         <p>
             <strong>ReadCheck — Read Confirmations &amp; Policy Sign-Off</strong> ("ReadCheck") is provided by
             <strong>MMCapitals</strong> (Mohamed Makled, "we"). For privacy questions, contact
@@ -97,8 +97,10 @@
         <h2>5. Retention &amp; deletion</h2>
         <ul>
             <li><strong>Ephemeral caches (Forge KVS):</strong> Expire automatically via strict TTLs (15 minutes to 7 days).</li>
-            <li><strong>Compliance records (Forge SQL):</strong> Retained per installation while ReadCheck remains installed so immutable audit trails remain available.</li>
-            <li><strong>Uninstallation:</strong> Uninstalling ReadCheck from Confluence Cloud triggers Atlassian Forge's standard per-installation storage deletion lifecycle for Forge SQL and Forge KVS data.</li>
+            <li><strong>Compliance records (Forge SQL):</strong> Retained per installation while ReadCheck remains installed, so audit trails remain available. Records are never edited, except for closed accounts (next point).</li>
+            <li><strong>Closed and changed Atlassian accounts:</strong> ReadCheck reports the account IDs it stores to Atlassian's personal data reporting API at least once a week. When Atlassian reports an account as closed, its account ID and name are replaced by a random pseudonym and "Closed account" everywhere ReadCheck stores them, including the audit log. The confirmation itself (page, version, time) stays, so compliance totals remain correct without identifying the person. When Atlassian reports a changed profile, the stored display name is refreshed.</li>
+            <li><strong>Uninstallation:</strong> Atlassian soft-deletes ReadCheck's Forge SQL and Forge KVS data and keeps it for the retention period Atlassian defines for Forge hosted storage, then deletes it permanently. Data is not restored automatically when ReadCheck is reinstalled; within 21 days of uninstalling, Atlassian can re-link it on request with the customer's consent.</li>
+            <li><strong>Downloaded CSV exports:</strong> Files you download leave Atlassian Cloud and fall under your organization's own storage and retention rules.</li>
             <li><strong>Support emails:</strong> Retained only as long as needed to answer your request and satisfy legal obligations.</li>
         </ul>
 
