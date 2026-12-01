@@ -253,3 +253,28 @@ footer {
         font-size: 28px;
     }
 }
+
+/* How-to-use page media. */
+.how-to-media {
+    margin: 24px 0;
+}
+
+.how-to-media video,
+.how-to-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 10px;
+    background: #0F1822;
+}
+
+.how-to-media--narrow {
+    max-width: 520px;
+}
+
+.how-to-media figcaption {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    opacity: 0.75;
+}
