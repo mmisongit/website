@@ -31,7 +31,7 @@
 
     <main class="wrap" id="main-content">
         <h1>Privacy policy</h1>
-        <p class="updated">Last updated: November 30, 2026</p>
+        <p class="updated">Last updated: December 1, 2026</p>
         <p>
             SubShift is a monday.com app provided by <strong>MMCapitals</strong> (Mohamed Makled, “we”). This policy
             covers the SubShift app and its pages at <code>mmcapitals.com/subshift/</code>. Questions:
@@ -55,10 +55,10 @@
         </p>
 
         <h2>2. Permissions SubShift requests</h2>
-        <p>SubShift is planned to request only these three monday.com permissions. This page will be updated if the final app configuration differs.</p>
+        <p>SubShift requests only these three monday.com permissions.</p>
         <ul>
             <li><code>boards:read</code>: read board and subitem columns, item names and groups, item dates, and subitem names, dates and status labels on boards where you use SubShift.</li>
-            <li><code>boards:write</code>: create subitems and write their dates and default status.</li>
+            <li><code>boards:write</code>: create subitems, set their dates and default status, and shift or restore subitem dates.</li>
             <li><code>me:read</code>: when someone connects SubShift, read that person's ID (and the account ID, where monday.com returns it) to confirm the connection belongs to them and to this account.</li>
         </ul>
         <p>
@@ -74,7 +74,8 @@
             identifies the account and user and may carry the viewer and guest flags. The backend uses it to verify
             the request and to refuse changes from viewers and guests. Each plan check names the action being checked.
             To apply a template in the item view, the views also send the board, item and template IDs, which SubShift
-            plan (Free, Pro or Team) the preview was based on, a fingerprint (hash) of the planned subitems and their
+            plan (Free, Pro or Team) the preview was based on or, when resuming an interrupted apply, whether the
+            original schedule used holidays and whether it was forward- or backward-scheduled, a fingerprint (hash) of the planned subitems and their
             number and, on a retry, the Free plan receipt; after a Free application finishes, they send that receipt
             back. The receipt is a token signed by the SubShift backend and valid for 15 minutes; its readable part
             names the account, user, board, item and template it was issued for. To save board settings or templates,
@@ -101,8 +102,9 @@
             monday.com's install and billing messages also contain details such as an admin's name, email address and
             user ID and the account name. SubShift receives these and does not store them. Subscription events are not
             stored either, and SubShift does not keep your plan; it asks monday.com for it when needed. For install,
-            uninstall and subscription messages, the backend writes a log line with the event type and your account ID;
-            for an uninstall it also notes how the message was handled.
+            uninstall and subscription messages, the backend writes technical metadata to its logs in monday code: the
+            event type, your account ID, whether the account ID was verified and which fields were present in the signed
+            message; for an uninstall it also records how the message was handled and whether it came from an account admin.
         </p>
         <p>
             Your boards, items and subitems themselves stay in monday.com. SubShift reads them when you use the app or
@@ -137,8 +139,10 @@
             <li>Board settings and templates are kept in one entry per board. Deleting a template in the app removes only that template; the board settings and the board's other templates stay.</li>
             <li>Item links are kept and are replaced when you apply a template to the same item again.</li>
             <li>Undo snapshots: after a completed shift, the next shift replaces the snapshot. If a shift was interrupted, the next shift adds to the existing snapshot so it keeps the oldest dates. A successful undo clears the snapshot.</li>
-            <li>When SubShift is uninstalled and monday.com's signed uninstall message names the account, SubShift revokes the connection and deletes the account's SubShift data that it can still reach at that moment. Data that is not deleted this way stays in monday.com's app storage and secure storage, where only SubShift can read it. Used-receipt entries expire after one hour; everything else stays until we remove it. An account admin can ask us to remove it at any time (see below).</li>
-            <li>An account admin can ask for the account's SubShift data to be deleted by emailing <a href="mailto:support@mmcapitals.com?subject=SubShift%20data%20deletion">support@mmcapitals.com</a>. We reply with what will be deleted and confirm when it is done.</li>
+            <li>We delete board settings, templates, item links and undo snapshots from monday.com's app storage within 10 days of an uninstall, provided SubShift remains uninstalled when we verify the account with monday.com and carry out the cleanup. Used-receipt entries expire one hour after they are written. The Free plan's monthly usage count (a number without content) may remain.</li>
+            <li>monday.com revokes SubShift's access after an uninstall. The connection record described in section 3 and any token-renewal lock may remain in monday.com's secure storage, where only SubShift can read them.</li>
+            <li>The log lines described in section 3 are kept in monday code separately from app storage and are not part of this cleanup.</li>
+            <li>An account admin can ask for the account's SubShift data to be deleted by emailing <a href="mailto:support@mmcapitals.com?subject=SubShift%20data%20deletion">support@mmcapitals.com</a>. If SubShift is still installed, we ask the admin to uninstall it before we begin the cleanup. We explain what the cleanup covers and confirm when it is complete.</li>
             <li>Support emails are kept only as long as needed to handle the request and meet legal obligations.</li>
         </ul>
 
