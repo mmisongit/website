@@ -54,7 +54,7 @@
             <ol>
                 <li>Install SubShift in your monday.com account using the <a href="https://auth.monday.com/oauth2/authorize?client_id=cc602dbe2599b2610abce400f61d9ed8&amp;response_type=install" rel="noopener">install link</a> above.</li>
                 <li>Make sure the board's subitems have a Date or Timeline column. SubShift writes each subitem's due date (Date) or start and end (Timeline) there.</li>
-                <li>Add the <strong>SubShift Templates</strong> board view to your board and build a template: name the steps, choose which step each one starts after, and set offset and duration in business days. The preview shows the dates for a sample start date while you edit.</li>
+                <li>Add the <strong>SubShift Templates</strong> board view to your board and build a template: name the steps, choose which step each one starts after, and set offset and duration in business days. The preview shows the dates for a sample start date while you edit. To start from an existing checklist or SOP, click <strong>Draft with AI</strong> and paste it; monday.com's AI drafts the steps as an unsaved template for you to check.</li>
                 <li>Open <strong>Board settings</strong> in the board view to choose the subitem date column, turn weekend skipping on or off and add company holidays.</li>
                 <li>Open an item, add the <strong>SubShift</strong> item view, pick a template and a start date (or deadline), check the preview and click <strong>Create subitems</strong>.</li>
                 <li>When a date moves, use the <strong>Shift dates</strong> tab in the item view. Undo the last shift there too.</li>
@@ -82,16 +82,20 @@
             <div class="callout">
                 <p>
                     SubShift runs entirely on monday code, monday.com's own app hosting. Templates, links between
-                    subitems and undo snapshots are saved in monday.com's app storage. SubShift has no servers or
-                    databases of its own and sends no data to third parties, analytics or advertising services.
+                    subitems and undo snapshots are saved in monday.com's app storage. Draft with AI uses
+                    monday.com's built-in AI. SubShift has no servers or databases of its own, uses no analytics or
+                    advertising services and sends no data to services outside monday.com.
                 </p>
             </div>
             <p>
                 SubShift asks monday.com only for the permissions <code>boards:read</code>,
-                <code>boards:write</code> and <code>me:read</code>. It reads board columns, item and subitem names and
-                dates, and writes subitems and their dates. <code>me:read</code> is used only when someone connects
-                SubShift, to confirm who is connecting. It does not read other users, email addresses, updates or files. The
-                <a href="privacy.html">privacy policy</a> lists exactly what is stored and for how long.
+                <code>boards:write</code>, <code>me:read</code> and <code>ai:consume</code>. It reads board columns,
+                item and subitem names and dates, and writes subitems and their dates. <code>me:read</code> is used
+                only when someone connects SubShift, to confirm who is connecting. <code>ai:consume</code> is used only
+                by Draft with AI, which sends the text you enter and the board's subitem status labels to monday.com's
+                AI and uses your account's monday.com AI credits. SubShift does not read other users, email addresses,
+                updates or files. The <a href="privacy.html">privacy policy</a> lists exactly what is stored and for
+                how long.
             </p>
         </section>
 
@@ -122,6 +126,15 @@
                 SubShift skips weekends only when <strong>Skip weekends</strong> is on, and only skips the holidays
                 listed in <strong>Board settings</strong> of that board. Holidays are set per board. Dates you
                 changed by hand stay as they are until you shift them with SubShift.
+            </p>
+
+            <h3>Draft with AI shows an error</h3>
+            <p>
+                Draft with AI uses your account's monday.com AI credits. If they are used up, or an account admin has
+                not allowed monday.com AI for apps (Admin → AI Governance → AI Permissions), SubShift shows the reason
+                and you can still build the template by hand with <strong>New template</strong>. If the draft has no
+                usable steps, paste a checklist with one step per line and try again. On the Free plan, Draft with AI
+                is unavailable once the board has two templates.
             </p>
 
             <h3>I can see templates but cannot change them</h3>

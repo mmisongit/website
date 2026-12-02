@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>SubShift documentation: templates, shifting, undo, bulk apply</title>
-    <meta name="description" content="How to build SubShift subitem templates in monday.com, apply them by hand or by automation, shift dates with a preview, undo a shift and set holidays.">
+    <meta name="description" content="How to build SubShift subitem templates in monday.com or draft them with AI, apply them by hand or by automation, shift dates with a preview, undo a shift and set holidays.">
     <link rel="stylesheet" href="subshift.css">
     <link rel="icon" href="subshift-icon.png">
     <link rel="apple-touch-icon" href="subshift-icon.png">
@@ -43,6 +43,7 @@
         <nav class="support-toc" aria-label="On this page">
             <a href="#before">Before you start</a>
             <a href="#templates">Templates</a>
+            <a href="#ai-draft">Draft with AI</a>
             <a href="#holidays">Holidays</a>
             <a href="#apply">Apply</a>
             <a href="#shift">Shift &amp; undo</a>
@@ -112,6 +113,20 @@
                 first step shares therefore has no effect, and the editor warns about it. To keep a buffer before the
                 deadline, add a final step such as “Buffer” instead.
             </p>
+
+            <h3 id="ai-draft">Draft with AI</h3>
+            <p>
+                Instead of adding steps one by one, you can start from text you already have. Click
+                <strong>Draft with AI</strong> in the board view, paste a checklist, SOP or short workflow description
+                (up to 4,000 characters) and click <strong>Draft template</strong>.
+            </p>
+            <ul>
+                <li>monday.com's built-in AI suggests the steps, which step each one starts after, and offsets and durations in business days. It does not pick dates: SubShift calculates every date with the board's calendar.</li>
+                <li>The result always opens as an unsaved new template with the live date preview. Check and edit the steps, then click <strong>Create template</strong>. Nothing is saved before that.</li>
+                <li>Draft with AI is available on every plan, including Free, and uses your account's monday.com AI credits. On Free it follows the same 2-template limit as <strong>New template</strong>, and a draft that would schedule backward is set to forward from a start date.</li>
+                <li>Only the text you enter and the board's subitem status labels are sent to monday.com's AI, never item or subitem names. See the <a href="privacy.html">privacy policy</a>.</li>
+                <li>If the account has no monday.com AI credits left, or an admin has not allowed monday.com AI for apps (Admin → AI Governance → AI Permissions), SubShift says so and you can build the template by hand.</li>
+            </ul>
         </section>
 
         <section class="support-section" id="holidays" aria-labelledby="holidays-title">
@@ -221,6 +236,7 @@
                         <tr><td>Subitems per item</td><td>100</td><td>monday.com platform limit. SubShift checks it before creating anything.</td></tr>
                         <tr><td>Items per bulk apply</td><td>20</td><td>Keeps a run within monday.com's API limits.</td></tr>
                         <tr><td>Step name</td><td>255 characters</td><td>After <code>{{item_name}}</code> is filled in.</td></tr>
+                        <tr><td>Draft with AI text</td><td>4,000 characters</td><td>The text box stops at 4,000 characters.</td></tr>
                         <tr><td>Templates and holidays</td><td>Per board</td><td>Each board keeps its own templates and calendar.</td></tr>
                         <tr><td>Automatic re-shift on manual edits</td><td>Not available</td><td>Shift dates in the item view after you change a subitem by hand.</td></tr>
                     </tbody>
