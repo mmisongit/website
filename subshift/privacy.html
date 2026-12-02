@@ -31,7 +31,7 @@
 
     <main class="wrap" id="main-content">
         <h1>Privacy policy</h1>
-        <p class="updated">Last updated: December 1, 2026</p>
+        <p class="updated">Last updated: December 2, 2026</p>
         <p>
             SubShift is a monday.com app provided by <strong>MMCapitals</strong> (Mohamed Makled, “we”). This policy
             covers the SubShift app and its pages at <code>mmcapitals.com/subshift/</code>. Questions:
@@ -41,9 +41,11 @@
         <div class="callout">
             <p>
                 <strong>Short version:</strong> SubShift runs entirely on monday code, monday.com's app hosting, and
-                saves its data in monday.com's app storage. We run no servers or databases of our own for SubShift,
-                use no analytics or advertising services and do not sell or share your data. The only cookie SubShift
-                sets is a short-lived sign-in cookie while you connect it (section 3).
+                saves its data in monday.com's app storage. When you use <strong>Draft with AI</strong>, it uses
+                monday.com's built-in AI (<code>run_prompt</code>). We run no servers or databases of our own for
+                SubShift, use no analytics or advertising services, send no data to services outside monday.com and do
+                not sell or share your data. The only cookie SubShift sets is a short-lived sign-in cookie while you
+                connect it (section 3).
             </p>
         </div>
 
@@ -55,15 +57,17 @@
         </p>
 
         <h2>2. Permissions SubShift requests</h2>
-        <p>SubShift requests only these three monday.com permissions.</p>
+        <p>SubShift requests only these four monday.com permissions.</p>
         <ul>
             <li><code>boards:read</code>: read board and subitem columns, item names and groups, item dates, and subitem names, dates and status labels on boards where you use SubShift.</li>
             <li><code>boards:write</code>: create subitems, set their dates and default status, and shift or restore subitem dates.</li>
             <li><code>me:read</code>: when someone connects SubShift, read that person's ID (and the account ID, where monday.com returns it) to confirm the connection belongs to them and to this account.</li>
+            <li><code>ai:consume</code>: used only when someone clicks <strong>Draft with AI</strong> in the SubShift Templates board view. The view then asks monday.com's AI, from inside monday.com, to draft a template, using the account's monday.com AI credits. The SubShift backend never uses this permission, and the connection described below does not request it.</li>
         </ul>
         <p>
-            An account member connects SubShift once through monday.com's sign-in. The SubShift backend uses that
-            connection to check the account's plan and to count Free plan applications.
+            An account member connects SubShift once through monday.com's sign-in. That connection asks only for
+            <code>boards:read</code>, <code>boards:write</code> and <code>me:read</code>. The SubShift backend uses it
+            to check the account's plan and to count Free plan applications.
         </p>
         <p>
             Apart from that check, SubShift does not look up users or teams, email addresses, updates, comments, files or workspaces.
@@ -84,6 +88,15 @@
             it.
             When an automation runs, the SubShift backend checks monday.com's signed token, which identifies the
             account, user, board and item, and only acts within that scope.
+        </p>
+        <p>
+            <strong>Draft with AI.</strong> When you click <strong>Draft template</strong> in the Draft with AI dialog,
+            the SubShift view sends monday.com's built-in AI (<code>run_prompt</code>) only the text you entered or
+            pasted (up to 4,000 characters) and the names of the board's subitem status labels. It never sends item or
+            subitem names. The request goes directly from the view to monday.com and is not sent to the SubShift
+            backend. monday.com's AI returns suggested steps, dependencies, offsets and durations; SubShift calculates
+            the dates itself and shows the result as an unsaved draft. monday.com's handling of AI requests is
+            described in <a href="https://monday.com/l/privacy/privacy-policy/">monday.com's privacy policy</a>.
         </p>
 
         <h2>3. Data SubShift stores</h2>
@@ -114,6 +127,11 @@
             or shown. The app writes no board data to logs.
         </p>
         <p>
+            SubShift does not log or store the text you enter in Draft with AI or monday.com's raw AI reply; they are
+            held only in the open board view's memory and are gone when you close or reload it. Only a template you review and save with
+            <strong>Create template</strong> is stored, as described above under board settings and templates.
+        </p>
+        <p>
             In your browser, SubShift remembers which tab of the item view you used last in the browser's session
             storage. It is cleared when you close the tab. Connecting SubShift sets one short-lived HttpOnly sign-in
             cookie on the SubShift backend's address; it is deleted after sign-in or after 10 minutes.
@@ -121,16 +139,17 @@
 
         <h2>4. Purpose and legal basis</h2>
         <p>
-            We use the data only to provide SubShift: to build and apply templates, calculate dates, shift and restore
-            dates, run the automation action and apply your plan. Processing on behalf of your account is based on the
+            We use the data only to provide SubShift: to build and apply templates, draft templates with monday.com's AI
+            when you ask for it, calculate dates, shift and restore dates, run the automation action and apply your
+            plan. Processing on behalf of your account is based on the
             contract for the app (Art. 6(1)(b) GDPR). When you email support, we use your message to answer you
             (Art. 6(1)(b) or (f) GDPR).
         </p>
 
         <h2>5. Hosting and service providers</h2>
         <ul>
-            <li><strong>monday.com</strong> hosts the SubShift app on monday code and its storage, and will process billing for paid plans. See <a href="https://monday.com/l/privacy/privacy-policy/">monday.com's privacy policy</a>.</li>
-            <li>SubShift sends no data to any other service.</li>
+            <li><strong>monday.com</strong> hosts the SubShift app on monday code and its storage, provides the built-in AI that Draft with AI uses (charged to the account's monday.com AI credits), and will process billing for paid plans. See <a href="https://monday.com/l/privacy/privacy-policy/">monday.com's privacy policy</a>.</li>
+            <li>We run no servers or databases of our own for SubShift and use no analytics or advertising services. SubShift sends no data to services outside monday.com.</li>
             <li><strong>These web pages</strong> are hosted on GitHub Pages, which receives ordinary connection data such as IP address and requested page to deliver them. The pages use no cookies, analytics or third-party scripts. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
         </ul>
 
