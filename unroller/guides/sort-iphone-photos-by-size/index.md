@@ -1,6 +1,6 @@
 # How to sort iPhone photos by size and find your largest files
 
-By Mohamed Makled, developer of Unroller. Updated 2026-11-20.
+By Mohamed Makled, developer of Unroller. Updated 2026-12-11.
 
 The Photos app can't sort your library by file size. You can check the size of one photo or video at a time in its Info panel, and you can filter your library to videos, which are almost always the largest files. To see your biggest files in a single list, you need an app such as Unroller.
 
@@ -41,7 +41,7 @@ Unroller has a Big Size category that lists your largest photos and videos first
 
 ## Other large files hiding in your library
 
-Live Photos store a short video next to each still image, so they take roughly twice the space of a normal photo. Screen recordings are easy to forget and can run to hundreds of megabytes. Duplicates add up quietly as well: Photos collects exact copies in Collections > Utilities > Duplicates, where you can merge them.
+Live Photos store a short video next to each still image, so they take roughly twice the space of a normal photo. Screen recordings are easy to forget and can run to hundreds of megabytes. Duplicates add up quietly as well: Photos collects exact copies in Collections > Utilities > Duplicates, where you can [merge them](https://unroller.app/guides/delete-duplicate-photos-iphone/).
 
 Before you delete a long video you might want later, copy it somewhere else first: AirDrop it to a Mac, or save it to an external drive through the Files app. If you want to keep a video on the phone but not its size, Unroller's video compressor makes a smaller copy.
 
@@ -60,4 +60,5 @@ Go to Settings > Camera > Formats and choose High Efficiency, which takes about 
 ## Related
 
 - [iPhone storage still full after deleting photos? Here's why and how to fix it](https://unroller.app/guides/iphone-storage-full-after-deleting-photos/)
+- [How to find and delete duplicate photos on iPhone](https://unroller.app/guides/delete-duplicate-photos-iphone/)
 - [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/)

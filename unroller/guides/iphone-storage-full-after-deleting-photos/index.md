@@ -1,6 +1,6 @@
 # iPhone storage still full after deleting photos? Here's why and how to fix it
 
-By Mohamed Makled, developer of Unroller. Updated 2026-11-20.
+By Mohamed Makled, developer of Unroller. Updated 2026-12-11.
 
 Deleted photos stay on your iPhone for 30 days in the Recently Deleted album, and they keep using storage the whole time. Empty that album first. If the number in Settings still doesn't move, the cause is usually iCloud Photos, a storage figure that hasn't refreshed yet, or something other than photos filling up the phone.
 
@@ -39,7 +39,7 @@ Messages is a common surprise, because every photo and video in your chats is st
 
 ## 6. Delete the files that make a difference
 
-If Photos really is the biggest item, a handful of videos usually outweighs hundreds of photos. One minute of 4K video at 60 fps takes about 400 MB in the default High Efficiency format, while a photo is a few megabytes. [Find your largest photos and videos](https://unroller.app/guides/sort-iphone-photos-by-size/) first, delete what you don't need, then empty Recently Deleted again.
+If Photos really is the biggest item, a handful of videos usually outweighs hundreds of photos. One minute of 4K video at 60 fps takes about 400 MB in the default High Efficiency format, while a photo is a few megabytes. [Find your largest photos and videos](https://unroller.app/guides/sort-iphone-photos-by-size/) first, delete what you don't need, then empty Recently Deleted again. Exact copies are another quick win: [merge duplicate photos](https://unroller.app/guides/delete-duplicate-photos-iphone/) in the Photos app.
 
 ## Questions
 
@@ -54,4 +54,5 @@ Usually iCloud Photos had not finished syncing the deletion, so another device o
 ## Related
 
 - [How to sort iPhone photos by size and find your largest files](https://unroller.app/guides/sort-iphone-photos-by-size/)
+- [How to find and delete duplicate photos on iPhone](https://unroller.app/guides/delete-duplicate-photos-iphone/)
 - [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/)
