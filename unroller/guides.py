@@ -14,11 +14,12 @@ GUIDES_INDEX = {
 GUIDES = [
     {
         "slug": "iphone-storage-full-after-deleting-photos",
-        "title": "iPhone Storage Still Full After Deleting Photos? 6 Fixes",
-        "description": "Deleted photos stay in Recently Deleted for 30 days and still use space. Here is how to get the storage back, and what to check if the number won't move.",
+        "title": "iPhone Storage Full After Deleting Photos or Videos? 6 Fixes",
+        "description": "Deleted photos and videos stay in Recently Deleted for 30 days and still use space. How to get storage back, and what to check if the number won't move.",
         "h1": "iPhone storage still full after deleting photos? Here's why and how to fix it",
         "card": "Deleted photos keep using space for 30 days. Six things to check when the storage number won't move.",
         "published": "2026-11-20",
+        "modified": "2026-12-11",
         "intro": [
             "Deleted photos stay on your iPhone for 30 days in the Recently Deleted album, and they keep using storage the whole time. Empty that album first. If the number in Settings still doesn't move, the cause is usually iCloud Photos, a storage figure that hasn't refreshed yet, or something other than photos filling up the phone.",
         ],
@@ -68,7 +69,7 @@ GUIDES = [
             {
                 "h2": "6. Delete the files that make a difference",
                 "paras": [
-                    "If Photos really is the biggest item, a handful of videos usually outweighs hundreds of photos. One minute of 4K video at 60 fps takes about 400 MB in the default High Efficiency format, while a photo is a few megabytes. [Find your largest photos and videos](/guides/sort-iphone-photos-by-size/) first, delete what you don't need, then empty Recently Deleted again.",
+                    "If Photos really is the biggest item, a handful of videos usually outweighs hundreds of photos. One minute of 4K video at 60 fps takes about 400 MB in the default High Efficiency format, while a photo is a few megabytes. [Find your largest photos and videos](/guides/sort-iphone-photos-by-size/) first, delete what you don't need, then empty Recently Deleted again. Exact copies are another quick win: [merge duplicate photos](/guides/delete-duplicate-photos-iphone/) in the Photos app.",
                 ],
             },
         ],
@@ -78,15 +79,16 @@ GUIDES = [
             ("Why did photos I deleted come back?",
              "Usually iCloud Photos had not finished syncing the deletion, so another device or iCloud put the photo back. Let the sync finish on Wi-Fi, then delete the photo again if it is still there."),
         ],
-        "related": ["sort-iphone-photos-by-size", "clean-up-camera-roll-fast"],
+        "related": ["sort-iphone-photos-by-size", "delete-duplicate-photos-iphone", "clean-up-camera-roll-fast"],
     },
     {
         "slug": "sort-iphone-photos-by-size",
-        "title": "How to Sort iPhone Photos by Size and Find Large Files",
-        "description": "The Photos app can't sort by file size. Here is how to check sizes, find your biggest videos and list your largest photos and videos in one place.",
+        "title": "How to Sort iPhone Photos & Videos by Size (3 Ways)",
+        "description": "The Photos app has no size sort, but you can still find your biggest photos and videos: check one file, sort videos, or list your library by size.",
         "h1": "How to sort iPhone photos by size and find your largest files",
         "card": "The Photos app can't sort by file size. How to find the photos and videos that take up the most space.",
         "published": "2026-11-20",
+        "modified": "2026-12-11",
         "intro": [
             "The Photos app can't sort your library by file size. You can check the size of one photo or video at a time in its Info panel, and you can filter your library to videos, which are almost always the largest files. To see your biggest files in a single list, you need an app such as Unroller.",
         ],
@@ -133,7 +135,7 @@ GUIDES = [
             {
                 "h2": "Other large files hiding in your library",
                 "paras": [
-                    "Live Photos store a short video next to each still image, so they take roughly twice the space of a normal photo. Screen recordings are easy to forget and can run to hundreds of megabytes. Duplicates add up quietly as well: Photos collects exact copies in Collections > Utilities > Duplicates, where you can merge them.",
+                    "Live Photos store a short video next to each still image, so they take roughly twice the space of a normal photo. Screen recordings are easy to forget and can run to hundreds of megabytes. Duplicates add up quietly as well: Photos collects exact copies in Collections > Utilities > Duplicates, where you can [merge them](/guides/delete-duplicate-photos-iphone/).",
                     "Before you delete a long video you might want later, copy it somewhere else first: AirDrop it to a Mac, or save it to an external drive through the Files app. If you want to keep a video on the phone but not its size, Unroller's video compressor makes a smaller copy.",
                     "Once you've deleted the big files, empty Recently Deleted to get the space back. If the storage number still doesn't change, see [why iPhone storage stays full after deleting photos](/guides/iphone-storage-full-after-deleting-photos/).",
                 ],
@@ -145,7 +147,7 @@ GUIDES = [
             ("How do I make iPhone videos smaller in the future?",
              "Go to Settings > Camera > Formats and choose High Efficiency, which takes about half the space of Most Compatible. In Settings > Camera > Record Video, 1080p at 30 fps uses far less space than 4K at 60 fps."),
         ],
-        "related": ["iphone-storage-full-after-deleting-photos", "clean-up-camera-roll-fast"],
+        "related": ["iphone-storage-full-after-deleting-photos", "delete-duplicate-photos-iphone", "clean-up-camera-roll-fast"],
     },
     {
         "slug": "clean-up-camera-roll-fast",
