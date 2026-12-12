@@ -185,7 +185,16 @@
           var gqlFail = false;
           if (!isCart && CART_GQL.test(x.u.path) && /\b(cartLinesAdd|cartCreate)\b/.test(bodyText(x.e))) {
             isCart = true;
-            gqlFail = /"userErrors"\s*:\s*\[\s*\{/.test(responseText(x.e));
+            if (ok(s)) {
+              var payload;
+              try { payload = JSON.parse(responseText(x.e)); }
+              catch (_) { cartOther++; continue; }
+              var data = payload && payload.data;
+              var change = data && (data.cartLinesAdd || data.cartCreate);
+              gqlFail = !!(payload && arr(payload.errors).length) ||
+                !!(change && arr(change.userErrors).length);
+              if (!change && !gqlFail) { cartOther++; continue; }
+            }
           }
           if (isCart) {
             if (ok(s) && !gqlFail) cartOk++;
