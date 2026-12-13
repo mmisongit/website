@@ -1,72 +1,282 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Haly support</title><link rel="stylesheet" href="haly.css"><link rel="icon" href="haly-icon.png"><link rel="apple-touch-icon" href="haly-icon.png">
-<meta name="description" content="A calm journal for your GLP-1 shots, tablets, weight and wellbeing. Your records stay on your iPhone. Support, purchases, data and contact.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haly: GLP-1 Shot &amp; Pill Tracker for iPhone, No Account</title>
+<meta name="description" content="Track GLP-1 shots and pills on any schedule, see an estimated medication level for injections and keep your journal on your iPhone. No account needed.">
 <link rel="canonical" href="https://mmcapitals.com/haly/">
-<link rel="stylesheet" href="../app-structure.css"></head>
+<meta name="theme-color" content="#194D47">
+<meta name="apple-itunes-app" content="app-id=6827744232">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haly">
+<meta property="og:title" content="Haly: GLP-1 shots &amp; pills, clearly tracked">
+<meta property="og:description" content="Weekly shots, daily tablets or every few days: log doses, side effects and weight on one private timeline. No account.">
+<meta property="og:url" content="https://mmcapitals.com/haly/">
+<meta property="og:image" content="https://mmcapitals.com/haly/images/og-haly.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five Haly screens: estimated medication level, shots and pills, weight trend, discreet reminders and local data">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="haly-icon.png">
+<link rel="apple-touch-icon" href="haly-icon.png">
+<link rel="stylesheet" href="haly.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Haly: GLP-1 & Weight Tracker","operatingSystem":"iOS","applicationCategory":"HealthApplication","url":"https://mmcapitals.com/haly/","downloadUrl":"https://apps.apple.com/app/id6827744232","image":"https://mmcapitals.com/haly/images/og-haly.jpg","description":"A private journal for GLP-1 shots and pills: log doses on any schedule, track side effects and weight, and see an estimated medication level for injections. No account; records stay on the iPhone.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free download. Haly Plus is an optional auto-renewing subscription."},"author":{"@type":"Person","name":"Mohamed Makled"}},
+{"@type":"WebSite","name":"Haly","url":"https://mmcapitals.com/haly/"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Haly medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. Haly is a personal journal. It does not recommend, adjust or time doses and does not assess symptoms. You enter what your doctor prescribed; always follow your doctor's or pharmacist's instructions."}},
+{"@type":"Question","name":"Does Haly work with the Wegovy pill or Rybelsus?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose semaglutide tablet in the setup, set a daily rhythm and a reminder, and log each tablet in seconds. The estimated medication level is only calculated for injections, because tablets are absorbed too differently."}},
+{"@type":"Question","name":"Is the estimated medication level a measurement?","acceptedAnswer":{"@type":"Answer","text":"No. It is a rough estimate calculated on your iPhone from the injections you logged and the published half-life of semaglutide, tirzepatide, dulaglutide or liraglutide. It uses no lab or sensor data and is no basis for dosing decisions."}},
+{"@type":"Question","name":"What is free and what needs Haly Plus?","acceptedAnswer":{"@type":"Answer","text":"Free: logging, reminders, the weight chart, every rhythm including every few days, the full history, one medication, CSV export and encrypted backup. Haly Plus adds the estimated medication level, patterns after injection day, Apple Health weight sync, the Next Dose widget, goal weight, several medications and saving PDF summaries."}},
+{"@type":"Question","name":"Reminders do not arrive. What can I check?","acceptedAnswer":{"@type":"Answer","text":"Make sure the medication has a reminder turned on, allow notifications in Haly under Settings, then check Notifications and your Focus modes in the iOS Settings app. iOS limits how many notifications an app can plan ahead, so open Haly from time to time and it schedules the next ones."}},
+{"@type":"Question","name":"How do I restore Haly Plus?","acceptedAnswer":{"@type":"Answer","text":"Sign in with the Apple Account you used for the purchase, then open Haly, Settings, Restore purchases. To cancel, use Settings, Manage subscription, or your Apple Account settings."}},
+{"@type":"Question","name":"How do I move my journal to a new iPhone?","acceptedAnswer":{"@type":"Answer","text":"Haly has no account, so nothing syncs on its own. Create an encrypted backup under Settings, Data & backup, keep the file and its password, and restore it in Haly on the new iPhone. An iCloud or computer backup of your iPhone may also include Haly's data."}},
+{"@type":"Question","name":"How do I contact support?","acceptedAnswer":{"@type":"Answer","text":"Email support@mmcapitals.com with your iOS version, your Haly version and a short description of the issue. Please do not send health records."}}
+]}
+]}
+</script>
+</head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-    <header>
-        <div class="wrap">
-            <a class="brand" href="./" aria-label="Haly home"><img src="haly-icon.png" alt="" width="30" height="30"><span>Haly</span></a>
-            <nav aria-label="Main navigation">
-                <a href="../">All apps</a>
-                <a href="./" aria-current="page">Support</a>
-                <a href="privacy.html">Privacy</a>
-                <a href="terms.html">Terms</a>
-
-            </nav>
-        </div>
-    </header>
-<main class="wrap support-page" id="main-content">
-<div class="page-intro">
-        <h1>Haly support</h1>
-        <p>A calm journal for your GLP-1 shots, tablets, weight and wellbeing. Your records stay on your iPhone.</p>
-
-    </div>
-<nav class="support-toc" aria-label="On this page">
-        <a href="#getting-started">Getting started</a>
-        <a href="#purchases">Purchases</a>
-        <a href="#data-privacy">Data &amp; privacy</a>
-        <a href="#help">Help</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Haly home"><img src="haly-icon.png" alt="" width="30" height="30"><span>Haly</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#purchases">Free &amp; Plus</a>
+      <a href="#guides">Guides</a>
+      <a href="#help">Support</a>
     </nav>
-<section class="support-section" id="getting-started" aria-labelledby="getting-started-title">
-<h2 id="getting-started-title">Getting started</h2>
-<ol><li>Open Haly and choose to start your own journal, or explore the demo first.</li><li>Add your medication with its amount, form and schedule.</li><li>Log each dose, your weight and how you feel. You can correct or delete any entry later.</li></ol>
-</section>
-<section class="support-section" id="purchases" aria-labelledby="purchases-title">
-<h2 id="purchases-title">Purchases</h2>
-<h3>Haly Plus</h3>
-<p>Logging, the full history, one medication, export and backup are free. Haly Plus adds reminders, the weight trend chart and several medications. It is available as a yearly subscription, with a free trial where offered, or as a monthly subscription. The App Store shows your local price before you confirm.</p>
-<h3>Restore a subscription</h3>
-<p>Use the same Apple Account as for your purchase. Open Haly → Settings → Restore purchases. To cancel, use Settings → Manage subscription or your Apple Account settings.</p>
-</section>
-<section class="support-section" id="data-privacy" aria-labelledby="data-privacy-title">
-<h2 id="data-privacy-title">Data &amp; privacy</h2>
-<h3>Moving to a new iPhone</h3>
-<p>Haly has no account. Create an encrypted backup under Settings → Data &amp; backup, keep the file and its password, and restore it in Haly on the new iPhone. iCloud or computer backups of your iPhone may also include Haly’s data.</p><p>Health records stay on your device. Apple and RevenueCat handle purchases. Read the <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms of use</a>. Haly does not give medical advice.</p>
-</section>
-<section class="support-section" id="help" aria-labelledby="help-title">
-<h2 id="help-title">Help &amp; troubleshooting</h2>
-<h3>Reminders do not arrive</h3>
-<ul><li>Check that Haly Plus is active and that the medication has “Reminder on”.</li><li>In Haly, open Settings → Reminders &amp; notifications and allow notifications.</li><li>In the iOS Settings app, check Notifications → Haly and your Focus modes.</li><li>Open Haly from time to time: iOS allows a limited number of scheduled notifications, and Haly plans further reminders when you open it.</li></ul>
-<div class="contact-panel card"><h3>Contact support</h3>
-<p>Need help? Email <a href="mailto:support@mmcapitals.com?subject=Haly%20support">support@mmcapitals.com</a> with your iOS version, Haly version and a description of the issue. Please avoid sending health records.</p>
-</div>
+  </div>
+</header>
+
+<main id="main-content">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">GLP-1 &amp; weight journal for iPhone</p>
+      <h1 id="hero-title">GLP-1 shots &amp; pills, <em>clearly tracked.</em></h1>
+      <p class="lede">Log every dose in seconds and see an estimate of how much of your injected medication is still active – for weekly shots, daily tablets or every few days. No account.</p>
+      <div class="cta">
+        <a class="download-link" href="https://apps.apple.com/app/id6827744232?pt=127515296&amp;ct=web-landing&amp;mt=8" aria-label="Download Haly on the App Store"><img src="images/app-store-badge.svg" alt="Download on the App Store" width="144" height="48"></a>
+        <p class="cta-note">Free download · Haly Plus optional</p>
+      </div>
+      <ul class="hero-points">
+        <li>Set up in 4 steps</li>
+        <li>Reminders free</li>
+        <li>Stays on your iPhone</li>
+      </ul>
+    </div>
+    <div class="hero-shot">
+      <img src="images/01-level.jpg" width="720" height="1564" alt="Haly Progress screen with the estimated tirzepatide level as a curve, an estimate from logged doses and the published half-life" fetchpriority="high">
+    </div>
+  </div>
 </section>
 
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What Haly does</p>
+      <h2 id="features-title">Your GLP-1 week, clear at a glance</h2>
+      <p>One timeline for doses, side effects, weight and notes. You enter what your doctor prescribed – Haly never recommends a dose.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="tag plus">Haly Plus</span>
+        <h3>Estimated medication level</h3>
+        <p>A curve of how much of your injected doses is estimated to remain, from your own entries and the published half-life of semaglutide, tirzepatide, dulaglutide or liraglutide. A dashed line shows the course if you log no further dose.</p>
+        <p class="fine">Injections only. Not a measurement and not medical advice. <a href="medication-level.html">How the estimate works</a></p>
+      </article>
+      <article class="card">
+        <span class="tag">Free</span>
+        <h3>Shots &amp; oral GLP-1, any rhythm</h3>
+        <p>Weekly pens, daily tablets such as the Wegovy pill or Rybelsus, or every N days counted from your last dose. Log amount, time and injection site in seconds.</p>
+        <p class="fine"><a href="oral-glp1.html">Tracking GLP-1 tablets</a></p>
+      </article>
+      <article class="card">
+        <span class="tag">Weight free · Patterns Plus</span>
+        <h3>Side-effect patterns &amp; weight trend</h3>
+        <p>Log how you feel next to each dose. Haly Plus groups the symptoms you logged by days since your last shot. The weight chart in kg or lb is free, over 30 days, 90 days or all time.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Reminders free · Widget Plus</span>
+        <h3>Discreet reminders &amp; Lock Screen widget</h3>
+        <p>Reminders never show the medication name or amount. With Haly Plus, the Next Dose widget sits on your Home or Lock Screen.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Free</span>
+        <h3>No account, local records</h3>
+        <p>No sign-up and no cloud sync. Export a CSV, create a password-encrypted backup, and preview a PDF summary for your next appointment (saving and sharing PDFs needs Haly Plus).</p>
+        <p class="fine"><a href="private-glp1-tracker.html">Why Haly has no account</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="screens-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="screens-title">See it in the app</h2>
+    </div>
+    <ul class="gallery">
+      <li><img src="images/01-level.jpg" width="720" height="1564" loading="lazy" decoding="async" alt="Your estimated medication level: Progress screen with the estimated level curve"></li>
+      <li><img src="images/02-shots-pills.jpg" width="720" height="1564" loading="lazy" decoding="async" alt="Shots and pills on any schedule: Today screen with a logged tablet and the next injection"></li>
+      <li><img src="images/03-weight.jpg" width="720" height="1564" loading="lazy" decoding="async" alt="Watch your weight trend: weight chart over 90 days with a goal weight"></li>
+      <li><img src="images/04-reminders.jpg" width="720" height="1564" loading="lazy" decoding="async" alt="Discreet dose reminders: setup step with a neutral Lock Screen reminder"></li>
+      <li><img src="images/05-private.jpg" width="720" height="1564" loading="lazy" decoding="async" alt="No account, stays on iPhone: Data and backup screen with PDF summary, CSV export and encrypted backup"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="getting-started" aria-labelledby="start-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Getting started</p>
+      <h2 id="start-title">Set up in four steps</h2>
+      <p>About half a minute, no account. Prefer to look around first? Choose “Start without medication”.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Medication</strong>Pick semaglutide, tirzepatide, liraglutide, dulaglutide or semaglutide tablets – or type any name.</li>
+      <li><strong>Dose &amp; rhythm</strong>Choose the strength from your pack and the rhythm you were prescribed: daily, weekly or every N days.</li>
+      <li><strong>Last dose</strong>For injections, a live preview of your estimated level appears. For tablets, the next 7 planned doses.</li>
+      <li><strong>Reminder</strong>Optional and discreet. Skip it with one tap.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="purchases" aria-labelledby="plans-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Purchases</p>
+      <h2 id="plans-title">Free vs. Haly Plus</h2>
+      <p>The free journal is complete for one medication. Haly Plus adds deeper views.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="sub">No time limit.</p>
+        <ul>
+          <li>Log doses, weight, wellbeing and notes</li>
+          <li>Daily, weekly and every-N-days rhythms<span>Injections and tablets</span></li>
+          <li>Discreet reminders</li>
+          <li>Weight chart<span>kg or lb · 30 days, 90 days, all time</span></li>
+          <li>Full, searchable history</li>
+          <li>One medication</li>
+          <li>CSV export and encrypted backup</li>
+        </ul>
+      </div>
+      <div class="plan plus">
+        <h3>Haly Plus</h3>
+        <p class="sub">Yearly with a 7-day free trial where offered, or monthly.</p>
+        <ul>
+          <li>Estimated medication level<span>Injections only · an estimate, not a measurement</span></li>
+          <li>Patterns after injection day</li>
+          <li>Apple Health<span>Optional, weight only</span></li>
+          <li>Next Dose widget for Home and Lock Screen</li>
+          <li>Goal weight with a progress bar</li>
+          <li>Several medications</li>
+          <li>Save and share PDF summaries</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">The App Store shows your local price before you confirm. Before a trial starts, Haly shows its dates: unlocked today, a reminder before the trial ends if notifications are on, and the day the subscription starts with its price. Subscriptions renew automatically unless canceled at least 24 hours before the end of the period; manage them in your Apple Account settings. If Haly Plus ends, all your records stay.</p>
+  </div>
+</section>
+
+<section class="section" id="data-privacy" aria-labelledby="privacy-title">
+  <div class="wrap narrow">
+    <p class="eyebrow">Data &amp; privacy</p>
+    <h2 id="privacy-title">Your journal stays on your iPhone</h2>
+    <p>Medication names, doses, weights, symptoms and notes are stored only on your device and are never sent to us. Apple and RevenueCat handle purchases. Amplitude receives pseudonymous usage events, such as which setup step was viewed – never journal contents. Haly shows no ads.</p>
+    <p>This website uses no cookies, no analytics and no third-party fonts or scripts. Details in the <a href="privacy.html">privacy policy</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="guides" aria-labelledby="guides-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Guides</p>
+      <h2 id="guides-title">Read before you track</h2>
+    </div>
+    <ul class="guide-links">
+      <li><a href="oral-glp1.html"><strong>Oral GLP-1 tracker</strong><span>A daily routine for the Wegovy pill and Rybelsus: reminders, symptoms and weight on one timeline.</span></a></li>
+      <li><a href="medication-level.html"><strong>Estimated medication level</strong><span>How half-life estimates for semaglutide, tirzepatide, liraglutide and dulaglutide work – and their limits.</span></a></li>
+      <li><a href="private-glp1-tracker.html"><strong>Private GLP-1 journal</strong><span>Why Haly has no account, and what does leave your phone.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section faq" id="help" aria-labelledby="help-title">
+  <div class="wrap narrow">
+    <p class="eyebrow">Help</p>
+    <h2 id="help-title">Support &amp; FAQ</h2>
+    <details>
+      <summary>Is Haly medical advice?</summary>
+      <div class="answer"><p>No. Haly is a personal journal. It does not recommend, adjust or time doses and does not assess symptoms. You enter what your doctor prescribed; always follow your doctor's or pharmacist's instructions.</p></div>
+    </details>
+    <details>
+      <summary>Does Haly work with the Wegovy pill or Rybelsus?</summary>
+      <div class="answer"><p>Yes. Choose semaglutide tablet in the setup, set a daily rhythm and a reminder, and log each tablet in seconds. The estimated medication level is only calculated for injections, because tablets are absorbed too differently. <a href="oral-glp1.html">More on oral GLP-1</a></p></div>
+    </details>
+    <details>
+      <summary>Is the estimated medication level a measurement?</summary>
+      <div class="answer"><p>No. It is a rough estimate calculated on your iPhone from the injections you logged and the published half-life of semaglutide, tirzepatide, dulaglutide or liraglutide. It uses no lab or sensor data and is no basis for dosing decisions. <a href="medication-level.html">How it works</a></p></div>
+    </details>
+    <details>
+      <summary>What is free and what needs Haly Plus?</summary>
+      <div class="answer"><p>Free: logging, reminders, the weight chart, every rhythm including every few days, the full history, one medication, CSV export and encrypted backup. Haly Plus adds the estimated medication level, patterns after injection day, Apple Health weight sync, the Next Dose widget, goal weight, several medications and saving PDF summaries.</p></div>
+    </details>
+    <details>
+      <summary>Reminders do not arrive. What can I check?</summary>
+      <div class="answer"><p>Make sure the medication has a reminder turned on, allow notifications in Haly under Settings, then check Notifications and your Focus modes in the iOS Settings app. iOS limits how many notifications an app can plan ahead, so open Haly from time to time and it schedules the next ones.</p></div>
+    </details>
+    <details>
+      <summary>How do I restore Haly Plus?</summary>
+      <div class="answer"><p>Sign in with the Apple Account you used for the purchase, then open Haly, Settings, Restore purchases. To cancel, use Settings, Manage subscription, or your Apple Account settings.</p></div>
+    </details>
+    <details>
+      <summary>How do I move my journal to a new iPhone?</summary>
+      <div class="answer"><p>Haly has no account, so nothing syncs on its own. Create an encrypted backup under Settings, Data &amp; backup, keep the file and its password, and restore it in Haly on the new iPhone. An iCloud or computer backup of your iPhone may also include Haly's data.</p></div>
+    </details>
+    <details>
+      <summary>How do I contact support?</summary>
+      <div class="answer"><p>Email <a href="mailto:support@mmcapitals.com?subject=Haly%20support">support@mmcapitals.com</a> with your iOS version, your Haly version and a short description of the issue. Please do not send health records.</p></div>
+    </details>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>Start your GLP-1 journal</h2>
+        <p>Free download. No account. Your records stay on your iPhone.</p>
+      </div>
+      <a class="download-link" href="https://apps.apple.com/app/id6827744232?pt=127515296&amp;ct=web-landing&amp;mt=8" aria-label="Download Haly on the App Store"><img src="images/app-store-badge.svg" alt="Download on the App Store" width="144" height="48" loading="lazy"></a>
+    </div>
+  </div>
+</section>
 </main>
-<footer>
-        <div class="wrap app-footer">
-            <nav aria-label="Footer navigation">
-                <a href="../">All apps</a>
-                <a href="./">Support</a>
-                <a href="privacy.html">Privacy</a>
-                <a href="terms.html">Terms</a>
-            </nav>
-            <a class="footer-contact" href="mailto:support@mmcapitals.com?subject=Haly%20support">support@mmcapitals.com</a>
-            <p>© 2026 Mohamed Makled</p>
-        </div>
-    </footer>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Footer navigation">
+        <a href="../">All apps</a>
+        <a href="./#help">Support</a>
+        <a href="oral-glp1.html">Oral GLP-1</a>
+        <a href="medication-level.html">Medication level</a>
+        <a href="private-glp1-tracker.html">Private journal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+    <p>Provider: Mohamed Makled · <a href="mailto:support@mmcapitals.com?subject=Haly%20support">support@mmcapitals.com</a></p>
+    <p class="disclaimer">Haly is for personal record keeping and does not provide medical advice. Always follow your doctor's instructions. Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc. Wegovy, Ozempic and Rybelsus are trademarks of Novo Nordisk; Mounjaro and Zepbound of Eli Lilly. Haly is not affiliated with them.</p>
+    <p>© 2026 Mohamed Makled</p>
+  </div>
+</footer>
 </body>
 </html>
