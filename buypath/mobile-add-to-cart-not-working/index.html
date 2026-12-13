@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Add to Cart Not Working on Mobile? What to Check</title>
+<meta name="description" content="Add to Cart works on desktop but not on phones? Find the overlay, sticky bar or script that blocks the tap and debug iPhone Safari and Android.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mmcapitals.com/buypath/mobile-add-to-cart-not-working/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BuyPath">
+<meta property="og:title" content="Shopify Add to Cart Not Working on Mobile? What to Check">
+<meta property="og:description" content="Add to Cart works on desktop but not on phones? Find the overlay, sticky bar or script that blocks the tap and debug iPhone Safari and Android.">
+<meta property="og:url" content="https://mmcapitals.com/buypath/mobile-add-to-cart-not-working/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://mmcapitals.com/buypath/social.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify Add to Cart not working on mobile: what to check", "description": "Add to Cart works on desktop but not on phones? Find the overlay, sticky bar or script that blocks the tap and debug iPhone Safari and Android.", "url": "https://mmcapitals.com/buypath/mobile-add-to-cart-not-working/", "mainEntityOfPage": "https://mmcapitals.com/buypath/mobile-add-to-cart-not-working/", "image": "https://mmcapitals.com/buypath/social.png", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}, "publisher": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyPath", "item": "https://mmcapitals.com/buypath/"}, {"@type": "ListItem", "position": 2, "name": "Shopify Add to Cart not working on mobile", "item": "https://mmcapitals.com/buypath/mobile-add-to-cart-not-working/"}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my Shopify Add to Cart button not work on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Often a cookie banner, popup or chat widget covers it, or a script fails only in Safari. Safari's Web Inspector on a Mac shows the errors and whether a cart request was sent."}}, {"@type": "Question", "name": "Can a cookie banner block Add to Cart on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if it covers the button. Shopify's cookie banner appears only to visitors in the regions you configure, so test with the banner visible and choose a position that leaves the button free."}}, {"@type": "Question", "name": "Why does the sticky Add to Cart bar fail when the main button works?", "acceptedAnswer": {"@type": "Answer", "text": "The sticky bar is separate code from your theme or an app. It may not pass the selected variant or may sit under another overlay. Tap both buttons and check /cart after each."}}]}</script>
+</head>
+<body>
+<header><a class="brand" href="../"><img width="34" height="34" src="../icon.png" alt="">BuyPath</a><a href="../#check">Free store check →</a></header>
+<main class="guide">
+<h1>Shopify Add to Cart not working on mobile: what to check</h1>
+<p class="note">Last updated <time datetime="2026-12-13">13 December 2026</time></p>
+<p>Add to Cart works on your laptop, but on a phone the tap does nothing or the cart stays empty. Product, variants and stock are the same on every device, so look at what covers the page on a small screen and which scripts run there. If desktop fails too, start with the <a href="../add-to-cart-not-working/">general Add to Cart guide</a>.</p>
+<h2>Start with the free store check</h2>
+<p>The <a href="../#check">free store check</a> checks that a product page and its data, the empty cart and the checkout route respond. It adds nothing to the cart and clicks no buttons (it may start an empty checkout session), so it can't see an overlay, but it rules out a store that is down, password protected or not serving product data.</p>
+<h2>Narrow it down</h2>
+<ol>
+<li><strong>Compare devices.</strong> Open the same product and variant in a private window on a phone and a desktop, then on desktop with the device toolbar in Chrome DevTools at a phone width. If it fails there too, suspect the mobile layout or a script for small screens. If only a real phone fails, look at its browser, including in-app browsers such as Instagram's.</li>
+<li><strong>Close every overlay.</strong> Dismiss cookie banners, popups and chat bubbles, then tap again. Shopify's <a href="https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/privacy-settings">cookie banner</a> appears to visitors in the regions you configure, at the position you choose, so a shopper abroad can see a banner you never see. Shopify describes <a href="https://help.shopify.com/en/manual/online-store/themes/theme-structure/extend/apps">app embeds</a> as app elements that float or display as an overlay; turn them off one at a time under App embeds in the theme editor.</li>
+<li><strong>Find what sits on top of the button.</strong> In the device toolbar, pick the element selector in DevTools and click the button. If it highlights a banner, an empty container or a sticky bar instead of the button, that element takes the tap.</li>
+<li><strong>Test the sticky button separately.</strong> Many themes and apps add a second Add to Cart bar on phones when you scroll past the main button. It is separate code and can send the wrong variant or nothing. Tap each button once and check <code>/cart</code> after each.</li>
+<li><strong>Read the request.</strong> With remote debugging (below), watch the Network tab while you tap. No request to <code>/cart/add.js</code> or <code>/cart/add</code> means the tap never reached Shopify; a 422 response is a product or stock problem (see the <a href="../add-to-cart-not-working/">Add to Cart guide</a>).</li>
+</ol>
+<h2>iPhone Safari is not the device preview</h2>
+<p>The device toolbar simulates screen size and touch, but the page still runs in Chrome. A script error only Safari throws, or a content blocker that stops a cart script, won't show up there. Test on a real iPhone, with content blockers on and off.</p>
+<h2>Debug on a real phone</h2>
+<ul>
+<li><strong>iPhone:</strong> turn on Web Inspector in the iPhone's Safari settings under Advanced, connect it to a Mac with a cable and open the page from Safari's Develop menu on the Mac (<a href="https://developer.apple.com/documentation/safari-developer-tools/inspecting-ios">Apple's steps</a>).</li>
+<li><strong>Android:</strong> turn on USB debugging in Developer options, connect the phone and open <code>chrome://inspect#devices</code> in Chrome on your computer (<a href="https://developer.chrome.com/docs/devtools/remote-debugging">Chrome's steps</a>).</li>
+</ul>
+<p>Both show the phone's console and Network tab; read the first error after the tap.</p>
+<p>An example: on an iPhone, Add to Cart does nothing; on desktop it works. In Web Inspector, the Network tab shows no request after the tap and the console no error. The element selector highlights an invisible container from a newsletter popup's app embed that still covers the lower half of the screen after the popup closed. With that embed off, the tap adds the item. The fix belongs in the popup app, not the product.</p>
+<h2>What this does not tell you</h2>
+<ul>
+<li>Whether the right variant, price and quantity are in the cart. Check <code>/cart</code> yourself.</li>
+<li>Whether checkout works on the phone. See the <a href="../checkout-not-working/">checkout guide</a>.</li>
+<li>Whether every phone is affected. Shoppers use devices, browser versions and regions you didn't test.</li>
+</ul>
+<h2 id="faq">Questions</h2>
+<h3>Why does my Shopify Add to Cart button not work on iPhone?</h3>
+<p>Often a cookie banner, popup or chat widget covers it, or a script fails only in Safari. Safari's Web Inspector on a Mac shows the errors and whether a cart request was sent.</p>
+<h3>Can a cookie banner block Add to Cart on mobile?</h3>
+<p>Yes, if it covers the button. Shopify's cookie banner appears only to visitors in the regions you configure, so test with the banner visible and choose a position that leaves the button free.</p>
+<h3>Why does the sticky Add to Cart bar fail when the main button works?</h3>
+<p>The sticky bar is separate code from your theme or an app. It may not pass the selected variant or may sit under another overlay. Tap both buttons and check /cart after each.</p>
+<h2>Next step</h2>
+<p><a class="button" href="../#check">Run the free store check</a></p>
+<p>After you fix it, <a href="https://apps.shopify.com/buypath?utm_source=mmcapitals&amp;utm_medium=guide&amp;utm_campaign=buypath&amp;utm_content=mobile-add-to-cart-not-working">install BuyPath from the Shopify App Store</a> to repeat the test on a schedule. It selects a variant, adds it to the cart and opens checkout in an emulated iPhone and on desktop, stops before payment, and emails a screenshot when a step fails. Emulation isn't a real iPhone, so still tap through on your own phone after changes. The free plan covers one product with a weekly check.</p>
+<h2>Related guides</h2>
+<ul><li><a href="../add-to-cart-not-working/">Shopify Add to Cart not working</a></li><li><a href="../cart-not-updating/">Shopify cart not updating after Add to Cart</a></li><li><a href="../checkout-not-working/">Shopify checkout not working</a></li></ul>
+</main>
+<footer><p>BuyPath is made by <a href="https://mmcapitals.com/">MMCapitals</a>. Not affiliated with Shopify. · <a href="https://buypath.fly.dev/privacy">App privacy</a> · <a href="mailto:support@mmcapitals.com">support@mmcapitals.com</a></p></footer>
+</body>
+</html>

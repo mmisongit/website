@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Cart Not Updating After Add to Cart? Find the Cause</title>
+<meta name="description" content="Item added but the cart drawer stays empty or the count won&#x27;t change? Check /cart/add.js and /cart.js, then the sections and events that refresh your drawer.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mmcapitals.com/buypath/cart-not-updating/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BuyPath">
+<meta property="og:title" content="Shopify Cart Not Updating After Add to Cart? Find the Cause">
+<meta property="og:description" content="Item added but the cart drawer stays empty or the count won&#x27;t change? Check /cart/add.js and /cart.js, then the sections and events that refresh your drawer.">
+<meta property="og:url" content="https://mmcapitals.com/buypath/cart-not-updating/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://mmcapitals.com/buypath/social.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify cart not updating after Add to Cart: find where it stops", "description": "Item added but the cart drawer stays empty or the count won't change? Check /cart/add.js and /cart.js, then the sections and events that refresh your drawer.", "url": "https://mmcapitals.com/buypath/cart-not-updating/", "mainEntityOfPage": "https://mmcapitals.com/buypath/cart-not-updating/", "image": "https://mmcapitals.com/buypath/social.png", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}, "publisher": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyPath", "item": "https://mmcapitals.com/buypath/"}, {"@type": "ListItem", "position": 2, "name": "Shopify cart not updating after Add to Cart", "item": "https://mmcapitals.com/buypath/cart-not-updating/"}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my Shopify cart only update after I refresh the page?", "acceptedAnswer": {"@type": "Answer", "text": "Shopify added the item, but the theme didn't redraw the cart. Check the add-to-cart response for the sections the theme asked for, and the console for errors after the click."}}, {"@type": "Question", "name": "How can I tell whether Shopify actually added the item?", "acceptedAnswer": {"@type": "Answer", "text": "Open /cart.js in the same browser. If the item is listed there, the cart was updated and only the drawer or cart count is out of date."}}, {"@type": "Question", "name": "What does a 422 error on /cart/add.js mean?", "acceptedAnswer": {"@type": "Answer", "text": "Shopify rejected the item, for example because it is sold out or the variant can't be found. That is a product or stock problem, not a drawer problem."}}]}</script>
+</head>
+<body>
+<header><a class="brand" href="../"><img width="34" height="34" src="../icon.png" alt="">BuyPath</a><a href="../#check">Free store check →</a></header>
+<main class="guide">
+<h1>Shopify cart not updating after Add to Cart: find where it stops</h1>
+<p class="note">Last updated <time datetime="2026-12-13">13 December 2026</time></p>
+<p>A shopper clicks Add to Cart, the button reacts, but the cart drawer stays empty, the cart count doesn't change, or the item only appears after a reload. Often Shopify did add the item and only the page failed to show it. This guide covers that case. If Shopify rejected the item, the <a href="../add-to-cart-not-working/">Add to Cart guide</a> is the right place.</p>
+<h2>First: did Shopify accept the item?</h2>
+<p>In Chrome DevTools, open Network, filter for <code>cart</code> and click Add to Cart once. Most themes call <code>/cart/add.js</code> from Shopify's <a href="https://shopify.dev/docs/api/ajax/reference/cart">Ajax Cart API</a>.</p>
+<ul>
+<li><strong>Status 200:</strong> Shopify documents the response as the line items that were added. The cart was updated.</li>
+<li><strong>Status 422:</strong> Shopify rejected the item, with a description such as “Cannot find variant” or that the product is already sold out. That isn't a display problem; see the <a href="../add-to-cart-not-working/">Add to Cart guide</a>.</li>
+</ul>
+<p>Then open <code>/cart.js</code> in a new tab of the same browser. It returns the cart as JSON. If the item is listed there, the cart is fine and only the drawer or the count is out of date.</p>
+<h2>Find why the drawer didn't refresh</h2>
+<ol>
+<li><strong>Reload the page.</strong> If the item appears after a reload, the refresh after the click failed, not the cart.</li>
+<li><strong>Check the sections in the response.</strong> With bundled section rendering, a theme can ask the add request to return the HTML of up to five sections, such as the drawer and the cart icon, under a <code>sections</code> key. Look for a <code>sections</code> parameter in the request and for that key in the response. Shopify's <a href="https://shopify.dev/docs/api/section-rendering">Section Rendering API</a> returns <code>null</code> for a section that fails to render, for example when the theme asks for a section ID that no longer exists.</li>
+<li><strong>Look for the follow-up request.</strong> Themes that don't use bundled sections usually fetch <code>/cart.js</code> or the drawer section right after the add. If that request is missing or fails, the drawer keeps its old content.</li>
+<li><strong>Read the console.</strong> An error right after the click often means the script couldn't find the element it wanted to replace, for example after a theme update or a template edit.</li>
+<li><strong>Compare buttons.</strong> Many themes announce a cart change with their own JavaScript event, and the drawer and count listen for it. A quick-add, upsell or bundle app that adds items with its own request may not send that event. If the product page button refreshes the drawer but the app's button doesn't, start with the app.</li>
+<li><strong>Rule out stale data.</strong> If a private window shows the right count and your normal window doesn't, a script or app may be drawing the cart from data it saved earlier. Clear the site's data and test again.</li>
+</ol>
+<p>An example: after a theme update, the cart count changes but the drawer stays empty. <code>/cart/add.js</code> returns 200, and <code>/cart.js</code> lists the item. The response's <code>sections</code> key contains HTML for the cart icon but <code>null</code> for the drawer, because a custom script still asks for the drawer's old section ID. Updating the ID in the script fixes the drawer; no product or cart setting was involved.</p>
+<h2>Record the click</h2>
+<p>With Preserve log on, click Add to Cart once and <a href="https://developer.chrome.com/docs/devtools/network/reference#save-as-har">export a sanitized HAR file</a>. The HAR analysis in the <a href="../#test">guided test</a> reads it locally in your browser and reports whether an add-to-cart request was recorded and whether Shopify accepted or rejected it. If it was accepted and the drawer stayed empty, work through the display checks above. HAR files can contain cookies and personal data, so share only redacted findings.</p>
+<h2>What this does not tell you</h2>
+<ul>
+<li>Whether the right variant, price and quantity are in the cart. Compare the line in <code>/cart.js</code> with what you selected.</li>
+<li>Whether checkout opens with those items. See the <a href="../checkout-not-working/">checkout guide</a>.</li>
+<li>Whether shoppers on phones see the same. For phones, also read the <a href="../mobile-add-to-cart-not-working/">mobile guide</a>.</li>
+</ul>
+<h2 id="faq">Questions</h2>
+<h3>Why does my Shopify cart only update after I refresh the page?</h3>
+<p>Shopify added the item, but the theme didn't redraw the cart. Check the add-to-cart response for the sections the theme asked for, and the console for errors after the click.</p>
+<h3>How can I tell whether Shopify actually added the item?</h3>
+<p>Open /cart.js in the same browser. If the item is listed there, the cart was updated and only the drawer or cart count is out of date.</p>
+<h3>What does a 422 error on /cart/add.js mean?</h3>
+<p>Shopify rejected the item, for example because it is sold out or the variant can't be found. That is a product or stock problem, not a drawer problem.</p>
+<h2>Next step</h2>
+<p><a class="button" href="../#test">Start the guided test</a></p>
+<p>To repeat the add-to-cart and checkout path on a schedule, <a href="https://apps.shopify.com/buypath?utm_source=mmcapitals&amp;utm_medium=guide&amp;utm_campaign=buypath&amp;utm_content=cart-not-updating">install BuyPath from the Shopify App Store</a>. It adds a product to the cart and opens checkout in an emulated iPhone and on desktop, stops before payment, and emails a screenshot when a step fails. It doesn't verify which items the cart shows, so keep checking <code>/cart.js</code> after cart changes. The free plan covers one product with a weekly check.</p>
+<h2>Related guides</h2>
+<ul><li><a href="../add-to-cart-not-working/">Shopify Add to Cart not working</a></li><li><a href="../mobile-add-to-cart-not-working/">Shopify Add to Cart not working on mobile</a></li><li><a href="../checkout-not-working/">Shopify checkout not working</a></li></ul>
+</main>
+<footer><p>BuyPath is made by <a href="https://mmcapitals.com/">MMCapitals</a>. Not affiliated with Shopify. · <a href="https://buypath.fly.dev/privacy">App privacy</a> · <a href="mailto:support@mmcapitals.com">support@mmcapitals.com</a></p></footer>
+</body>
+</html>

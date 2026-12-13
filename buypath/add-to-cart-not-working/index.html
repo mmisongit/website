@@ -31,7 +31,7 @@
 <li>Open the product in a private window on a phone and a desktop. Note the device, product and variant that fail.</li>
 <li>On desktop, open the browser console and click Add to Cart. A red error right after the click usually points to a theme or app script.</li>
 <li>Try a second product. If only one fails, start with product settings. If all fail, start with the theme and apps.</li>
-<li>Open <code>/cart</code> as well as the cart drawer. If the item is on <code>/cart</code> but not in the drawer, only the drawer failed to refresh.</li>
+<li>Open <code>/cart</code> as well as the cart drawer. If the item is on <code>/cart</code> but not in the drawer, only the drawer failed to refresh; see <a href="../cart-not-updating/">cart not updating</a>.</li>
 </ol>
 <h2>Read the add-to-cart request</h2>
 <p>In Chrome DevTools, open Network, filter for <code>cart</code> and click Add to Cart once. Most themes call <code>/cart/add.js</code> or <code>/cart/add</code> from Shopify's <a href="https://shopify.dev/docs/api/ajax/reference/cart">Ajax Cart API</a>; custom storefronts may send a GraphQL <code>cartLinesAdd</code> request.</p>
@@ -49,11 +49,7 @@
 <li>If the button is missing on every product, check that the buy buttons block is still in the product template.</li>
 </ol>
 <h2>It fails only on mobile</h2>
-<ul>
-<li>Cookie banners, popups and chat widgets can cover the button on small screens. Close every overlay and tap again.</li>
-<li>Test any sticky or quick-add button separately, and the in-app browsers shoppers arrive from, such as Instagram.</li>
-<li>Device previews emulate a phone but don't run its browser. Confirm on a real phone; for an iPhone, Safari's Web Inspector on a Mac shows its console errors.</li>
-</ul>
+<p>If Add to Cart works on desktop but not on phones, an overlay over the button, a separate sticky button or the phone's browser is the usual cause. The <a href="../mobile-add-to-cart-not-working/">mobile Add to Cart guide</a> shows how to find it on a real device.</p>
 <h2>It broke after an app change</h2>
 <p>Shopify says that <a href="https://help.shopify.com/en/manual/apps/uninstalling-apps">some apps add theme code that isn't automatically removed</a> when you uninstall them. Leftover snippets can still break the click.</p>
 <ol>
@@ -80,7 +76,7 @@
 <p><a class="button" href="../#check">Run the free store check</a></p>
 <p>To repeat the test on a schedule after you fix it, <a href="https://apps.shopify.com/buypath?utm_source=mmcapitals&amp;utm_medium=guide&amp;utm_campaign=buypath&amp;utm_content=add-to-cart-not-working">install BuyPath from the Shopify App Store</a>. It adds a product to the cart and opens checkout on mobile and desktop, stops before payment, and emails a screenshot when a step fails. A free plan is available.</p>
 <h2>Related guides</h2>
-<ul><li><a href="../checkout-not-working/">Shopify checkout not working</a></li><li><a href="../shopify-no-sales/">Shopify store with traffic but no sales</a></li></ul>
+<ul><li><a href="../mobile-add-to-cart-not-working/">Shopify Add to Cart not working on mobile</a></li><li><a href="../cart-not-updating/">Shopify cart not updating after Add to Cart</a></li><li><a href="../checkout-not-working/">Shopify checkout not working</a></li></ul>
 </main>
 <footer><p>BuyPath is made by <a href="https://mmcapitals.com/">MMCapitals</a>. Not affiliated with Shopify. · <a href="https://buypath.fly.dev/privacy">App privacy</a> · <a href="mailto:support@mmcapitals.com">support@mmcapitals.com</a></p></footer>
 </body>
