@@ -40,7 +40,7 @@
 <p id="pf-error" class="error" role="alert" hidden></p>
 <button id="pf-submit" type="submit">Check my store</button>
 </form>
-<p id="pf-scope" class="hint">From your address, only the public part goes to the checker, with the page name and a source category. Query strings and fragments are removed. A check may start an empty checkout session. <a href="privacy/">Privacy</a></p>
+<p id="pf-scope" class="hint">From your address, only the public part goes to the checker, with the page name and a source category (not with Do Not Track or Global Privacy Control). Query strings and fragments are removed. A check may start an empty checkout session. <a href="privacy/">Privacy</a></p>
 <div id="pf-status" class="sr" role="status" aria-live="polite"></div>
 <div id="pf-result" hidden></div>
 <noscript><p>Enable JavaScript to run the store check, or use the troubleshooting guides below.</p></noscript>
@@ -52,7 +52,7 @@
 <li>No order and no payment test. For payments, use <a href="https://help.shopify.com/en/manual/checkout-settings/test-orders">Shopify’s test orders</a>.</li>
 <li>Bot protection and password pages are respected, never bypassed.</li>
 <li>Limits: 5 checks per 10 minutes and 20 per day from one network; each store at most 3 times per 10 minutes.</li>
-<li>Mohamed Makled operates this checker on Fly.io in Frankfurt, Germany. When you run a check, the service receives your public store URL and IP address, plus the page name and a source category, and requests the pages from Shopify. To limit abuse, it keeps the store domain for about 10 minutes and the IP address or IPv6 network prefix for up to about 24 hours after the last check, in memory only. Application logs exclude URLs, domains and IP addresses. <a href="mailto:support@mmcapitals.com">Contact the operator</a>.</li>
+<li>Mohamed Makled operates this checker on Fly.io in Frankfurt, Germany. When you run a check, the service receives your public store URL and IP address, plus the page name and a source category (not with Do Not Track or Global Privacy Control), and requests the pages from Shopify. To limit abuse, it keeps the store domain for about 10 minutes and the IP address or IPv6 network prefix for up to about 24 hours after the last check, in memory only. Application logs exclude URLs, domains and IP addresses. <a href="mailto:support@mmcapitals.com">Contact the operator</a>.</li>
 </ul>
 </details>
 </div></section>
