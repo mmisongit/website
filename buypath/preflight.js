@@ -1,7 +1,7 @@
 /*
  * BuyPath store check (preflight) client.
- * Sends only a normalized public store URL (https, host, path) to the preflight API.
- * No credentials, query strings, fragments, cookies or referrer are sent; nothing is stored.
+ * Sends a normalized public store URL (https, host, path) to the preflight API.
+ * No credentials, query strings, fragments, cookies or referrer are sent; nothing is stored in the browser.
  * Optional counter fields (page name, source category, test flag) come from events.js and are
  * left out with Do Not Track or Global Privacy Control.
  * Server responses are rendered with textContent only.

@@ -3,6 +3,7 @@
  * Sends fixed category values to daily totals: event, page name, source category, result, link position.
  * No cookies, no localStorage/sessionStorage, no identifier, no fingerprint, no URL, no referrer value.
  * Nothing is sent with Do Not Track or Global Privacy Control. Every error is swallowed.
+ * ?bp_test=1 marks the events of this page load and is added to internal BuyPath links on click.
  */
 (function () {
   'use strict';
@@ -106,6 +107,16 @@
     return '';
   }
 
+  // ?bp_test=1 carried to an internal BuyPath link, without storage. '' when nothing changes.
+  function withTest(href, origin) {
+    try {
+      var u = new URL(href);
+      if (u.origin !== origin || !/^\/buypath\//.test(u.pathname) || u.searchParams.get('bp_test') === '1') return '';
+      u.searchParams.set('bp_test', '1');
+      return u.href;
+    } catch (e) { return ''; }
+  }
+
   function optedOut(nav, win) {
     try {
       return Boolean((nav && (nav.doNotTrack === '1' || nav.globalPrivacyControl === true)) ||
@@ -113,7 +124,7 @@
     } catch (e) { return true; }
   }
 
-  var internal = { classify: classify, pageFromPath: pageFromPath, placementFor: placementFor, optedOut: optedOut,
+  var internal = { classify: classify, pageFromPath: pageFromPath, placementFor: placementFor, withTest: withTest, optedOut: optedOut,
     PAGES: PAGES, PLACEMENTS: PLACEMENTS, RESULTS: RESULTS };
 
   var ctx = null;
@@ -124,7 +135,7 @@
     try { test = new URLSearchParams(loc.search).get('bp_test') === '1'; } catch (e) { test = false; }
     var page = pageFromPath(loc.pathname);
     var channel = classify(loc.search, document.referrer, loc.hostname);
-    ctx = { off: off, live: loc.protocol === 'https:' && loc.hostname === SITE, page: page, channel: channel, test: test };
+    ctx = { off: off, origin: loc.origin, live: loc.protocol === 'https:' && loc.hostname === SITE, page: page, channel: channel, test: test };
   } catch (e) { ctx = null; }
 
   function send(body) {
@@ -169,6 +180,10 @@
       if (event.type === 'auxclick' && event.button !== 1) return;
       var a = event.target && event.target.closest ? event.target.closest('a[href]') : null;
       if (!a) return;
+      if (ctx.test) {
+        var next = withTest(a.href, ctx.origin);
+        if (next) a.setAttribute('href', next);
+      }
       var placement = placementFor(a.href, a.getAttribute('data-bp-placement'));
       if (!placement) return;
       var body = base('install_clicked');
