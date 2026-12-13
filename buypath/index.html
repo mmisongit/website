@@ -1,28 +1,73 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://buypath-preflight.fly.dev; base-uri 'none'; form-action 'none'">
 <title>Free Shopify checkout test &amp; cart checker | BuyPath</title>
-<meta name="description" content="Walk through your Shopify cart and checkout without placing an order. Check a network recording locally or automate regular tests with BuyPath.">
+<meta name="description" content="Enter your Shopify store URL and check in seconds whether a product page, the cart and the checkout route respond. Read-only, nothing is added to the cart.">
 <link rel="canonical" href="https://mmcapitals.com/buypath/">
 <meta property="og:image" content="https://mmcapitals.com/buypath/social.png">
-<meta property="og:description" content="Test your cart and checkout before shoppers do. Free guided test and local network analysis.">
+<meta property="og:description" content="Check your product page, cart and checkout route before shoppers do. Free, read-only store check and guided test.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Can shoppers reach your checkout? | BuyPath">
 <meta property="og:url" content="https://mmcapitals.com/buypath/">
 <link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
-<script defer src="analyze.js"></script><script defer src="check.js"></script></head>
+<script defer src="preflight.js"></script><script defer src="analyze.js"></script><script defer src="check.js"></script></head>
 <body>
-<a href="#test" class="skip">Skip to checkout test</a>
+<a href="#check" class="skip">Skip to store check</a>
 <header><a href="./" class="brand"><img width="34" height="34" src="icon.png" alt="">BuyPath</a>
 <nav><a href="#guides">Guides</a><a href="https://apps.shopify.com/buypath?utm_source=mmcapitals&amp;utm_medium=website&amp;utm_campaign=buypath&amp;utm_content=nav">Shopify App Store ↗</a></nav></header>
 <main>
 <section class="hero">
-<div><small>Shopify checkout tester</small>
+<div><small>Free Shopify checkout checker</small>
 <h1>Can shoppers <br>reach your <br><em>checkout?</em></h1>
-<p>Catch a broken cart after a theme update. Follow the free test here, or let BuyPath check your store on a schedule.</p>
-<a class="button" href="https://apps.shopify.com/buypath?utm_source=mmcapitals&amp;utm_medium=website&amp;utm_campaign=buypath&amp;utm_content=hero">Automate checks for free ↗</a>
-<p class="note">Free plan · One product · Weekly mobile and desktop checks</p></div>
+<p>Enter your store address. In about 20 seconds BuyPath checks that a product page, the cart and the checkout route respond, without adding anything to your cart.</p>
+<ul class="ticks">
+<li>Read-only: nothing is added to the cart, no order, no payment</li>
+<li>No sign-up, no app install for this check</li>
+<li>Clear next steps if something looks broken</li>
+</ul>
+<p class="note">Prefer to click through yourself? <a href="#test">Use the guided test</a></p></div>
+<div class="panel" id="check">
+<small>Store check · Free · No sign-up</small>
+<h2>Check your store</h2>
+<form id="pf-form" novalidate aria-describedby="pf-scope">
+<label for="pf-url">Your store URL</label>
+<input id="pf-url" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="2048" placeholder="https://your-store.com" aria-describedby="pf-url-hint pf-error" required>
+<p id="pf-url-hint" class="hint">Your homepage or a product page, like /products/handle.</p>
+<label class="consent"><input id="pf-auth" type="checkbox" required aria-describedby="pf-error"><span>I own this store or I’m authorized by its owner to test it.</span></label>
+<p id="pf-error" class="error" role="alert" hidden></p>
+<button id="pf-submit" type="submit">Check my store</button>
+</form>
+<p id="pf-scope" class="hint">Only the public address goes to the checker. Query strings and fragments are removed. A check may start an empty checkout session.</p>
+<div id="pf-status" class="sr" role="status" aria-live="polite"></div>
+<div id="pf-result" hidden></div>
+<noscript><p>Enable JavaScript to run the store check, or use the troubleshooting guides below.</p></noscript>
+<details id="pf-about">
+<summary>What this check does and how it uses your data</summary>
+<ul>
+<li>The checker uses GET requests with limited same-domain redirects. It checks the homepage (to find a product), the product page and its data, <code>/cart.js</code> and <code>/checkout</code>.</li>
+<li>Nothing is added to a cart and no form is submitted. Requesting <code>/checkout</code> with an empty cart may start an empty checkout session in Shopify. The redirect is inspected, never followed.</li>
+<li>No order and no payment test. For payments, use <a href="https://help.shopify.com/en/manual/checkout-settings/test-orders">Shopify’s test orders</a>.</li>
+<li>Bot protection and password pages are respected, never bypassed.</li>
+<li>Limits: 5 checks per 10 minutes and 20 per day from one network; each store at most 3 times per 10 minutes.</li>
+<li>Mohamed Makled operates this checker on Fly.io in Frankfurt, Germany. When you run a check, the service receives your public store URL and IP address and requests the pages from Shopify. To limit abuse, it keeps the store domain for about 10 minutes and the IP address or IPv6 network prefix for up to about 24 hours after the last check, in memory only. Application logs exclude URLs, domains and IP addresses. <a href="mailto:support@mmcapitals.com">Contact the operator</a>.</li>
+</ul>
+</details>
+</div></section>
+<section class="how"><small>Automatic monitoring</small><h2>Check again after the next change.</h2>
+<div class="grid">
+<article><h3>01 &nbsp; Choose a product</h3><p>Install BuyPath through Shopify. Pick a product and confirm where alerts should go.</p></article>
+<article><h3>02 &nbsp; Test both layouts</h3><p>BuyPath selects a variant, adds it to the cart and opens checkout on mobile and desktop. It stops before payment.</p></article>
+<article><h3>03 &nbsp; See what broke</h3><p>BuyPath repeats a failed check before sending an email with a screenshot. Pro and Scale add Slack and video replays.</p></article>
+</div>
+<p>The free plan includes two manual checks per day. Starter adds daily checks and tests after theme publishing. For payment testing, follow <a href="https://help.shopify.com/en/manual/checkout-settings/test-orders">Shopify’s test order instructions</a>.</p>
+<a class="button" href="https://apps.shopify.com/buypath?utm_source=mmcapitals&amp;utm_medium=website&amp;utm_campaign=buypath&amp;utm_content=how">Automate checks for free ↗</a>
+<p class="note">Free plan · One product · Weekly mobile and desktop checks</p>
+</section>
+<section class="manual" aria-labelledby="manual-title">
+<div><small>Manual test</small>
+<h2 id="manual-title">Click through it yourself.</h2>
+<p>The store check can’t click script buttons or add items. Walk the path in your own browser, or analyze a network recording. Both stay on this page.</p></div>
 <div class="panel" id="test">
 <small>Guided test · No sign-up</small>
 <div id="steps" aria-live="polite">
@@ -33,20 +78,12 @@
 <details id="advanced">
 <summary>Analyze a network recording (HAR)</summary>
 <p>On desktop Chrome, open DevTools → Network and enable Preserve log. Clear the log, repeat the cart and checkout steps, then export a sanitized HAR. Stop before entering personal or payment details.</p>
-<p>Choose your file to check cart, checkout and pixel requests. It stays in this tab. HAR files can contain secrets. Never share them.</p>
+<p>Choose your file to check cart, checkout and pixel requests. It stays in this tab: nothing is uploaded or stored. HAR files can contain secrets. Never share them.</p>
 <label for="har">Select .har file (up to 15 MB)</label><input id="har" type="file" accept=".har,.json">
 <button id="sample" class="link">Try a sample recording</button>
 <div id="results" role="status"></div>
 </details>
 </div></section>
-<section class="how"><small>Automatic monitoring</small><h2>Check again after the next change.</h2>
-<div class="grid">
-<article><h3>01 &nbsp; Choose a product</h3><p>Install BuyPath through Shopify. Pick a product and confirm where alerts should go.</p></article>
-<article><h3>02 &nbsp; Test both layouts</h3><p>BuyPath selects a variant, adds it to the cart and opens checkout on mobile and desktop. It stops before payment.</p></article>
-<article><h3>03 &nbsp; See what broke</h3><p>BuyPath repeats a failed check before sending an email with a screenshot. Pro and Scale add Slack and video replays.</p></article>
-</div>
-<p>The free plan includes two manual checks per day. Starter adds daily checks and tests after theme publishing. For payment testing, follow <a href="https://help.shopify.com/en/manual/checkout-settings/test-orders">Shopify’s test order instructions</a>.</p>
-</section>
 <section id="guides"><small>Troubleshooting</small><h2>Where do shoppers get stuck?</h2>
 <a href="add-to-cart-not-working/">Add to Cart does nothing <span>→</span></a>
 <a href="checkout-not-working/">Checkout won’t load or shows an error <span>→</span></a>
