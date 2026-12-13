@@ -4,48 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shopify Add to Cart Not Working? How to Find the Cause</title>
-<meta name="description" content="Add to Cart does nothing, shows an error or leaves the cart empty? Check variants, inventory, theme edits and apps in order to find the cause.">
+<meta name="description" content="Add to Cart does nothing, shows an error or leaves the cart empty? Read the /cart/add.js response, then check variants, stock, mobile layouts and old app code.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mmcapitals.com/buypath/add-to-cart-not-working/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BuyPath">
 <meta property="og:title" content="Shopify Add to Cart Not Working? How to Find the Cause">
-<meta property="og:description" content="Add to Cart does nothing, shows an error or leaves the cart empty? Check variants, inventory, theme edits and apps in order to find the cause.">
+<meta property="og:description" content="Add to Cart does nothing, shows an error or leaves the cart empty? Read the /cart/add.js response, then check variants, stock, mobile layouts and old app code.">
 <meta property="og:url" content="https://mmcapitals.com/buypath/add-to-cart-not-working/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://mmcapitals.com/buypath/social.png">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify Add to Cart not working: how to find the cause", "description": "Add to Cart does nothing, shows an error or leaves the cart empty? Check variants, inventory, theme edits and apps in order to find the cause.", "url": "https://mmcapitals.com/buypath/add-to-cart-not-working/", "mainEntityOfPage": "https://mmcapitals.com/buypath/add-to-cart-not-working/", "inLanguage": "en", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}, "publisher": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyPath", "item": "https://mmcapitals.com/buypath/"}, {"@type": "ListItem", "position": 2, "name": "Shopify Add to Cart not working", "item": "https://mmcapitals.com/buypath/add-to-cart-not-working/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify Add to Cart not working: how to find the cause", "description": "Add to Cart does nothing, shows an error or leaves the cart empty? Read the /cart/add.js response, then check variants, stock, mobile layouts and old app code.", "url": "https://mmcapitals.com/buypath/add-to-cart-not-working/", "mainEntityOfPage": "https://mmcapitals.com/buypath/add-to-cart-not-working/", "image": "https://mmcapitals.com/buypath/social.png", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}, "publisher": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyPath", "item": "https://mmcapitals.com/buypath/"}, {"@type": "ListItem", "position": 2, "name": "Shopify Add to Cart not working", "item": "https://mmcapitals.com/buypath/add-to-cart-not-working/"}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Add to Cart work on desktop but not on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the mobile layout: an overlay over the button, a separate sticky button, or a script that only runs on small screens."}}, {"@type": "Question", "name": "Why is my Add to Cart button greyed out?", "acceptedAnswer": {"@type": "Answer", "text": "Most themes disable it when the selected variant is out of stock, doesn't exist or isn't available in the shopper's market."}}, {"@type": "Question", "name": "Can an app I already uninstalled break Add to Cart?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Some apps add theme code that stays after you uninstall them. Search the theme code for the app's name."}}]}</script>
 </head>
 <body>
-<header><a class="brand" href="../"><img width="34" height="34" src="../icon.png" alt="">BuyPath</a><a href="../#test">Free checkout test →</a></header>
+<header><a class="brand" href="../"><img width="34" height="34" src="../icon.png" alt="">BuyPath</a><a href="../#check">Free store check →</a></header>
 <main class="guide">
 <h1>Shopify Add to Cart not working: how to find the cause</h1>
-<p>When the Add to Cart button stops responding, shows an error or leaves the cart empty, the cause is usually a product setting, a theme edit or an app script. Work through these checks in order. Each one rules out a common cause.</p>
-<h2>Reproduce it first</h2>
+<p class="note">Last updated <time datetime="2026-12-13">13 December 2026</time></p>
+<p>When Add to Cart stops responding, shows an error or leaves the cart empty, the cause is usually a product setting, a theme edit or an app script. Work through these checks in order.</p>
+<h2>Start with the free store check</h2>
+<p>The <a href="../#check">free store check</a> checks that your homepage, a product page and its data, the cart (<code>/cart.js</code>) and the checkout route respond. It adds nothing to the cart and clicks no buttons (it may start an empty checkout session), but rules out a store that is down, password protected or not serving product data. Then click through yourself with the <a href="../#test">guided test</a>.</p>
+<h2>Reproduce it</h2>
 <ol>
-<li>Open the product in a private window on a phone and on a desktop. Note the device, product and variant that fail.</li>
+<li>Open the product in a private window on a phone and a desktop. Note the device, product and variant that fail.</li>
 <li>On desktop, open the browser console and click Add to Cart. A red error right after the click usually points to a theme or app script.</li>
-<li>Try a second product. If only one fails, start with product settings. If every product fails, start with the theme and apps.</li>
+<li>Try a second product. If only one fails, start with product settings. If all fail, start with the theme and apps.</li>
+<li>Open <code>/cart</code> as well as the cart drawer. If the item is on <code>/cart</code> but not in the drawer, only the drawer failed to refresh.</li>
 </ol>
-<h2>Product and inventory causes</h2>
+<h2>Read the add-to-cart request</h2>
+<p>In Chrome DevTools, open Network, filter for <code>cart</code> and click Add to Cart once. Most themes call <code>/cart/add.js</code> or <code>/cart/add</code> from Shopify's <a href="https://shopify.dev/docs/api/ajax/reference/cart">Ajax Cart API</a>; custom storefronts may send a GraphQL <code>cartLinesAdd</code> request.</p>
+<ul>
+<li><strong>Status 200</strong> with line items in the response: Shopify added the item. If the cart looks empty, check how the theme refreshes the drawer.</li>
+<li><strong>Status 422</strong>: Shopify rejected the item. The description says why, for example that the product is sold out or “Cannot find variant”. Fix the product, not the theme.</li>
+<li><strong>No request</strong>: the click never reached Shopify. A script error, an overlay or a disabled button stopped it.</li>
+</ul>
+<p>An example: a shopper picks Blue / Large and nothing happens. The Network tab shows <code>POST /cart/add.js</code> with status 422 and “Cannot find variant”. Shopify documents this for a variant that doesn't exist or isn't available in the online store channel, so check that product's variants and sales channels next.</p>
+<h2>Button missing, greyed out or “Sold out”</h2>
 <ol>
-<li>Check that the variant has stock, or that it may be sold when out of stock. See <a href="https://help.shopify.com/en/manual/inventory-and-locations/setup/initial-inventory-setup">Setting up inventory</a>.</li>
-<li>Check that the selected option combination exists as a <a href="https://help.shopify.com/en/manual/products/variants">variant</a>. Many themes show a missing combination as Unavailable.</li>
-<li>If it fails only for some countries, review the product's availability in <a href="https://help.shopify.com/en/manual/markets">Markets</a>.</li>
+<li>Many themes disable the button or show Sold out when a variant can't be bought. Shopify doesn't sell a tracked item at zero stock unless <a href="https://help.shopify.com/en/manual/inventory-and-locations/setup/selling-when-out-of-stock">Continue selling when out of stock</a> is on, and counts stock at the location that fulfills online orders.</li>
+<li>Check that the option combination exists as a <a href="https://help.shopify.com/en/manual/products/variants">variant</a>. Many themes show a missing one as Unavailable.</li>
+<li>If it fails only in some countries, review the product in <a href="https://help.shopify.com/en/manual/markets">Markets</a>.</li>
+<li>If the button is missing on every product, check that the buy buttons block is still in the product template.</li>
 </ol>
-<h2>Theme and app causes</h2>
+<h2>It fails only on mobile</h2>
+<ul>
+<li>Cookie banners, popups and chat widgets can cover the button on small screens. Close every overlay and tap again.</li>
+<li>Test any sticky or quick-add button separately, and the in-app browsers shoppers arrive from, such as Instagram.</li>
+<li>Device previews only change the screen size. Confirm on a real phone; for an iPhone, Safari's Web Inspector on a Mac shows its console errors.</li>
+</ul>
+<h2>It broke after an app change</h2>
+<p>Shopify says that <a href="https://help.shopify.com/en/manual/apps/uninstalling-apps">some apps add theme code that isn't automatically removed</a> when you uninstall them. Leftover snippets can still break the click.</p>
 <ol>
-<li>Test a <a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/duplicating-themes">duplicate</a> of an earlier, unedited theme in preview. If Add to Cart works there, a recent theme edit caused it.</li>
-<li>Turn off recently installed or updated cart drawer, upsell, bundle and sticky-cart apps one at a time, including their app embeds in the theme editor.</li>
-<li>Follow Shopify's <a href="https://help.shopify.com/en/manual/online-store/themes/theme-support/troubleshooting">theme troubleshooting guide</a> for custom code conflicts.</li>
+<li>Look for console errors that name the app or a missing file, and search the theme code for its name.</li>
+<li>Preview a <a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/duplicating-themes">copy of your theme</a> from before the change, or ask the developer which files the app added.</li>
+<li>Turn off recently updated cart drawer, upsell, bundle and sticky-cart apps one at a time, including their app embeds. For custom code, see Shopify's <a href="https://help.shopify.com/en/manual/online-store/themes/theme-support/troubleshooting">theme troubleshooting guide</a>.</li>
 </ol>
-<h2>Capture evidence before you ask for help</h2>
-<p>Theme developers and app support fix problems faster with a recording of the failing click. In Chrome DevTools, open the Network tab, reproduce the problem, then <a href="https://developer.chrome.com/docs/devtools/network/reference#save-as-har">export a sanitized HAR file</a>. A HAR file can contain cookies and personal data, so keep the file private and share only redacted findings.</p>
-<p>Not sure what to look for? Use our <a href="../#test">free guided manual check</a>. It walks you through the test step by step and can optionally analyse a HAR file locally in your browser.</p>
-<h2>Catch it next time</h2>
-<p>Add to Cart often breaks silently after a theme publish or app update. BuyPath shops your store on a schedule on mobile and desktop, stops before payment, and emails you a screenshot when a step fails. A free plan is available.</p>
-<p><a class="button" href="https://apps.shopify.com/buypath?utm_source=mmcapitals&amp;utm_medium=guide&amp;utm_campaign=buypath&amp;utm_content=add-to-cart-not-working">Install BuyPath from the Shopify App Store</a></p>
+<h2>Record the failing click</h2>
+<p>With Preserve log on, click Add to Cart once and <a href="https://developer.chrome.com/docs/devtools/network/reference#save-as-har">export a sanitized HAR file</a>. The HAR analysis in the <a href="../#test">guided test</a> reads it locally in your browser and reports whether an add-to-cart request was recorded and whether Shopify accepted it. HAR files can contain cookies and personal data, so share only redacted findings.</p>
+<h2>What this does not tell you</h2>
+<ul>
+<li>Whether the right variant, price and quantity are in the cart. Check that yourself.</li>
+<li>Whether checkout and payment work. See the <a href="../checkout-not-working/">checkout guide</a>.</li>
+<li>Whether every shopper is affected. A failure in one browser or region may not appear elsewhere.</li>
+</ul>
+<h2 id="faq">Questions</h2>
+<h3>Why does Add to Cart work on desktop but not on my phone?</h3>
+<p>Usually the mobile layout: an overlay over the button, a separate sticky button, or a script that only runs on small screens.</p>
+<h3>Why is my Add to Cart button greyed out?</h3>
+<p>Most themes disable it when the selected variant is out of stock, doesn't exist or isn't available in the shopper's market.</p>
+<h3>Can an app I already uninstalled break Add to Cart?</h3>
+<p>Yes. Some apps add theme code that stays after you uninstall them. Search the theme code for the app's name.</p>
+<h2>Next step</h2>
+<p><a class="button" href="../#check">Run the free store check</a></p>
+<p>To repeat the test on a schedule after you fix it, <a href="https://apps.shopify.com/buypath?utm_source=mmcapitals&amp;utm_medium=guide&amp;utm_campaign=buypath&amp;utm_content=add-to-cart-not-working">install BuyPath from the Shopify App Store</a>. It adds a product to the cart and opens checkout on mobile and desktop, stops before payment, and emails a screenshot when a step fails. A free plan is available.</p>
 <h2>Related guides</h2>
 <ul><li><a href="../checkout-not-working/">Shopify checkout not working</a></li><li><a href="../shopify-no-sales/">Shopify store with traffic but no sales</a></li></ul>
 </main>

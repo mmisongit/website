@@ -4,45 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shopify Checkout Not Working? A Step-by-Step Check</title>
-<meta name="description" content="Checkout won&#x27;t open, can&#x27;t continue or payment fails? Find the failing step, then check shipping, payments, markets and apps, with a test order.">
+<meta name="description" content="Checkout button does nothing, checkout won&#x27;t load or stops at shipping? Find the failing step, tell it apart from payment errors and test without a real order.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mmcapitals.com/buypath/checkout-not-working/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BuyPath">
 <meta property="og:title" content="Shopify Checkout Not Working? A Step-by-Step Check">
-<meta property="og:description" content="Checkout won&#x27;t open, can&#x27;t continue or payment fails? Find the failing step, then check shipping, payments, markets and apps, with a test order.">
+<meta property="og:description" content="Checkout button does nothing, checkout won&#x27;t load or stops at shipping? Find the failing step, tell it apart from payment errors and test without a real order.">
 <meta property="og:url" content="https://mmcapitals.com/buypath/checkout-not-working/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://mmcapitals.com/buypath/social.png">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify checkout not working: a step-by-step check", "description": "Checkout won't open, can't continue or payment fails? Find the failing step, then check shipping, payments, markets and apps, with a test order.", "url": "https://mmcapitals.com/buypath/checkout-not-working/", "mainEntityOfPage": "https://mmcapitals.com/buypath/checkout-not-working/", "inLanguage": "en", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}, "publisher": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyPath", "item": "https://mmcapitals.com/buypath/"}, {"@type": "ListItem", "position": 2, "name": "Shopify checkout not working", "item": "https://mmcapitals.com/buypath/checkout-not-working/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify checkout not working: a step-by-step check", "description": "Checkout button does nothing, checkout won't load or stops at shipping? Find the failing step, tell it apart from payment errors and test without a real order.", "url": "https://mmcapitals.com/buypath/checkout-not-working/", "mainEntityOfPage": "https://mmcapitals.com/buypath/checkout-not-working/", "image": "https://mmcapitals.com/buypath/social.png", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}, "publisher": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyPath", "item": "https://mmcapitals.com/buypath/"}, {"@type": "ListItem", "position": 2, "name": "Shopify checkout not working", "item": "https://mmcapitals.com/buypath/checkout-not-working/"}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my Shopify checkout button do nothing?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a theme or app script on the cart page or drawer stops the form from submitting. Open /checkout directly with an item in the cart: if it loads, the button is the problem."}}, {"@type": "Question", "name": "Why does checkout say no shipping is available?", "acceptedAnswer": {"@type": "Answer", "text": "The address is outside your shipping zones, or no rate condition matches the cart. Check the shipping profile of the products in the cart."}}, {"@type": "Question", "name": "How do I test checkout without a real order?", "acceptedAnswer": {"@type": "Answer", "text": "Use Shopify's Test payment gateway or Shopify Payments test mode. Both let you place test orders that aren't charged."}}]}</script>
 </head>
 <body>
-<header><a class="brand" href="../"><img width="34" height="34" src="../icon.png" alt="">BuyPath</a><a href="../#test">Free checkout test →</a></header>
+<header><a class="brand" href="../"><img width="34" height="34" src="../icon.png" alt="">BuyPath</a><a href="../#check">Free store check →</a></header>
 <main class="guide">
 <h1>Shopify checkout not working: a step-by-step check</h1>
+<p class="note">Last updated <time datetime="2026-12-13">13 December 2026</time></p>
 <p>Shoppers reach the cart, but checkout won't open, gets stuck or rejects payment. Find the exact step that fails before you change settings, because each step has different causes.</p>
+<h2>Start with the free store check</h2>
+<p>The <a href="../#check">free store check</a> requests your checkout route along with a product page and the empty cart, and reports whether each responds. Because the cart is empty, it may start an empty checkout session; it inspects the redirect without following it and never places an order. It catches a password page or an error on the checkout route, but not a broken checkout button. For that, click through with the <a href="../#test">guided test</a>.</p>
 <h2>Find the failing step</h2>
 <ol>
-<li><strong>The checkout button does nothing.</strong> This is usually a theme or cart app problem. Follow the <a href="../add-to-cart-not-working/">Add to Cart guide</a>.</li>
-<li><strong>Checkout opens but can't continue past delivery.</strong> Check that your <a href="https://help.shopify.com/en/manual/fulfillment/setup/shipping-rates">shipping rates</a> cover the shopper's address.</li>
-<li><strong>Payment is declined or fails.</strong> Review your <a href="https://help.shopify.com/en/manual/payments">payment providers</a> and any messages in your Shopify admin.</li>
+<li><strong>The checkout button does nothing.</strong> The cart page or drawer is the problem. See the next section.</li>
+<li><strong>Checkout opens but can't continue past delivery.</strong> Usually shipping settings.</li>
+<li><strong>Payment is declined or fails.</strong> A payment problem, not a checkout problem. See below.</li>
 <li><strong>It fails only in some countries or currencies.</strong> Review <a href="https://help.shopify.com/en/manual/markets">Markets</a>.</li>
 </ol>
-<h2>Place a test order</h2>
-<p>Run a full purchase yourself. Shopify explains how in <a href="https://help.shopify.com/en/manual/checkout-settings/test-orders">Placing a test order</a> and <a href="https://help.shopify.com/en/manual/checkout-settings/test-orders/payments-test-mode">Activating a payment gateway in test mode</a>. Turn test mode off afterwards, or real customers can't pay.</p>
+<h2>When the checkout button does nothing</h2>
+<p>Shopify's theme documentation describes the cart as a form that posts to the cart URL with a submit button named <code>checkout</code> (<a href="https://shopify.dev/docs/storefronts/themes/architecture/templates/cart">cart template</a>). If clicking does nothing, something stopped that submit.</p>
+<ol>
+<li>Compare the cart drawer with the full <code>/cart</code> page. If one works, the problem is in the other one's template or app.</li>
+<li>With an item in the cart, open <code>/checkout</code> directly. If checkout loads, checkout itself works and the button or a script around it is at fault.</li>
+<li>In DevTools, turn on Preserve log in the Network tab and click the button. No request at all means a script error or an overlay blocked the click; check the console. An error status points to the response.</li>
+<li>Turn off apps that add steps before checkout, such as terms checkboxes, minimum order rules or upsell popups, one at a time.</li>
+<li>If the cart template was customized, check that it still has a submit button named <code>checkout</code> inside the cart form.</li>
+</ol>
+<p>An example: Check out in the drawer does nothing, while the button on <code>/cart</code> works. The console shows an error from an upsell app's script and the Network tab shows no request after the click. The drawer script fails before it submits, so the upsell app is the next thing to test, not your checkout settings.</p>
+<h2>Checkout stops at delivery</h2>
+<p>Shopify says shoppers who enter an address outside your <a href="https://help.shopify.com/en/manual/fulfillment/setup/shipping-rates/setting-up-shipping-rates">shipping zones</a> see a notice that no shipping rate is available for their region. Check that the zones in the product's shipping profile cover the address you tested, and that rate conditions such as weight or price ranges still match the cart.</p>
+<h2>Payment errors are a different problem</h2>
+<p>Declines and payment failures usually come from the payment provider or payment settings rather than from the theme. Review your <a href="https://help.shopify.com/en/manual/payments">payment providers</a> and any notices in your Shopify admin. To test the full purchase, Shopify offers a Test payment gateway, a test mode for Shopify Payments and a real order you then cancel and refund (<a href="https://help.shopify.com/en/manual/checkout-settings/test-orders">test orders</a>). Shopify warns that customers can't place live orders while payment providers are in store-wide test mode, so test a single checkout session where possible.</p>
 <h2>Other common causes</h2>
 <ul>
 <li>The store is <a href="https://help.shopify.com/en/manual/online-store/themes/password-page">password protected</a>, so visitors can't reach products or checkout.</li>
 <li>A discount, upsell or checkout customization app changed recently. Turn it off and test again.</li>
 <li>Someone changed your <a href="https://help.shopify.com/en/manual/checkout-settings">checkout settings</a>, such as required fields.</li>
 </ul>
-<h2>Capture evidence before you ask for help</h2>
-<p>Theme developers and app support fix problems faster with a recording of the failing checkout. In Chrome DevTools, open the Network tab, reproduce the problem, then <a href="https://developer.chrome.com/docs/devtools/network/reference#save-as-har">export a sanitized HAR file</a>. A HAR file can contain cookies and personal data, so keep the file private and share only redacted findings.</p>
-<p>Not sure what to look for? Use our <a href="../#test">free guided manual check</a>. It walks you through the test step by step and can optionally analyse a HAR file locally in your browser.</p>
-<h2>Catch it next time</h2>
-<p>BuyPath checks on a schedule that shoppers can add to cart and reach checkout on mobile and desktop, and emails you a screenshot when a step fails. It stops before payment, so it does not test your payment provider. Use a test order for that. A free plan is available.</p>
-<p><a class="button" href="https://apps.shopify.com/buypath?utm_source=mmcapitals&amp;utm_medium=guide&amp;utm_campaign=buypath&amp;utm_content=checkout-not-working">Install BuyPath from the Shopify App Store</a></p>
+<h2>Record the way to checkout</h2>
+<p>With Preserve log on, go from the cart to the first checkout page and <a href="https://developer.chrome.com/docs/devtools/network/reference#save-as-har">export a sanitized HAR file</a>. Stop before entering personal or payment details. The HAR analysis in the <a href="../#test">guided test</a> reads it locally in your browser and reports whether the checkout page loaded, failed with an HTTP status, or only a queue page or redirect was recorded. HAR files can contain cookies and personal data, so share only redacted findings.</p>
+<h2>What this does not tell you</h2>
+<ul>
+<li>Whether payment works. The store check, the guided test and the BuyPath app all stop before payment. Use a test order.</li>
+<li>Whether an order is created after payment. For problems at that stage, contact your payment provider and Shopify Support.</li>
+<li>Whether a specific card, wallet or country works.</li>
+</ul>
+<h2 id="faq">Questions</h2>
+<h3>Why does my Shopify checkout button do nothing?</h3>
+<p>Usually a theme or app script on the cart page or drawer stops the form from submitting. Open /checkout directly with an item in the cart: if it loads, the button is the problem.</p>
+<h3>Why does checkout say no shipping is available?</h3>
+<p>The address is outside your shipping zones, or no rate condition matches the cart. Check the shipping profile of the products in the cart.</p>
+<h3>How do I test checkout without a real order?</h3>
+<p>Use Shopify's Test payment gateway or Shopify Payments test mode. Both let you place test orders that aren't charged.</p>
+<h2>Next step</h2>
+<p><a class="button" href="../#check">Run the free store check</a></p>
+<p>To repeat the test on a schedule, <a href="https://apps.shopify.com/buypath?utm_source=mmcapitals&amp;utm_medium=guide&amp;utm_campaign=buypath&amp;utm_content=checkout-not-working">install BuyPath from the Shopify App Store</a>. It adds a product to the cart and opens checkout on mobile and desktop, and emails a screenshot when a step fails. It stops before payment, so keep using test orders for payments. A free plan is available.</p>
 <h2>Related guides</h2>
 <ul><li><a href="../add-to-cart-not-working/">Shopify Add to Cart not working</a></li><li><a href="../shopify-no-sales/">Shopify store with traffic but no sales</a></li></ul>
 </main>
