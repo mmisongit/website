@@ -2,6 +2,8 @@
  * BuyPath store check (preflight) client.
  * Sends only a normalized public store URL (https, host, path) to the preflight API.
  * No credentials, query strings, fragments, cookies or referrer are sent; nothing is stored.
+ * Optional counter fields (page name, source category, test flag) come from events.js and are
+ * left out with Do Not Track or Global Privacy Control.
  * Server responses are rendered with textContent only.
  */
 (function () {
@@ -222,7 +224,20 @@
     finish(heading);
   }
 
+  function count(event, result) {
+    try { if (window.BuyPathEvents) window.BuyPathEvents.track(event, result); } catch (e) { /* ignore */ }
+  }
+
+  function checkFields(body) {
+    try {
+      var f = window.BuyPathEvents ? window.BuyPathEvents.checkFields() : {};
+      for (var k in f) if (Object.prototype.hasOwnProperty.call(f, k)) body[k] = f[k];
+    } catch (e) { /* ignore */ }
+    return body;
+  }
+
   function renderFailure(code) {
+    if (code === 'TIMEOUT' || code === 'NETWORK') count('check_completed', 'tech_error');
     var message = ERRORS[code] || ERRORS.INTERNAL;
     if (code === 'INVALID_URL' || code === 'UNSUPPORTED_PATH' || code === 'DNS_FAILED' || code === 'REDIRECT_OTHER_HOST' || code === 'NOT_SHOPIFY' || code === 'NOT_SHOPIFY_STORE') {
       result.hidden = true;
@@ -284,7 +299,7 @@
       cache: 'no-store',
       referrerPolicy: 'no-referrer',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: target.url }),
+      body: JSON.stringify(checkFields({ url: target.url })),
       signal: controller ? controller.signal : undefined
     }).then(function (res) {
       return res.json().then(

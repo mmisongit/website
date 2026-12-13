@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://mmcapitals.com/#website", "url": "https://mmcapitals.com/", "name": "MMCapitals"}, {"@type": "WebPage", "@id": "https://mmcapitals.com/buypath/#webpage", "url": "https://mmcapitals.com/buypath/", "name": "Free Shopify checkout test & cart checker | BuyPath", "description": "Enter your Shopify store URL and check in seconds whether a product page, the cart and the checkout route respond. Read-only, nothing is added to the cart.", "inLanguage": "en", "isPartOf": {"@id": "https://mmcapitals.com/#website"}, "image": "https://mmcapitals.com/buypath/social.png", "mainEntity": {"@id": "https://mmcapitals.com/buypath/#store-check"}, "dateModified": "2026-12-13"}, {"@type": "WebApplication", "@id": "https://mmcapitals.com/buypath/#store-check", "name": "BuyPath store check", "url": "https://mmcapitals.com/buypath/#check", "description": "Free, read-only check that a Shopify store's product page, cart and checkout route respond. It adds nothing to the cart and clicks no buy buttons.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}, {"@type": "SoftwareApplication", "@id": "https://mmcapitals.com/buypath/#app", "name": "BuyPath", "url": "https://apps.shopify.com/buypath", "description": "Shopify app that adds a product to the cart and opens checkout on mobile and desktop, stops before payment, and emails a screenshot when a step fails.", "applicationCategory": "BusinessApplication", "operatingSystem": "Shopify", "offers": {"@type": "Offer", "name": "Free plan", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}]}</script>
 <link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
-<script defer src="preflight.js"></script><script defer src="analyze.js"></script><script defer src="check.js"></script></head>
+<script defer src="events.js"></script><script defer src="preflight.js"></script><script defer src="analyze.js"></script><script defer src="check.js"></script></head>
 <body>
 <a href="#check" class="skip">Skip to store check</a>
 <header><a href="./" class="brand"><img width="34" height="34" src="icon.png" alt="">BuyPath</a>
@@ -40,7 +40,7 @@
 <p id="pf-error" class="error" role="alert" hidden></p>
 <button id="pf-submit" type="submit">Check my store</button>
 </form>
-<p id="pf-scope" class="hint">Only the public address goes to the checker. Query strings and fragments are removed. A check may start an empty checkout session.</p>
+<p id="pf-scope" class="hint">Only the public address goes to the checker. Query strings and fragments are removed. A check may start an empty checkout session. <a href="privacy/">Privacy</a></p>
 <div id="pf-status" class="sr" role="status" aria-live="polite"></div>
 <div id="pf-result" hidden></div>
 <noscript><p>Enable JavaScript to run the store check, or use the troubleshooting guides below.</p></noscript>
@@ -94,5 +94,5 @@
 <a href="products-not-showing/">Products don’t show up in the store or a collection <span>→</span></a>
 <a href="shopify-no-sales/">Traffic looks normal but orders stopped <span>→</span></a>
 </section>
-</main><footer><a href="../">MMCapitals</a><a href="https://buypath.fly.dev/support">Support</a><a href="https://buypath.fly.dev/privacy">App privacy</a></footer>
+</main><footer><a href="../">MMCapitals</a><a href="https://buypath.fly.dev/support">Support</a><a href="https://buypath.fly.dev/privacy">App privacy</a><a href="privacy/">Website privacy</a></footer>
 </body></html>

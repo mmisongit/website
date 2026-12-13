@@ -1,5 +1,8 @@
 'use strict';
 const steps = document.querySelector('#steps');
+function bpCount(event, result) {
+  try { if (window.BuyPathEvents) window.BuyPathEvents.track(event, result); } catch { /* ignore */ }
+}
 const questions = [
   ['Start with a product', 'Open your storefront in another tab. Pick an in-stock product and select a variant. Does the page show the right price and an enabled Add to Cart button?', 'Check whether the variant is available on the Online Store channel and in your market.', 'add-to-cart-not-working'],
   ['Check the cart', 'Click Add to Cart once. Open the cart. Is the correct variant there with the expected quantity and price?', 'Try the full cart page and compare it with the cart drawer. Check theme and app changes.', 'add-to-cart-not-working'],
@@ -22,8 +25,8 @@ function render(i, failed = false) {
   }
   if (result) document.querySelector('#reset').onclick = () => move(0);
   else {
-    document.querySelector('#yes').onclick = () => move(i+1);
-    document.querySelector('#no').onclick = () => move(i, true);
+    document.querySelector('#yes').onclick = () => { if (i === 0) bpCount('guided_test', 'started'); if (i + 1 === questions.length) bpCount('guided_test', 'completed'); move(i+1); };
+    document.querySelector('#no').onclick = () => { if (i === 0) bpCount('guided_test', 'started'); bpCount('guided_test', 'problem_step' + (i+1)); move(i, true); };
   }
 }
 render(0);
@@ -43,6 +46,7 @@ function report(input, sample) {
   link.href = 'https://apps.shopify.com/buypath?utm_source=mmcapitals&utm_medium=website&utm_campaign=buypath&utm_content=' + (sample ? 'example' : 'recording');
   link.textContent = 'Get regular cart and checkout checks ↗';
   results.append(link);
+  bpCount('har_analyzed', sample ? 'sample' : 'own');
 }
 file.onchange = async () => {
   const token = ++generation;
@@ -57,7 +61,7 @@ file.onchange = async () => {
     const har = JSON.parse(raw);
     if (!Array.isArray(har?.log?.entries) || !har.log.entries.length) throw Error();
     report(har, false);
-  } catch { if (token === generation) results.textContent = 'Could not read this recording. Select a valid HAR with network requests.'; }
+  } catch { if (token === generation) { results.textContent = 'Could not read this recording. Select a valid HAR with network requests.'; bpCount('har_analyzed', 'parse_error'); } }
 };
 document.querySelector('#sample').onclick = () => {
   generation++;

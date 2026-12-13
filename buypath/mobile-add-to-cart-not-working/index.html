@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://buypath-preflight.fly.dev; base-uri 'none'; form-action 'none'">
 <title>Shopify Add to Cart Not Working on Mobile? What to Check</title>
 <meta name="description" content="Add to Cart works on desktop but not on phones? Find the overlay, sticky bar or script that blocks the tap and debug iPhone Safari and Android.">
 <meta name="robots" content="index, follow">
@@ -15,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://mmcapitals.com/buypath/social.png">
 <link rel="stylesheet" href="../style.css">
+<script defer src="../events.js"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify Add to Cart not working on mobile: what to check", "description": "Add to Cart works on desktop but not on phones? Find the overlay, sticky bar or script that blocks the tap and debug iPhone Safari and Android.", "url": "https://mmcapitals.com/buypath/mobile-add-to-cart-not-working/", "mainEntityOfPage": "https://mmcapitals.com/buypath/mobile-add-to-cart-not-working/", "image": "https://mmcapitals.com/buypath/social.png", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}, "publisher": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyPath", "item": "https://mmcapitals.com/buypath/"}, {"@type": "ListItem", "position": 2, "name": "Shopify Add to Cart not working on mobile", "item": "https://mmcapitals.com/buypath/mobile-add-to-cart-not-working/"}]}]</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my Shopify Add to Cart button not work on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Often a cookie banner, popup or chat widget covers it, or a script fails only in Safari. Safari's Web Inspector on a Mac shows the errors and whether a cart request was sent."}}, {"@type": "Question", "name": "Can a cookie banner block Add to Cart on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if it covers the button. Shopify's cookie banner appears only to visitors in the regions you configure, so test with the banner visible and choose a position that leaves the button free."}}, {"@type": "Question", "name": "Why does the sticky Add to Cart bar fail when the main button works?", "acceptedAnswer": {"@type": "Answer", "text": "The sticky bar is separate code from your theme or an app. It may not pass the selected variant or may sit under another overlay. Tap both buttons and check /cart after each."}}]}</script>
 </head>
@@ -62,6 +64,6 @@
 <h2>Related guides</h2>
 <ul><li><a href="../add-to-cart-not-working/">Shopify Add to Cart not working</a></li><li><a href="../cart-not-updating/">Shopify cart not updating after Add to Cart</a></li><li><a href="../checkout-not-working/">Shopify checkout not working</a></li></ul>
 </main>
-<footer><p>BuyPath is made by <a href="https://mmcapitals.com/">MMCapitals</a>. Not affiliated with Shopify. · <a href="https://buypath.fly.dev/privacy">App privacy</a> · <a href="mailto:support@mmcapitals.com">support@mmcapitals.com</a></p></footer>
+<footer><p>BuyPath is made by <a href="https://mmcapitals.com/">MMCapitals</a>. Not affiliated with Shopify. · <a href="https://buypath.fly.dev/privacy">App privacy</a> · <a href="../privacy/">Website privacy</a> · <a href="mailto:support@mmcapitals.com">support@mmcapitals.com</a></p></footer>
 </body>
 </html>

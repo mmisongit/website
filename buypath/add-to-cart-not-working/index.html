@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://buypath-preflight.fly.dev; base-uri 'none'; form-action 'none'">
 <title>Shopify Add to Cart Not Working? How to Find the Cause</title>
 <meta name="description" content="Add to Cart does nothing, shows an error or leaves the cart empty? Read the /cart/add.js response, then check variants, stock, mobile layouts and old app code.">
 <meta name="robots" content="index, follow">
@@ -15,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://mmcapitals.com/buypath/social.png">
 <link rel="stylesheet" href="../style.css">
+<script defer src="../events.js"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify Add to Cart not working: how to find the cause", "description": "Add to Cart does nothing, shows an error or leaves the cart empty? Read the /cart/add.js response, then check variants, stock, mobile layouts and old app code.", "url": "https://mmcapitals.com/buypath/add-to-cart-not-working/", "mainEntityOfPage": "https://mmcapitals.com/buypath/add-to-cart-not-working/", "image": "https://mmcapitals.com/buypath/social.png", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}, "publisher": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyPath", "item": "https://mmcapitals.com/buypath/"}, {"@type": "ListItem", "position": 2, "name": "Shopify Add to Cart not working", "item": "https://mmcapitals.com/buypath/add-to-cart-not-working/"}]}]</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does “Cannot find variant” mean?", "acceptedAnswer": {"@type": "Answer", "text": "Shopify returns it with status 422 when the variant in the add-to-cart request is unknown or not available. Check that the variant exists, is available in the Online Store channel and matches the variant the button sends."}}, {"@type": "Question", "name": "Why is my Add to Cart button greyed out?", "acceptedAnswer": {"@type": "Answer", "text": "Many themes disable it when the selected variant is out of stock, doesn't exist or isn't available in the shopper's market."}}, {"@type": "Question", "name": "Can an app I already uninstalled break Add to Cart?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Some apps add theme code that stays after you uninstall them. Search the theme code for the app's name."}}]}</script>
 </head>
@@ -78,6 +80,6 @@
 <h2>Related guides</h2>
 <ul><li><a href="../mobile-add-to-cart-not-working/">Shopify Add to Cart not working on mobile</a></li><li><a href="../cart-not-updating/">Shopify cart not updating after Add to Cart</a></li><li><a href="../checkout-not-working/">Shopify checkout not working</a></li></ul>
 </main>
-<footer><p>BuyPath is made by <a href="https://mmcapitals.com/">MMCapitals</a>. Not affiliated with Shopify. · <a href="https://buypath.fly.dev/privacy">App privacy</a> · <a href="mailto:support@mmcapitals.com">support@mmcapitals.com</a></p></footer>
+<footer><p>BuyPath is made by <a href="https://mmcapitals.com/">MMCapitals</a>. Not affiliated with Shopify. · <a href="https://buypath.fly.dev/privacy">App privacy</a> · <a href="../privacy/">Website privacy</a> · <a href="mailto:support@mmcapitals.com">support@mmcapitals.com</a></p></footer>
 </body>
 </html>
