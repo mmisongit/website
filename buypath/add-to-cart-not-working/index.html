@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://mmcapitals.com/buypath/social.png">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify Add to Cart not working: how to find the cause", "description": "Add to Cart does nothing, shows an error or leaves the cart empty? Read the /cart/add.js response, then check variants, stock, mobile layouts and old app code.", "url": "https://mmcapitals.com/buypath/add-to-cart-not-working/", "mainEntityOfPage": "https://mmcapitals.com/buypath/add-to-cart-not-working/", "image": "https://mmcapitals.com/buypath/social.png", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}, "publisher": {"@type": "Organization", "name": "MMCapitals", "url": "https://mmcapitals.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyPath", "item": "https://mmcapitals.com/buypath/"}, {"@type": "ListItem", "position": 2, "name": "Shopify Add to Cart not working", "item": "https://mmcapitals.com/buypath/add-to-cart-not-working/"}]}]</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Add to Cart work on desktop but not on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the mobile layout: an overlay over the button, a separate sticky button, or a script that only runs on small screens."}}, {"@type": "Question", "name": "Why is my Add to Cart button greyed out?", "acceptedAnswer": {"@type": "Answer", "text": "Most themes disable it when the selected variant is out of stock, doesn't exist or isn't available in the shopper's market."}}, {"@type": "Question", "name": "Can an app I already uninstalled break Add to Cart?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Some apps add theme code that stays after you uninstall them. Search the theme code for the app's name."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Add to Cart work on desktop but not on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the mobile layout: an overlay over the button, a separate sticky button, or a script that only runs on small screens."}}, {"@type": "Question", "name": "Why is my Add to Cart button greyed out?", "acceptedAnswer": {"@type": "Answer", "text": "Many themes disable it when the selected variant is out of stock, doesn't exist or isn't available in the shopper's market."}}, {"@type": "Question", "name": "Can an app I already uninstalled break Add to Cart?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Some apps add theme code that stays after you uninstall them. Search the theme code for the app's name."}}]}</script>
 </head>
 <body>
 <header><a class="brand" href="../"><img width="34" height="34" src="../icon.png" alt="">BuyPath</a><a href="../#check">Free store check →</a></header>
@@ -25,7 +25,7 @@
 <p class="note">Last updated <time datetime="2026-12-13">13 December 2026</time></p>
 <p>When Add to Cart stops responding, shows an error or leaves the cart empty, the cause is usually a product setting, a theme edit or an app script. Work through these checks in order.</p>
 <h2>Start with the free store check</h2>
-<p>The <a href="../#check">free store check</a> checks that your homepage, a product page and its data, the cart (<code>/cart.js</code>) and the checkout route respond. It adds nothing to the cart and clicks no buttons (it may start an empty checkout session), but rules out a store that is down, password protected or not serving product data. Then click through yourself with the <a href="../#test">guided test</a>.</p>
+<p>The <a href="../#check">free store check</a> checks that a product page (found from your homepage if you enter that) and its data, the cart (<code>/cart.js</code>) and the checkout route respond. It adds nothing to the cart and clicks no buttons (it may start an empty checkout session), but rules out a store that is down, password protected or not serving product data. Then click through yourself with the <a href="../#test">guided test</a>.</p>
 <h2>Reproduce it</h2>
 <ol>
 <li>Open the product in a private window on a phone and a desktop. Note the device, product and variant that fail.</li>
@@ -36,8 +36,8 @@
 <h2>Read the add-to-cart request</h2>
 <p>In Chrome DevTools, open Network, filter for <code>cart</code> and click Add to Cart once. Most themes call <code>/cart/add.js</code> or <code>/cart/add</code> from Shopify's <a href="https://shopify.dev/docs/api/ajax/reference/cart">Ajax Cart API</a>; custom storefronts may send a GraphQL <code>cartLinesAdd</code> request.</p>
 <ul>
-<li><strong>Status 200</strong> with line items in the response: Shopify added the item. If the cart looks empty, check how the theme refreshes the drawer.</li>
-<li><strong>Status 422</strong>: Shopify rejected the item. The description says why, for example that the product is sold out or “Cannot find variant”. Fix the product, not the theme.</li>
+<li><strong>Status 200</strong> with line items in the response (a plain form post to <code>/cart/add</code> redirects to <code>/cart</code> instead): Shopify added the item. If the cart looks empty, check how the theme refreshes the drawer.</li>
+<li><strong>Status 422</strong>: Shopify rejected the item. The description says why, for example that the product is sold out or “Cannot find variant”. This is usually a product, stock or sales channel setting. Also check that the variant ID in the request matches the variant you selected.</li>
 <li><strong>No request</strong>: the click never reached Shopify. A script error, an overlay or a disabled button stopped it.</li>
 </ul>
 <p>An example: a shopper picks Blue / Large and nothing happens. The Network tab shows <code>POST /cart/add.js</code> with status 422 and “Cannot find variant”. Shopify documents this for a variant that doesn't exist or isn't available in the online store channel, so check that product's variants and sales channels next.</p>
@@ -52,7 +52,7 @@
 <ul>
 <li>Cookie banners, popups and chat widgets can cover the button on small screens. Close every overlay and tap again.</li>
 <li>Test any sticky or quick-add button separately, and the in-app browsers shoppers arrive from, such as Instagram.</li>
-<li>Device previews only change the screen size. Confirm on a real phone; for an iPhone, Safari's Web Inspector on a Mac shows its console errors.</li>
+<li>Device previews emulate a phone but don't run its browser. Confirm on a real phone; for an iPhone, Safari's Web Inspector on a Mac shows its console errors.</li>
 </ul>
 <h2>It broke after an app change</h2>
 <p>Shopify says that <a href="https://help.shopify.com/en/manual/apps/uninstalling-apps">some apps add theme code that isn't automatically removed</a> when you uninstall them. Leftover snippets can still break the click.</p>
@@ -73,7 +73,7 @@
 <h3>Why does Add to Cart work on desktop but not on my phone?</h3>
 <p>Usually the mobile layout: an overlay over the button, a separate sticky button, or a script that only runs on small screens.</p>
 <h3>Why is my Add to Cart button greyed out?</h3>
-<p>Most themes disable it when the selected variant is out of stock, doesn't exist or isn't available in the shopper's market.</p>
+<p>Many themes disable it when the selected variant is out of stock, doesn't exist or isn't available in the shopper's market.</p>
 <h3>Can an app I already uninstalled break Add to Cart?</h3>
 <p>Yes. Some apps add theme code that stays after you uninstall them. Search the theme code for the app's name.</p>
 <h2>Next step</h2>

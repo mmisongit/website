@@ -42,7 +42,7 @@
 <li>Turn off apps that add steps before checkout, such as terms checkboxes, minimum order rules or upsell popups, one at a time.</li>
 <li>If the cart template was customized, check that it still has a submit button named <code>checkout</code> inside the cart form.</li>
 </ol>
-<p>An example: Check out in the drawer does nothing, while the button on <code>/cart</code> works. The console shows an error from an upsell app's script and the Network tab shows no request after the click. The drawer script fails before it submits, so the upsell app is the next thing to test, not your checkout settings.</p>
+<p>An example: the Check out button in the drawer does nothing, while the button on <code>/cart</code> works. The console shows an error from an upsell app's script and the Network tab shows no request after the click. The drawer script fails before it submits, so the upsell app is the next thing to test, not your checkout settings.</p>
 <h2>Checkout stops at delivery</h2>
 <p>Shopify says shoppers who enter an address outside your <a href="https://help.shopify.com/en/manual/fulfillment/setup/shipping-rates/setting-up-shipping-rates">shipping zones</a> see a notice that no shipping rate is available for their region. Check that the zones in the product's shipping profile cover the address you tested, and that rate conditions such as weight or price ranges still match the cart.</p>
 <h2>Payment errors are a different problem</h2>
