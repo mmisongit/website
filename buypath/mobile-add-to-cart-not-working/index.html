@@ -23,26 +23,26 @@
 <main class="guide">
 <h1>Shopify Add to Cart not working on mobile: what to check</h1>
 <p class="note">Last updated <time datetime="2026-12-13">13 December 2026</time></p>
-<p>Add to Cart works on your laptop, but on a phone the tap does nothing or the cart stays empty. Product, variants and stock are the same on every device, so look at what covers the page on a small screen and which scripts run there. If desktop fails too, start with the <a href="../add-to-cart-not-working/">general Add to Cart guide</a>.</p>
+<p>Add to Cart works on your laptop, but on a phone the tap does nothing or the cart stays empty. Product data is the same on every device, so look at what covers the page on a small screen and which scripts run there. If desktop fails too, start with the <a href="../add-to-cart-not-working/">general Add to Cart guide</a>.</p>
 <h2>Start with the free store check</h2>
 <p>The <a href="../#check">free store check</a> checks that a product page and its data, the empty cart and the checkout route respond. It adds nothing to the cart and clicks no buttons (it may start an empty checkout session), so it can't see an overlay, but it rules out a store that is down, password protected or not serving product data.</p>
 <h2>Narrow it down</h2>
 <ol>
 <li><strong>Compare devices.</strong> Open the same product and variant in a private window on a phone and a desktop, then on desktop with the device toolbar in Chrome DevTools at a phone width. If it fails there too, suspect the mobile layout or a script for small screens. If only a real phone fails, look at its browser, including in-app browsers such as Instagram's.</li>
 <li><strong>Close every overlay.</strong> Dismiss cookie banners, popups and chat bubbles, then tap again. Shopify's <a href="https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/privacy-settings">cookie banner</a> appears to visitors in the regions you configure, at the position you choose, so a shopper abroad can see a banner you never see. Shopify describes <a href="https://help.shopify.com/en/manual/online-store/themes/theme-structure/extend/apps">app embeds</a> as app elements that float or display as an overlay; turn them off one at a time under App embeds in the theme editor.</li>
-<li><strong>Find what sits on top of the button.</strong> In the device toolbar, pick the element selector in DevTools and click the button. If it highlights a banner, an empty container or a sticky bar instead of the button, that element takes the tap.</li>
-<li><strong>Test the sticky button separately.</strong> Many themes and apps add a second Add to Cart bar on phones when you scroll past the main button. It is separate code and can send the wrong variant or nothing. Tap each button once and check <code>/cart</code> after each.</li>
-<li><strong>Read the request.</strong> With remote debugging (below), watch the Network tab while you tap. No request to <code>/cart/add.js</code> or <code>/cart/add</code> means the tap never reached Shopify; a 422 response is a product or stock problem (see the <a href="../add-to-cart-not-working/">Add to Cart guide</a>).</li>
+<li><strong>Find what sits on top of the button.</strong> With the element selector in DevTools, click the button. If it highlights a banner, an empty container or a sticky bar instead, that element takes the tap.</li>
+<li><strong>Test the sticky button separately.</strong> Many themes and apps add a second Add to Cart bar on phones when you scroll past the main button. It is separate code and can send the wrong variant or nothing. Tap each once and check <code>/cart</code> after each.</li>
+<li><strong>Read the request.</strong> With remote debugging (below), watch the Network tab while you tap. No request to <code>/cart/add.js</code> or <code>/cart/add</code> means the tap never reached Shopify; a 422 response usually means a product, stock or channel setting, or a wrong variant ID sent by the button (see the <a href="../add-to-cart-not-working/">Add to Cart guide</a>).</li>
 </ol>
 <h2>iPhone Safari is not the device preview</h2>
 <p>The device toolbar simulates screen size and touch, but the page still runs in Chrome. A script error only Safari throws, or a content blocker that stops a cart script, won't show up there. Test on a real iPhone, with content blockers on and off.</p>
 <h2>Debug on a real phone</h2>
 <ul>
-<li><strong>iPhone:</strong> turn on Web Inspector in the iPhone's Safari settings under Advanced, connect it to a Mac with a cable and open the page from Safari's Develop menu on the Mac (<a href="https://developer.apple.com/documentation/safari-developer-tools/inspecting-ios">Apple's steps</a>).</li>
+<li><strong>iPhone:</strong> turn on Web Inspector in the iPhone's Safari settings under Advanced, connect it to a Mac with a cable, turn on Show features for web developers in Safari's Advanced settings on the Mac and open the page from its Develop menu (<a href="https://developer.apple.com/documentation/safari-developer-tools/inspecting-ios">Apple's steps</a>).</li>
 <li><strong>Android:</strong> turn on USB debugging in Developer options, connect the phone and open <code>chrome://inspect#devices</code> in Chrome on your computer (<a href="https://developer.chrome.com/docs/devtools/remote-debugging">Chrome's steps</a>).</li>
 </ul>
-<p>Both show the phone's console and Network tab; read the first error after the tap.</p>
-<p>An example: on an iPhone, Add to Cart does nothing; on desktop it works. In Web Inspector, the Network tab shows no request after the tap and the console no error. The element selector highlights an invisible container from a newsletter popup's app embed that still covers the lower half of the screen after the popup closed. With that embed off, the tap adds the item. The fix belongs in the popup app, not the product.</p>
+<p>Both show the phone's console and Network tab.</p>
+<p>An example: on an iPhone, Add to Cart does nothing; on desktop it works. In Web Inspector, the Network tab shows no request after the tap and the console no error. The element selector highlights an invisible container from a newsletter popup's app embed that still covers the lower half of the screen after closing. With that embed off, the tap adds the item. The fix belongs in the popup app, not the product.</p>
 <h2>What this does not tell you</h2>
 <ul>
 <li>Whether the right variant, price and quantity are in the cart. Check <code>/cart</code> yourself.</li>
