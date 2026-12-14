@@ -29,7 +29,7 @@ If you use iCloud Photos, Optimize iPhone Storage keeps smaller versions on the 
 
 Don't turn iCloud Photos off to save space. iOS then offers to download every original to the phone, which needs more storage, not less. If you do switch it off, read the prompt carefully: Remove from iPhone deletes the local copies, while Download keeps full copies on the phone.
 
-**Unroller** shows your photos one at a time. Swipe left to delete, right to keep. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-iphone-storage-full-after-deleting-ph&mt=8)
+**Unroller** shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-iphone-storage-full-after-deleting-ph&mt=8)
 
 ## 5. Find out what is really using the space
 

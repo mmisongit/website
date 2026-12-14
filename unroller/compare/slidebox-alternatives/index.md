@@ -35,7 +35,7 @@ Swiping, sorting and your first 15 deletions are free. After that, Pro costs $39
 
 *Unroller crosses off each month you finish.*
 
-**Unroller** shows your photos one at a time. Swipe left to delete, right to keep. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-slidebox-alternatives&mt=8)
+**Unroller** shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-slidebox-alternatives&mt=8)
 
 ## Swipewipe: for looking back at your photos
 

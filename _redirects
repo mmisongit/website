@@ -28,6 +28,8 @@
 /apps/*  https://mmcapitals.com/apps/:splat  301
 /arterly  https://mmcapitals.com/arterly/  301
 /arterly/*  https://mmcapitals.com/arterly/:splat  301
+/buypath  https://mmcapitals.com/buypath/  301
+/buypath/*  https://mmcapitals.com/buypath/:splat  301
 /dictate  https://mmcapitals.com/dictate/  301
 /dictate/*  https://mmcapitals.com/dictate/:splat  301
 /gooddots  https://mmcapitals.com/gooddots/  301
