@@ -43,7 +43,7 @@ It also costs less if you only need one big cleanup. Your first 15 deletions are
 
 *Start with the Big Size category to free the most space first.*
 
-**Unroller** shows your photos one at a time. Swipe left to delete, right to keep. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-swipewipe-vs-unroller&mt=8)
+**Unroller** shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-swipewipe-vs-unroller&mt=8)
 
 ## What both apps have in common
 

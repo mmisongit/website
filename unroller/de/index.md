@@ -68,3 +68,7 @@ Teilweise. Die ganze Mediathek durchwischen und sortieren ist kostenlos, die ers
 ### Werden meine Fotos hochgeladen?
 
 Nein. Unroller verarbeitet deine Mediathek auf dem iPhone und lädt keine Fotos oder Videos hoch. Details stehen in der Datenschutzerklärung.
+
+## Ratgeber
+
+- [Foto-Cleaner fürs iPhone ohne Abo](https://unroller.app/compare/foto-cleaner-ohne-abo/)

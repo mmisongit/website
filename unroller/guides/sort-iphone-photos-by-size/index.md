@@ -37,7 +37,7 @@ Unroller has a Big Size category that lists your largest photos and videos first
 
 *The Big Size category in Unroller lists your largest files first.*
 
-**Unroller** shows your photos one at a time. Swipe left to delete, right to keep. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-sort-iphone-photos-by-size&mt=8)
+**Unroller** shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-sort-iphone-photos-by-size&mt=8)
 
 ## Other large files hiding in your library
 

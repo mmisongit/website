@@ -28,6 +28,8 @@ for _c in COMPARISONS:
     _c["base"] = "compare"
 ARTICLES = GUIDES + COMPARISONS
 GUIDE_BY_SLUG = {g["slug"]: g for g in ARTICLES}
+COMPARISONS_EN = [c for c in COMPARISONS if c.get("lang", "en") == "en"]  # the /compare/ index is English
+ARTICLES_DE = [a for a in ARTICLES if a.get("lang") == "de"]  # linked from the German home page instead
 SECTION_NAME = {"guides": "Guides", "compare": "Compare"}
 
 
@@ -210,7 +212,8 @@ def render_landing(lang, page, rating):
     features = "\n".join(f"                <li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in page["features"]["items"])
     feature_shots = "\n".join(f"                {shot(f, a)}" for f, a in page["features"]["images"])
     extra_foot = (f'                <a href="{guide_url()}">Guides</a>\n'
-                  f'                <a href="{guide_url(base="compare")}">Compare apps</a>\n') if lang == "en" else ""
+                  f'                <a href="{guide_url(base="compare")}">Compare apps</a>\n') if lang == "en" else "".join(
+        f'                <a href="{article_url(a["slug"])}">{e(a["footer_label"])}</a>\n' for a in ARTICLES_DE)
     extra_foot += f'                <a href="{sw["path"]}" hreflang="{sw["lang"]}" lang="{sw["lang"]}">{e(sw["label"])}</a>\n'
 
     return head(page["html_lang"], page["og_locale"], page["title"], page["description"], page["path"], graph,
@@ -281,16 +284,50 @@ def render_landing(lang, page, rating):
 # ---------- guides ----------
 
 EN = PAGES["en"]
+DE = PAGES["de"]
 GUIDE_NAV = [("Guides", guide_url(), ""), ("Compare", guide_url(base="compare"), ""), ("FAQ", "/#faq", ""),
              ("Download", store_url("web-guides"), "")]
 
+# Article pages are English unless the article sets "lang": "de". German articles link back to /de/,
+# have no section index of their own and point to their English twin via "alternate" (hreflang).
+UI = {
+    "en": {
+        "page": EN, "og": "en_US", "home": "/", "nav": GUIDE_NAV,
+        "byline": "By Mohamed Makled, developer of Unroller · Updated", "questions": "Questions", "related": "Related",
+        "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                   "October", "November", "December"], "date": "{d} {m} {y}",
+        "pitch": "shows your photos one at a time. Swipe left to delete, right to keep, and work through your "
+                 "library month by month. Swiping and your first 15 deletions are free; after that, deleting needs "
+                 "Unroller Pro.",
+        "md_by": "By Mohamed Makled, developer of Unroller. Updated {date}.", "md_store": "Download on the App Store",
+    },
+    "de": {
+        "page": DE, "og": "de_DE", "home": "/de/",
+        "nav": [("So geht’s", "/de/#how", ""), ("FAQ", "/de/#faq", ""), ("Laden", store_url("web-guides-de"), "")],
+        "byline": "Von Mohamed Makled, Entwickler von Unroller · Aktualisiert am", "questions": "Fragen",
+        "related": "Weitere Seiten",
+        "months": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+                   "November", "Dezember"], "date": "{d}. {m} {y}",
+        "pitch": "zeigt dir deine Fotos einzeln. Nach links wischen zum Löschen, nach rechts zum Behalten, Monat für "
+                 "Monat durch deine Mediathek. Wischen und die ersten 15 Löschungen sind kostenlos; danach brauchst "
+                 "du zum Löschen Unroller Pro.",
+        "md_by": "Von Mohamed Makled, Entwickler von Unroller. Aktualisiert am {date}.",
+        "md_store": "Im App Store laden",
+    },
+}
 
-def callout(campaign):
+
+def lang_of(article):
+    return article.get("lang", "en")
+
+
+def callout(campaign, lang="en"):
+    ui = UI[lang]
     return f"""                <aside class="callout" aria-label="Unroller">
                     <img class="callout-icon" src="{ASSETS}unroller-icon.jpg" alt="" width="64" height="64" loading="lazy">
                     <div>
-                        <p><strong>Unroller</strong> shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro.</p>
-                        {badge(EN['badge_alt'], store_url(campaign))}
+                        <p><strong>Unroller</strong> {ui['pitch']}</p>
+                        {badge(ui['page']['badge_alt'], store_url(campaign))}
                     </div>
                 </aside>"""
 
@@ -306,10 +343,22 @@ def table_html(table):
 
 
 def render_guide(guide):
+    lang = lang_of(guide)
+    ui = UI[lang]
     base = guide["base"]
     path = guide_url(guide["slug"], base)
     url = SITE + path
     section_url, section_name = guide_url(base=base), SECTION_NAME[base]
+    alternates, nav = "", ui["nav"]
+    if guide.get("alternate"):
+        twin = GUIDE_BY_SLUG[guide["alternate"]]
+        pair = {lang: path, lang_of(twin): article_url(twin["slug"])}
+        alternates = "".join(f'    <link rel="alternate" hreflang="{code}" href="{SITE}{href}">\n'
+                             for code, href in sorted(pair.items()))
+        alternates += f'    <link rel="alternate" hreflang="x-default" href="{SITE}{pair["en"]}">\n'
+        other = lang_of(twin)
+        nav = nav + [("English" if other == "en" else "Deutsch", article_url(twin["slug"]),
+                      f' hreflang="{other}" lang="{other}"')]
     campaign = (("guide-" if base == "guides" else "vs-") + guide["slug"])[:40]
     body = []
     for section in guide["sections"]:
@@ -326,50 +375,56 @@ def render_guide(guide):
                          f'                    <figcaption>{e(caption)}</figcaption>\n                </figure>')
         parts += [f"                <p>{inline(p)}</p>" for p in section.get("after", [])]
         if section.get("cta"):
-            parts.append(callout(campaign))
+            parts.append(callout(campaign, lang))
         parts.append("            </section>")
         body.append("\n".join(parts))
     related = "\n".join(
         f'                <li><a href="{article_url(s)}">{e(GUIDE_BY_SLUG[s]["h1"])}</a></li>' for s in guide["related"])
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Unroller", "item": SITE + ui["home"]}]
+    if lang == "en":
+        crumbs.append({"@type": "ListItem", "position": 2, "name": section_name, "item": SITE + section_url})
+        crumb_html = f'<a href="/">Unroller</a> › <a href="{section_url}">{section_name}</a>'
+    else:
+        crumb_html = f'<a href="{ui["home"]}">Unroller</a>'
+    crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": guide["h1"], "item": url})
     graph = [
         {"@type": "Article", "@id": url + "#article", "headline": guide["h1"], "description": guide["description"],
          "image": SITE + ASSETS + "og.jpg", "datePublished": guide["published"],
          "dateModified": guide.get("modified", guide["published"]), "author": AUTHOR, "publisher": AUTHOR,
-         "mainEntityOfPage": url, "inLanguage": "en", "about": {"@id": SITE + "/#app"}},
-        {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Unroller", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": section_name, "item": SITE + section_url},
-            {"@type": "ListItem", "position": 3, "name": guide["h1"], "item": url}]},
+         "mainEntityOfPage": url, "inLanguage": lang, "about": {"@id": SITE + "/#app"}},
+        {"@type": "BreadcrumbList", "itemListElement": crumbs},
         faq_schema(url, guide["faq"]),
     ]
     date = guide.get("modified", guide["published"])
-    pretty = f"{int(date[8:10])} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(date[5:7]) - 1]} {date[:4]}"
+    pretty = ui["date"].format(d=int(date[8:10]), m=ui["months"][int(date[5:7]) - 1], y=date[:4])
     intro = "\n".join(f'            <p class="article-lead">{inline(p)}</p>' for p in guide["intro"])
-    return head("en", "en_US", guide["title"], guide["description"], path, graph) + f"""<body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="guide-header">
-{topbar('/', GUIDE_NAV)}
-    </header>
-    <main id="main-content" class="wrap article">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Unroller</a> › <a href="{section_url}">{section_name}</a></nav>
-        <article>
-            <h1>{e(guide['h1'])}</h1>
-            <p class="byline">By Mohamed Makled, developer of Unroller · Updated <time datetime="{date}">{pretty}</time></p>
-{intro}
-{chr(10).join(body)}
-            <section class="faq" id="faq">
-                <h2>Questions</h2>
-{faq_html(guide['faq'])}
-            </section>
-        </article>
-        <aside class="related" aria-labelledby="related-title">
-            <h2 id="related-title">Related</h2>
+    related_html = f"""        <aside class="related" aria-labelledby="related-title">
+            <h2 id="related-title">{ui['related']}</h2>
             <ul>
 {related}
             </ul>
         </aside>
-    </main>
-""" + footer(EN["footer"], f'                <a href="{guide_url()}">Guides</a>\n')
+""" if guide["related"] else ""
+    foot_extra = f'                <a href="{guide_url()}">Guides</a>\n' if lang == "en" else ""
+    return head(lang, ui["og"], guide["title"], guide["description"], path, graph, alternates) + f"""<body>
+    <a class="skip-link" href="#main-content">{e(ui['page']['skip'])}</a>
+    <header class="guide-header">
+{topbar(ui['home'], nav)}
+    </header>
+    <main id="main-content" class="wrap article">
+        <nav class="breadcrumb" aria-label="Breadcrumb">{crumb_html}</nav>
+        <article>
+            <h1>{e(guide['h1'])}</h1>
+            <p class="byline">{ui['byline']} <time datetime="{date}">{pretty}</time></p>
+{intro}
+{chr(10).join(body)}
+            <section class="faq" id="faq">
+                <h2>{ui['questions']}</h2>
+{faq_html(guide['faq'])}
+            </section>
+        </article>
+{related_html}    </main>
+""" + footer(ui["page"]["footer"], foot_extra)
 
 
 def render_guides_index(index=GUIDES_INDEX, items=GUIDES, base="guides", campaign="web-guides-index"):
@@ -424,12 +479,15 @@ def render_landing_md(lang, page):
     out += md_faq(page["faq"])
     if lang == "en":
         out += ["## Guides", ""] + [f"- [{g['h1']}]({SITE}{guide_url(g['slug'])})" for g in GUIDES] + [""]
+    elif ARTICLES_DE:
+        out += ["## Ratgeber", ""] + [f"- [{a['h1']}]({SITE}{article_url(a['slug'])})" for a in ARTICLES_DE] + [""]
     return "\n".join(out)
 
 
 def render_guide_md(guide):
+    ui = UI[lang_of(guide)]
     date = guide.get("modified", guide["published"])
-    out = [f"# {guide['h1']}", "", f"By Mohamed Makled, developer of Unroller. Updated {date}.", ""]
+    out = [f"# {guide['h1']}", "", ui["md_by"].format(date=date), ""]
     out += [md_links(p) + "\n" for p in guide["intro"]]
     for section in guide["sections"]:
         out += [f"## {section['h2']}", ""]
@@ -445,11 +503,12 @@ def render_guide_md(guide):
             out += [f"![{alt}]({SITE}{ASSETS}{file})", "", f"*{caption}*", ""]
         out += [md_links(p) + "\n" for p in section.get("after", [])]
         if section.get("cta"):
-            out += [f"**Unroller** shows your photos one at a time. Swipe left to delete, right to keep. Swiping and "
-                    f"your first 15 deletions are free; after that, deleting needs Unroller Pro. "
-                    f"[Download on the App Store]({store_url(('md-' + guide['slug'])[:40])})", ""]
-    out += ["## Questions", ""] + md_faq(guide["faq"])
-    out += ["## Related", ""] + [f"- [{GUIDE_BY_SLUG[s]['h1']}]({SITE}{article_url(s)})" for s in guide["related"]]
+            out += [f"**Unroller** {ui['pitch']} "
+                    f"[{ui['md_store']}]({store_url(('md-' + guide['slug'])[:40])})", ""]
+    out += [f"## {ui['questions']}", ""] + md_faq(guide["faq"])
+    if guide["related"]:
+        out += [f"## {ui['related']}", ""]
+        out += [f"- [{GUIDE_BY_SLUG[s]['h1']}]({SITE}{article_url(s)})" for s in guide["related"]]
     return "\n".join(out) + "\n"
 
 
@@ -633,13 +692,13 @@ def main():
         write(ROOT / page["path"].lstrip("/") / "index.html", render_landing(lang, page, ratings[page["store_country"]]))
     write(ROOT / "guides" / "index.html", render_guides_index())
     write(ROOT / "compare" / "index.html",
-          render_guides_index(COMPARE_INDEX, COMPARISONS, "compare", "web-compare-index"))
+          render_guides_index(COMPARE_INDEX, COMPARISONS_EN, "compare", "web-compare-index"))
     for article in ARTICLES:
         write(ROOT / article["base"] / article["slug"] / "index.html", render_guide(article))
     for lang, page in PAGES.items():
         write(ROOT / page["path"].lstrip("/") / "index.md", render_landing_md(lang, page))
     write(ROOT / "guides" / "index.md", render_guides_index_md())
-    write(ROOT / "compare" / "index.md", render_guides_index_md(COMPARE_INDEX, COMPARISONS, "compare"))
+    write(ROOT / "compare" / "index.md", render_guides_index_md(COMPARE_INDEX, COMPARISONS_EN, "compare"))
     for article in ARTICLES:
         write(ROOT / article["base"] / article["slug"] / "index.md", render_guide_md(article))
     write(ROOT / "llms.txt", render_llms_txt())

@@ -42,7 +42,7 @@ Unroller is also cheaper for a single big cleanup. Swiping is free, the first 15
 
 *Swipe left to delete, right to keep.*
 
-**Unroller** shows your photos one at a time. Swipe left to delete, right to keep. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-gemini-photos-alternatives&mt=8)
+**Unroller** shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-gemini-photos-alternatives&mt=8)
 
 ## Other alternatives
 

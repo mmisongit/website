@@ -35,7 +35,7 @@ Unroller has a duplicate finder that also groups similar photos, so you see the 
 
 *The duplicate detector in Unroller shows how many duplicates it found and how much space they use.*
 
-**Unroller** shows your photos one at a time. Swipe left to delete, right to keep. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-delete-duplicate-photos-iphone&mt=8)
+**Unroller** shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-delete-duplicate-photos-iphone&mt=8)
 
 ## Bursts and Live Photos
 

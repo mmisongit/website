@@ -24,7 +24,7 @@ If you want to decide about each screenshot, swiping is faster than tapping thro
 
 *Swipe left to mark a screenshot for deletion, right to keep it.*
 
-**Unroller** shows your photos one at a time. Swipe left to delete, right to keep. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-delete-all-screenshots-iphone&mt=8)
+**Unroller** shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-delete-all-screenshots-iphone&mt=8)
 
 ## Don't forget screen recordings
 
