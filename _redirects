@@ -56,6 +56,8 @@
 /rerack/*  https://mmcapitals.com/rerack/:splat  301
 /rowshift  https://mmcapitals.com/rowshift/  301
 /rowshift/*  https://mmcapitals.com/rowshift/:splat  301
+/selfchat  https://mmcapitals.com/selfchat/  301
+/selfchat/*  https://mmcapitals.com/selfchat/:splat  301
 /stayfile  https://mmcapitals.com/stayfile/  301
 /stayfile/*  https://mmcapitals.com/stayfile/:splat  301
 /subshift  https://mmcapitals.com/subshift/  301

@@ -1,0 +1,28 @@
+:root{color-scheme:light dark;--bg:#f2f3f7;--card:#ffffff;--ink:#16181d;--muted:#565b66;--line:#d9dce4;--link:#2563d9;--accent:#2563d9;--bubble:#3074e6;--bubble-ink:#ffffff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#1b1e25;--ink:#eef0f4;--muted:#a3a9b6;--line:#2c313b;--link:#7fa9ff;--accent:#7fa9ff;--bubble:#3074e6;--bubble-ink:#ffffff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+header,footer{border-color:var(--line);border-style:solid;border-width:0 0 1px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}
+.wrap{max-width:760px;margin:auto;padding-inline:24px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:650;letter-spacing:-.01em;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:22.5%;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;object-fit:cover}
+main{padding-block:48px 72px}
+h1,h2,h3{letter-spacing:-.02em;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif}
+h1{font-size:38px;line-height:1.15;font-weight:700}
+h2{font-size:23px;margin-top:36px;font-weight:650}
+p,li{color:var(--muted)}
+strong{color:var(--ink)}
+code{font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--ink)}
+.page-intro > p{font-size:19px}
+.bubbles{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin:24px 0 8px}
+.bubbles span{display:inline-block;max-width:80%;padding:8px 14px;border-radius:19px;background:var(--bubble);color:var(--bubble-ink);font-size:16px;line-height:1.4}
+.bubbles span:last-child{border-bottom-right-radius:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 22px 18px}
+footer{border-width:1px 0 0;padding-block:24px;font-size:14px}
+.updated{font-size:14px}
+@media(max-width:480px){h1{font-size:31px}.page-intro > p{font-size:17px}}
+@media(prefers-color-scheme:dark){.brand img{outline-color:rgba(255,255,255,.16)}}
