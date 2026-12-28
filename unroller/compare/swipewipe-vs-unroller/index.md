@@ -1,6 +1,6 @@
 # Swipewipe vs Unroller: which swipe photo cleaner should you use?
 
-By Mohamed Makled, developer of Unroller. Updated 2026-11-30.
+By Mohamed Makled, developer of Unroller. Updated 2026-12-28.
 
 Swipewipe and Unroller clean up your iPhone photos the same basic way: swipe left to delete, right to keep, one month at a time. Pick Swipewipe if you also want features around your memories, such as On This Day with a widget and streaks, a photo map and AI photo enhancement. Pick Unroller if your main goal is storage: it lists your largest files first, compresses videos, runs on iOS 17 and offers a one-time lifetime purchase.
 
@@ -23,7 +23,7 @@ For most people, the deciding question is why you are cleaning up. If you want t
 | Decide later | Yes, bookmark a photo | No, but deletions wait in a review list |
 | Requires | iOS 18 or later | iOS 17 or later |
 | US App Store rating | 4.7 from about 105,000 ratings | 4.7 from about 180 ratings |
-| Price | Weekly plans from $3.99 to $9.99, a yearly plan at $29.99 | First 15 deletions free, then $39.99 a year, $9.99 a month or $24.99 once |
+| Price | Weekly plans from $3.99 to $9.99, a yearly plan at $29.99 | First 15 deletions free, then $39.99 a year, $6.99 a week or $24.99 once |
 
 *Based on each app's US App Store listing, checked in November 2026.*
 

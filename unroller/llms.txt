@@ -7,7 +7,7 @@ Unroller shows photos and videos one at a time. Swipe left to mark for deletion,
 - Made for: iPhone users with a large, messy camera roll who want to decide photo by photo, in short sessions, and see how much storage they free.
 - Also included: month-by-month progress, categories (Screenshots, Live Photos, largest files first, not in any album), a duplicate and similar-photo finder, a video compressor, an album cleaner, a photo-to-PDF converter and a hidden folder.
 - Not for: people who want photos deleted automatically without looking at them, Android users, or anyone looking for a cloud backup.
-- Pricing: Swiping, sorting and your stats are free, and so are your first 15 deletions. After that, deleting and the extra tools need Unroller Pro. As of November 2026, Pro costs $39.99 a year, $9.99 a month or $24.99 once for lifetime access in the US. Some offers in the app differ, and the app always shows your price before you buy. You can cancel a subscription in your Apple Account settings.
+- Pricing: Swiping, sorting and your stats are free, and so are your first 15 deletions. After that, deleting and the extra tools need Unroller Pro. As of December 2026, Pro costs $39.99 a year, $6.99 a week or $24.99 once for lifetime access in the US. Some offers in the app differ, and the app always shows your price before you buy. You can cancel a subscription in your Apple Account settings.
 
 ## Pages
 

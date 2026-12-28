@@ -15,16 +15,16 @@ INDEXNOW_KEY = "9a8389a71be0620930c565fa48a1e245"
 ONE_LINER = ("Unroller is an iPhone app that cleans up your photo library by swiping: "
              "left to delete, right to keep, one month at a time.")
 
-# Prices on the main paywall (offering value_first_v1). Check with `asc subscriptions pricing summary` and
+# Prices on the main paywall (offering value_first_weekly_v1: annual, weekly, lifetime; no monthly plan). Check with `asc subscriptions pricing summary` and
 # `asc iap pricing summary` whenever prices change, and update PRICES_AS_OF with them.
-PRICES_AS_OF = "November 2026"
+PRICES_AS_OF = "December 2026"
 PRICING_EN = ("Swiping, sorting and your stats are free, and so are your first 15 deletions. After that, deleting "
-              "and the extra tools need Unroller Pro. As of " + PRICES_AS_OF + ", Pro costs $39.99 a year, $9.99 a "
-              "month or $24.99 once for lifetime access in the US. Some offers in the app differ, and the app "
+              "and the extra tools need Unroller Pro. As of " + PRICES_AS_OF + ", Pro costs $39.99 a year, $6.99 a "
+              "week or $24.99 once for lifetime access in the US. Some offers in the app differ, and the app "
               "always shows your price before you buy. You can cancel a subscription in your Apple Account settings.")
 PRICING_DE = ("Wischen, Sortieren und deine Statistik sind kostenlos, die ersten 15 Löschungen auch. Danach brauchst "
-              "du zum Löschen und für die Zusatz-Tools Unroller Pro. Stand " + PRICES_AS_OF + " kostet Pro in "
-              "Deutschland 44,99 € im Jahr, 9,99 € im Monat oder einmalig 29,99 € für immer. Manche Angebote in der "
+              "du zum Löschen und für die Zusatz-Tools Unroller Pro. Stand " + PRICES_AS_OF.replace("December", "Dezember") + " kostet Pro in "
+              "Deutschland 44,99 € im Jahr, 7,99 € pro Woche oder einmalig 29,99 € für immer. Manche Angebote in der "
               "App weichen davon ab, und die App zeigt dir deinen Preis immer vor dem Kauf. Ein Abo kündigst du in "
               "den Einstellungen deines Apple Accounts.")
 
@@ -105,7 +105,7 @@ PAGES = {
             ("Does Unroller delete photos from iCloud too?",
              "If iCloud Photos is turned on, a photo deleted on your iPhone is deleted on all your devices and in iCloud. Unroller uses the normal Photos deletion, so deleted items go to Recently Deleted first and can be restored for 30 days."),
             ("Is Unroller free?",
-             "Partly. Swiping through and sorting your whole library is free, and so are your first 15 deletions. After that, deleting and the extra tools, such as the video compressor and the PDF converter, need Unroller Pro. In the US, Pro costs $39.99 a year, $9.99 a month or $24.99 once (as of November 2026)."),
+             "Partly. Swiping through and sorting your whole library is free, and so are your first 15 deletions. After that, deleting and the extra tools, such as the video compressor and the PDF converter, need Unroller Pro. In the US, Pro costs $39.99 a year, $6.99 a week or $24.99 once (as of December 2026)."),
             ("Are my photos uploaded anywhere?",
              "No. Unroller processes your photo library on your iPhone and never uploads photos or videos. The privacy policy has the details."),
         ],
@@ -183,7 +183,7 @@ PAGES = {
             ("Löscht Unroller Fotos auch aus iCloud?",
              "Wenn iCloud-Fotos aktiv ist, wird ein auf dem iPhone gelöschtes Foto auf allen Geräten und in iCloud gelöscht. Unroller nutzt das normale Löschen der Fotos-App. Gelöschte Bilder landen also zuerst in „Zuletzt gelöscht“ und lassen sich 30 Tage lang wiederherstellen."),
             ("Ist Unroller kostenlos?",
-             "Teilweise. Die ganze Mediathek durchwischen und sortieren ist kostenlos, die ersten 15 Löschungen auch. Danach brauchst du zum Löschen und für Zusatz-Tools wie Video-Kompressor und PDF-Konverter Unroller Pro. In Deutschland kostet Pro 44,99 € im Jahr, 9,99 € im Monat oder einmalig 29,99 € (Stand November 2026)."),
+             "Teilweise. Die ganze Mediathek durchwischen und sortieren ist kostenlos, die ersten 15 Löschungen auch. Danach brauchst du zum Löschen und für Zusatz-Tools wie Video-Kompressor und PDF-Konverter Unroller Pro. In Deutschland kostet Pro 44,99 € im Jahr, 7,99 € pro Woche oder einmalig 29,99 € (Stand Dezember 2026)."),
             ("Werden meine Fotos hochgeladen?",
              "Nein. Unroller verarbeitet deine Mediathek auf dem iPhone und lädt keine Fotos oder Videos hoch. Details stehen in der Datenschutzerklärung."),
         ],
