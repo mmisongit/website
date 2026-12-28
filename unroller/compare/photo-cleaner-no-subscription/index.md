@@ -1,6 +1,6 @@
 # iPhone photo cleaner apps without a subscription
 
-By Mohamed Makled, developer of Unroller. Updated 2026-12-14.
+By Mohamed Makled, developer of Unroller. Updated 2026-12-28.
 
 Three well-known iPhone photo cleaners sell a one-time purchase instead of only a subscription: Clever Cleaner for $19.99, Unroller for $24.99 and Slidebox from $29.99, based on their US App Store listings in December 2026. Swipewipe and CleanMy®Phone are sold mainly as weekly, monthly or yearly plans. If you only need one cleanup, a free option may be enough: the Photos app handles duplicates and screenshots, Clever Cleaner is free within daily limits, and Unroller lets you delete your first 15 photos for free. We make Unroller, so each section says when another app is the better buy.
 
@@ -13,7 +13,7 @@ Clever Cleaner has the cheapest one-time purchase at $19.99 and suits you if dup
 |  | One-time purchase | Plans | Free without paying |
 |---|---|---|---|
 | Clever Cleaner | $19.99 lifetime | $6.99 a week with a 3-day trial | Yes, within daily limits |
-| Unroller | $24.99 lifetime | $39.99 a year or $9.99 a month | Swiping, sorting and your first 15 deletions |
+| Unroller | $24.99 lifetime | $39.99 a year or $6.99 a week | Swiping, sorting and your first 15 deletions |
 | Slidebox | Lifetime unlock listed at $29.99 or $49.99 | Weekly, monthly and yearly, no free trial | Not in its listing |
 | CleanMy®Phone | An item called Unlimited access at $34.99; the description mentions only plans | $36.99 a year or $7.99 a month, 3-day trial | Not in its listing |
 | Swipewipe | Not in its listing | Weekly plans from $3.99 to $9.99, $29.99 a year | Not in its listing |
@@ -29,7 +29,7 @@ Clever Cleaner scans your library for duplicates and similar photos, picks the b
 
 Unroller shows your photos one at a time and works through your library month by month, crossing off each month you finish. The Big Size category lists your largest photos and videos first, so the first swipes free the most space, and a video compressor shrinks the clips you keep. Photos you swipe left wait in a review list until you confirm.
 
-Swiping and sorting are free, and so are your first 15 deletions, so you can see whether the app fits before you pay. Pro then costs $24.99 once, or $39.99 a year or $9.99 a month if you prefer a plan. Unroller has far fewer ratings than the other apps here, so it is the less proven choice.
+Swiping and sorting are free, and so are your first 15 deletions, so you can see whether the app fits before you pay. Pro then costs $24.99 once, or $39.99 a year or $6.99 a week if you prefer a plan. Unroller has far fewer ratings than the other apps here, so it is the less proven choice.
 
 ![Unroller categories including Big Size, Small Size and Not in Albums](https://unroller.app/unroller/assets/en-categories.jpg)
 
@@ -51,7 +51,7 @@ The Photos app does two jobs for free. On iOS 16 and later, the Duplicates album
 
 ## Is a one-time purchase worth it?
 
-If you keep cleaning up every few months, yes: a lifetime unlock costs about as much as two or three months of a plan. If you only need one big cleanup, a single month can be cheaper. For Unroller, one month at $9.99 costs less than the $24.99 lifetime purchase; cancel in your Apple Account settings right after the cleanup.
+If you keep cleaning up every few months, yes: a lifetime unlock pays for itself quickly. At $6.99 a week, Unroller's weekly plan costs more than its $24.99 lifetime purchase after four weeks. If you only need one big cleanup and finish it within a week or two, the weekly plan can be cheaper; cancel in your Apple Account settings right after the cleanup.
 
 ## Questions
 

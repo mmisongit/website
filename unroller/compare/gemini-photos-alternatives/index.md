@@ -1,6 +1,6 @@
 # Gemini Photos alternatives, now that it's called CleanMy®Phone
 
-By Mohamed Makled, developer of Unroller. Updated 2026-11-30.
+By Mohamed Makled, developer of Unroller. Updated 2026-12-28.
 
 Gemini Photos still exists, under a new name: MacPaw renamed it CleanMy®Phone. It scans your library for blurry shots, screenshots, large videos and duplicates and lets you clean them up from a list. If you'd rather decide about each photo yourself, the main alternatives are Unroller and Swipewipe, which show your photos one at a time so you can swipe to keep or delete. For exact duplicates only, the free Duplicates album in the Photos app may be enough.
 
@@ -22,7 +22,7 @@ If you liked Gemini Photos for its automatic scan, the best choice is CleanMy®P
 | Live Photos to still images | Yes | No |
 | Requires | iOS 17 or later | iOS 17 or later |
 | US App Store rating | 4.6 from about 22,900 ratings | 4.7 from about 180 ratings |
-| Price | Subscription with a 3-day trial; listed at $36.99 a year or $7.99 a month | First 15 deletions free, then $39.99 a year, $9.99 a month or $24.99 once |
+| Price | Subscription with a 3-day trial; listed at $36.99 a year or $7.99 a month | First 15 deletions free, then $39.99 a year, $6.99 a week or $24.99 once |
 
 *Based on each app's US App Store listing, checked in November 2026.*
 
@@ -62,7 +62,7 @@ It is free to download. To use all features you need a subscription, which start
 
 ### Is there a one-time purchase alternative to CleanMy®Phone?
 
-Unroller offers Pro as a one-time purchase of $24.99 in the US, besides yearly and monthly plans. Slidebox also sells a one-time unlock.
+Unroller offers Pro as a one-time purchase of $24.99 in the US, besides yearly and weekly plans. Slidebox also sells a one-time unlock.
 
 ### Do these apps upload my photos?
 
