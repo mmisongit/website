@@ -22,7 +22,7 @@ If you liked Gemini Photos for its automatic scan, the best choice is CleanMy®P
 | Live Photos to still images | Yes | No |
 | Requires | iOS 17 or later | iOS 17 or later |
 | US App Store rating | 4.6 from about 22,900 ratings | 4.7 from about 180 ratings |
-| Price | Subscription with a 3-day trial; listed at $36.99 a year or $7.99 a month | First 15 deletions free, then $39.99 a year, $6.99 a week or $24.99 once |
+| Price | Subscription with a 3-day trial; listed at $36.99 a year or $7.99 a month | First 15 deletions free, then $39.99 a year, $6.99 a week or $59.99 once |
 
 *Based on each app's US App Store listing, checked in November 2026.*
 
@@ -36,7 +36,7 @@ If you have tens of thousands of photos and mostly want the obvious clutter gone
 
 Automatic scans only find what looks like clutter. Most camera rolls are full of photos that are sharp and unique but no longer needed: parking spots, product photos, twenty shots of the same sunset. Unroller shows them one at a time, so a decision takes a second, and you work month by month until the whole library is done. Start with the Big Size category to free the most space first.
 
-Unroller is also cheaper for a single big cleanup. Swiping is free, the first 15 deletions are free, and Pro is available as a one-time purchase of $24.99 instead of a subscription.
+You can also buy Unroller once. Swiping is free, the first 15 deletions are free, and Pro is available as a one-time purchase of $59.99 instead of a subscription.
 
 ![Unroller with a photo swiped left to delete](https://unroller.app/unroller/assets/en-delete.jpg)
 
@@ -62,7 +62,7 @@ It is free to download. To use all features you need a subscription, which start
 
 ### Is there a one-time purchase alternative to CleanMy®Phone?
 
-Unroller offers Pro as a one-time purchase of $24.99 in the US, besides yearly and weekly plans. Slidebox also sells a one-time unlock.
+Unroller offers Pro as a one-time purchase of $59.99 in the US, besides yearly and weekly plans. Slidebox also sells a one-time unlock.
 
 ### Do these apps upload my photos?
 

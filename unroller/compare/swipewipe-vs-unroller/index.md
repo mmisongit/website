@@ -23,7 +23,7 @@ For most people, the deciding question is why you are cleaning up. If you want t
 | Decide later | Yes, bookmark a photo | No, but deletions wait in a review list |
 | Requires | iOS 18 or later | iOS 17 or later |
 | US App Store rating | 4.7 from about 105,000 ratings | 4.7 from about 180 ratings |
-| Price | Weekly plans from $3.99 to $9.99, a yearly plan at $29.99 | First 15 deletions free, then $39.99 a year, $6.99 a week or $24.99 once |
+| Price | Weekly plans from $3.99 to $9.99, a yearly plan at $29.99 | First 15 deletions free, then $39.99 a year, $6.99 a week or $59.99 once |
 
 *Based on each app's US App Store listing, checked in November 2026.*
 
@@ -37,7 +37,7 @@ It is also the more established app. With about 105,000 ratings in the US App St
 
 Unroller is built around one number: how much storage you get back. The Big Size category sorts your photos and videos by file size, so the first few swipes can free gigabytes. The counter shows how much space the photos you marked take up, and the video compressor shrinks the clips you want to keep. See [how to find your largest photos](https://unroller.app/guides/sort-iphone-photos-by-size/) for the full approach.
 
-It also costs less if you only need one big cleanup. Your first 15 deletions are free, and Pro is available as a one-time purchase of $24.99, so you are not tied to a weekly plan. Unroller works on iOS 17, which matters if your iPhone can't update to iOS 18.
+You can also buy it once. Your first 15 deletions are free, and Pro is available as a one-time purchase of $59.99, so you are not tied to a weekly or yearly plan. Unroller works on iOS 17, which matters if your iPhone can't update to iOS 18.
 
 ![Unroller categories including Big Size, Small Size and Not in Albums](https://unroller.app/unroller/assets/en-categories.jpg)
 

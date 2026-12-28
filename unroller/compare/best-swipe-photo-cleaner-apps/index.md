@@ -21,7 +21,7 @@ It depends on what you want from the cleanup. If your iPhone storage is full and
 | On This Day, photo map | No | Yes | No | No |
 | Requires | iOS 17 or later | iOS 18 or later | iOS 15 or later | iOS 16 or later |
 | US App Store rating | 4.7 from about 180 ratings | 4.7 from about 106,000 ratings | 4.8 from about 16,800 ratings | 4.8 from about 86,000 ratings |
-| Price | First 15 deletions free, then $39.99 a year, $6.99 a week or $24.99 once | Weekly plans from $3.99 to $9.99, a yearly plan at $29.99 | Weekly, monthly and yearly plans with no free trial; lifetime unlock listed at $29.99 or $49.99 | Free within daily limits; $6.99 a week with a 3-day trial, or $19.99 once |
+| Price | First 15 deletions free, then $39.99 a year, $6.99 a week or $59.99 once | Weekly plans from $3.99 to $9.99, a yearly plan at $29.99 | Weekly, monthly and yearly plans with no free trial; lifetime unlock listed at $29.99 or $49.99 | Free within daily limits; $6.99 a week with a 3-day trial, or $19.99 once |
 
 *Based on each app's US App Store listing, checked in December 2026.*
 
@@ -29,7 +29,7 @@ It depends on what you want from the cleanup. If your iPhone storage is full and
 
 Unroller works through your library one month at a time and crosses off each month you finish, so a camera roll of 20,000 photos turns into a list you can actually complete. Instead of starting at the oldest photo, you can open a category such as Big Size, which lists the files that take up the most space, or Screenshots, Live Photos and photos that are not in any album. Photos you swipe left wait in a review list, so nothing is deleted until you confirm.
 
-Swiping and sorting are free, and so are your first 15 deletions. After that, Pro costs $39.99 a year, $6.99 a week or $24.99 once. Unroller is the youngest app here, with far fewer ratings than the others, so you are trying something less proven.
+Swiping and sorting are free, and so are your first 15 deletions. After that, Pro costs $39.99 a year, $6.99 a week or $59.99 once. Unroller is the youngest app here, with far fewer ratings than the others, so you are trying something less proven.
 
 ![Unroller month list with finished months crossed out](https://unroller.app/unroller/assets/en-months.jpg)
 
@@ -73,7 +73,7 @@ Clever Cleaner is free within daily limits. Unroller lets you swipe and sort you
 
 ### Which swipe photo cleaner has a one-time purchase?
 
-Clever Cleaner lists a lifetime purchase at $19.99, Unroller at $24.99 and Slidebox at $29.99 or more. Swipewipe lists only weekly and yearly plans.
+Clever Cleaner lists a lifetime purchase at $19.99, Unroller at $59.99 and Slidebox at $29.99 or more. Swipewipe lists only weekly and yearly plans.
 
 ### Which swipe photo cleaner works on iOS 17?
 

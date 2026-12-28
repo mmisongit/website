@@ -21,7 +21,7 @@ It depends on why you use Slidebox. Slidebox is built around albums: you swipe t
 | Video compressor | Not in its listing | Yes |
 | Requires | iOS 15 or later | iOS 17 or later |
 | US App Store rating | 4.8 from about 16,800 ratings | 4.7 from about 180 ratings |
-| Price | $4.99 a month or $49.99 a year, no free trial; lifetime unlock available | First 15 deletions free, then $39.99 a year, $6.99 a week or $24.99 once |
+| Price | $4.99 a month or $49.99 a year, no free trial; lifetime unlock available | First 15 deletions free, then $39.99 a year, $6.99 a week or $59.99 once |
 
 *Based on each app's US App Store listing, checked in November 2026.*
 
@@ -29,7 +29,7 @@ It depends on why you use Slidebox. Slidebox is built around albums: you swipe t
 
 Unroller shows one photo at a time and works through your library month by month, crossing off each month you finish. Instead of starting at the oldest photo, you can open a category such as Screenshots, Live Photos, photos that are not in any album, or Big Size, which lists the files that take up the most space. The photos you swipe left wait in a review list, so nothing is deleted until you confirm.
 
-Swiping, sorting and your first 15 deletions are free. After that, Pro costs $39.99 a year, $6.99 a week or $24.99 once. Choose Unroller over Slidebox if your iPhone storage is full and filing photos into albums is not the point.
+Swiping, sorting and your first 15 deletions are free. After that, Pro costs $39.99 a year, $6.99 a week or $59.99 once. Choose Unroller over Slidebox if your iPhone storage is full and filing photos into albums is not the point.
 
 ![Unroller month list with finished months crossed out](https://unroller.app/unroller/assets/en-months.jpg)
 
