@@ -27,7 +27,7 @@ Clever Cleaner scans your library for duplicates and similar photos, picks the b
 
 ## Unroller: one purchase for a full swipe cleanup
 
-Unroller shows your photos one at a time and works through your library month by month, crossing off each month you finish. The Big Size category lists your largest photos and videos first, so the first swipes free the most space, and a video compressor shrinks the clips you keep. Photos you swipe left wait in a review list until you confirm.
+Unroller shows your photos one at a time and works through your library month by month, crossing off each month you finish. The Largest Files category shows your 25 largest photos and videos, and a video compressor shrinks the clips you keep. You can also [find your largest files without an extra app](https://unroller.app/guides/sort-iphone-photos-by-size/). Photos you swipe left wait in a review list until you confirm.
 
 Swiping and sorting are free, and so are your first 15 deletions, so you can see whether the app fits before you pay. Pro then costs $59.99 once, or $39.99 a year or $6.99 a week if you prefer a plan. Unroller has far fewer ratings than the other apps here, so it is the less proven choice.
 

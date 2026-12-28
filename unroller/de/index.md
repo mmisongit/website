@@ -29,7 +29,7 @@ Unroller sortiert deine Mediathek direkt auf dem Gerät. Fotos und Videos werden
 
 ## Kostenlos sortieren, mit Pro weiter löschen
 
-Wischen, Sortieren und deine Statistik sind kostenlos, die ersten 15 Löschungen auch. Danach brauchst du zum Löschen und für die Zusatz-Tools Unroller Pro. Stand Dezember 2026 kostet Pro in Deutschland 44,99 € im Jahr, 7,99 € pro Woche oder einmalig 69,99 € für immer. Manche Angebote in der App weichen davon ab, und die App zeigt dir deinen Preis immer vor dem Kauf. Ein Abo kündigst du in den Einstellungen deines Apple Accounts.
+Wischen, Sortieren und deine Statistik sind kostenlos, die ersten 15 Löschungen auch. Danach brauchst du zum Löschen und für die Zusatz-Tools Unroller Pro. Stand Dezember 2026 kostet Pro in Deutschland 44,99 € im Jahr, 7,99 € pro Woche oder einmalig 69,99 € für immer. Manche Angebote in der App weichen davon ab, und die App zeigt dir deinen Preis immer vor dem Kauf. Ein Abo kündigst du in den Einstellungen deines Apple Accounts. Du willst kein Abo? Hier findest du [Foto-Cleaner ohne Abo im Vergleich](https://unroller.app/compare/foto-cleaner-ohne-abo/).
 
 ## Fragen zum Aufräumen der iPhone-Fotos
 
@@ -63,7 +63,7 @@ Wenn iCloud-Fotos aktiv ist, wird ein auf dem iPhone gelöschtes Foto auf allen 
 
 ### Ist Unroller kostenlos?
 
-Teilweise. Die ganze Mediathek durchwischen und sortieren ist kostenlos, die ersten 15 Löschungen auch. Danach brauchst du zum Löschen und für Zusatz-Tools wie Video-Kompressor und PDF-Konverter Unroller Pro. In Deutschland kostet Pro 44,99 € im Jahr, 7,99 € pro Woche oder einmalig 69,99 € (Stand Dezember 2026).
+Teilweise. Die ganze Mediathek durchwischen und sortieren ist kostenlos, die ersten 15 Löschungen auch. Danach brauchst du zum Löschen und für Zusatz-Tools wie Video-Kompressor und PDF-Konverter Unroller Pro. In Deutschland kostet Pro 44,99 € im Jahr, 7,99 € pro Woche oder einmalig 69,99 € (Stand Dezember 2026). Welche anderen Apps es als Einmalkauf gibt, zeigt der Vergleich [Foto-Cleaner fürs iPhone ohne Abo](https://unroller.app/compare/foto-cleaner-ohne-abo/).
 
 ### Werden meine Fotos hochgeladen?
 

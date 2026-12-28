@@ -83,67 +83,119 @@ GUIDES = [
     },
     {
         "slug": "sort-iphone-photos-by-size",
-        "title": "How to Sort iPhone Photos & Videos by Size (3 Ways)",
-        "description": "The Photos app has no size sort, but you can still find your biggest photos and videos: check one file, sort videos, or list your library by size.",
-        "h1": "How to sort iPhone photos by size and find your largest files",
-        "card": "The Photos app can't sort by file size. How to find the photos and videos that take up the most space.",
+        "title": "How to Sort iPhone Photos & Videos by Size (4 Ways)",
+        "description": "The Photos app can't sort by file size, but Apple's free Shortcuts app can. Four ways to find your largest iPhone photos and videos, with steps.",
+        "h1": "How to sort iPhone photos and videos by size",
+        "card": "The Photos app can't sort by file size. Four ways to find the photos and videos that take up the most space.",
         "published": "2026-11-20",
-        "modified": "2026-12-11",
+        "modified": "2026-12-29",
         "intro": [
-            "The Photos app can't sort your library by file size. You can check the size of one photo or video at a time in its Info panel, and you can filter your library to videos, which are almost always the largest files. To see your biggest files in a single list, you need an app such as Unroller.",
+            "The Photos app on iPhone can't sort your library by file size. Apple's free Shortcuts app can: a shortcut with three actions puts your largest photos and videos into an album, biggest first. You can also look for long videos in the Videos album, check the size of one file in its Info panel, or swipe through your 25 largest files in Unroller.",
         ],
         "sections": [
             {
-                "h2": "Check the size of a single photo or video",
+                "h2": "Four ways to find large photos and videos",
+                "table": {
+                    "caption": "What each way can do, and where it stops",
+                    "head": ["Way", "Works for", "What you get", "Limits"],
+                    "rows": [
+                        ["1. Shortcuts app", "Photos and videos", "An album sorted by file size", "A few minutes to set up; doesn't show the sizes"],
+                        ["2. Videos album", "Videos only", "All videos with their length", "Length is only a hint, not a size sort"],
+                        ["3. Info panel", "One photo or video", "The exact file size", "One item at a time"],
+                        ["4. Unroller", "Photos and videos", "Your 25 largest files to swipe through", "Extra app; after 15 free deletions, deleting needs Pro"],
+                    ],
+                },
+            },
+            {
+                "h2": "1. Sort photos and videos by size with Shortcuts",
+                "paras": [
+                    "Shortcuts is Apple's own automation app. The trick is to pass your photos to the Filter Files action, because Find Photos has no file size option. These steps were tested on iOS 27, and the wording can differ slightly on other versions.",
+                ],
+                "steps": [
+                    "Open Shortcuts and tap + to create a shortcut. If you see a box that asks you to describe a shortcut, tap Edit.",
+                    "Search for Find Photos and add it. Leave its settings as they are.",
+                    "Search for Filter Files and add it below. It picks up the photos from the first action.",
+                    "In Filter Files, set Sort by to File Size and Order to Biggest First. Turn on Limit and choose how many files you want, for example 25.",
+                    "Search for Create Photo Album, add it and type a name such as Largest files.",
+                    "Tap the play button and allow access to your photos if iOS asks. Then open the new album in Photos.",
+                ],
+                "figure": ("en-shortcut-largest-files.jpg", "Shortcut in the iPhone Shortcuts app: Find Photos, then Filter Files sorted by File Size with Biggest First, then Create Photo Album", "The finished shortcut: Find Photos, Filter Files by File Size, Create Photo Album."),
+                "after": [
+                    "Use a new album name every time you run it. In our test, the first run only linked the originals, but a second run with the same name added real copies of the files to the library and used more storage.",
+                    "To clean up, delete the photo or video itself. Removing it from the album, or deleting the album, leaves the file in your library.",
+                ],
+            },
+            {
+                "h2": "2. Look for long videos in the Videos album",
+                "paras": [
+                    "Videos are usually where the storage goes. One minute of 4K video at 60 fps uses about 400 MB in the High Efficiency format, while a typical photo is a few megabytes. In Photos, tap Collections, scroll to Media Types and open Videos.",
+                    "Each thumbnail shows the length of the clip. Start with the long ones, but don't rely on length alone: a short 4K clip can be larger than a long one in lower quality.",
+                ],
+            },
+            {
+                "h2": "3. Check the size of one photo or video",
                 "steps": [
                     "Open the photo or video in the Photos app.",
                     "Swipe up, or tap the Info button (i).",
-                    "The panel shows the file size along with the resolution and camera details.",
+                    "Read the file size next to the resolution and camera details.",
                 ],
                 "after": [
-                    "That is useful for checking one suspicious file, but not for finding the largest ones among thousands.",
+                    "This is the quickest check for one suspicious file, and a good way to look up the exact size of an item in your sorted album.",
                 ],
             },
             {
-                "h2": "Look at your videos first",
+                "h2": "4. Swipe through your largest files in Unroller",
                 "paras": [
-                    "Videos are where the storage goes. One minute of 4K video at 60 fps uses about 400 MB in the default High Efficiency format, while a typical photo is a few megabytes. Slo-mo and Cinematic videos are large for their length too.",
-                    "In Photos, tap Collections, scroll to Media Types and open Videos to see only your videos. Each thumbnail shows the length of the clip, which is a decent stand-in for its size.",
-                    "Sometimes Settings > General > iPhone Storage also shows a recommendation called Review Personal Videos. It lists your videos by size and lets you delete them right there. It only appears when iOS thinks it will help, and it doesn't include photos.",
-                ],
-            },
-            {
-                "h2": "See how much space your whole library uses",
-                "paras": [
-                    "Open Settings > General > iPhone Storage and tap Photos. The total includes everything in your library plus whatever is still waiting in Recently Deleted. Write the number down before you start, so you can see what the cleanup actually saved. If Photos turns out to be small compared to your apps, sorting photos by size won't free much, and the other items in that list deserve a look first.",
-                ],
-            },
-            {
-                "h2": "Sort photos and videos by size with Unroller",
-                "paras": [
-                    "Unroller has a Big Size category that lists your largest photos and videos first, so you can decide about the files that free the most space.",
+                    "We make Unroller, so here is exactly what it does: the Largest Files category shows the 25 photos and videos that take up the most space, and you decide about them one by one. Swiping and your first 15 deletions are free. After that, deleting needs Unroller Pro.",
                 ],
                 "steps": [
                     "Open Unroller and allow access to your photos.",
-                    "Tap Categories and choose Big Size.",
+                    "Tap Categories and choose Largest Files.",
                     "Swipe left on files you don't need and right on the ones you keep. The counter at the top shows how much space you have marked.",
-                    "Review your selection and delete. The files move to Recently Deleted, where you can restore them for 30 days.",
+                    "Review your selection and delete. The files move to Recently Deleted.",
                 ],
-                "figure": ("en-categories.jpg", "Unroller categories including Big Size for the largest files", "The Big Size category in Unroller lists your largest files first."),
+                "figure": ("en-categories.jpg", "Unroller categories with the 25 largest items, labeled Big Size in this older version", "Largest Files was called Big Size when this screenshot was taken."),
                 "cta": True,
             },
             {
-                "h2": "Other large files hiding in your library",
+                "h2": "How to sort only iPhone videos by size",
                 "paras": [
-                    "Live Photos store a short video next to each still image, so they take roughly twice the space of a normal photo. Screen recordings are easy to forget and can run to hundreds of megabytes. Duplicates add up quietly as well: Photos collects exact copies in Collections > Utilities > Duplicates, where you can [merge them](/guides/delete-duplicate-photos-iphone/).",
-                    "Before you delete a long video you might want later, copy it somewhere else first: AirDrop it to a Mac, or save it to an external drive through the Files app. If you want to keep a video on the phone but not its size, Unroller's video compressor makes a smaller copy.",
-                    "Once you've deleted the big files, empty Recently Deleted to get the space back. If the storage number still doesn't change, see [why iPhone storage stays full after deleting photos](/guides/iphone-storage-full-after-deleting-photos/).",
+                    "Use the shortcut from way 1 with one change. In the Find Photos action, tap Add Filter, change Album to Media Type and choose Video. Give the album a new name, such as Largest videos, and run it. The album then holds only videos, with the largest file first.",
                 ],
+            },
+            {
+                "h2": "How to sort iCloud photos by size",
+                "paras": [
+                    "With iCloud Photos turned on, the library in the Photos app is your iCloud library, and it has no size sort either. Shortcuts is the way to try here too. We tested it with photos stored on the iPhone. If Optimize iPhone Storage is on, many originals are only in iCloud, so check a few results in the Info panel before you rely on the order.",
+                    "You can also do this on a Mac that uses the same iCloud Photos library. The Mac tutorial site MacMost showed the same recipe in March 2025: Find Photos, Filter Files by File Size, then create an album. It took about ten minutes for some 40,000 items there. With iCloud Photos on, the album also appears on your iPhone.",
+                    "Keep two things in mind. A photo or video you delete from iCloud Photos is deleted on all your devices. And with Optimize iPhone Storage on, the phone may only hold a smaller version, so deleting a large original can free more space in iCloud than on the iPhone.",
+                ],
+            },
+            {
+                "h2": "What iPhone Storage and the Files app can't do",
+                "paras": [
+                    "Settings > General > iPhone Storage shows how much space Photos uses in total. It can also show recommendations for freeing up space, but Apple doesn't describe a list of your whole library by size there.",
+                    "The Files app can sort by size, but only documents and videos saved in Files, for example in iCloud Drive or On My iPhone. It doesn't show your photo library.",
+                ],
+            },
+            {
+                "h2": "Before you delete the big ones",
+                "paras": [
+                    "Copy long videos you might want later to a Mac or an external drive first. Screen recordings are easy to forget, so [check them along with your screenshots](/guides/delete-all-screenshots-iphone/). Exact copies can be [merged in the Duplicates album](/guides/delete-duplicate-photos-iphone/).",
+                    "Deleted files stay in Recently Deleted for 30 days and keep using space until you empty it. If the number still doesn't change, see [why iPhone storage stays full after deleting photos](/guides/iphone-storage-full-after-deleting-photos/).",
+                ],
+                "figure": ("en-delete.jpg", "Unroller with a photo swiped left and a counter for the space marked for deletion", "In Unroller, the counter shows how much space you have marked before you delete anything."),
             },
         ],
         "faq": [
+            ("Can I sort photos by size in the iPhone Photos app?",
+             "No. The Photos app has no sort by file size. You can see the size of one item in its Info panel, or use Apple's Shortcuts app to create an album with your largest files first."),
+            ("How do I find large files on my iPhone that aren't photos?",
+             "Open Settings > General > iPhone Storage. The list shows which apps use the most space, and tapping an app shows its details. For documents, open the Files app and sort the folder by size."),
             ("Can I see the total size of several selected photos on iPhone?",
-             "Not in the Photos app, which shows the size of one item at a time. In Unroller, the counter at the top shows how much space the photos you marked for deletion take up."),
+             "The Info panel in Photos shows the size of one item at a time. In Unroller, the counter at the top shows how much space the photos you marked for deletion take up."),
+            ("Does the Shortcuts album use extra storage?",
+             "Not on the first run in our test on iOS 27, because the album only linked the originals. Running the shortcut again with the same album name added copies, so choose a new name for each run."),
             ("How do I make iPhone videos smaller in the future?",
              "Go to Settings > Camera > Formats and choose High Efficiency, which takes about half the space of Most Compatible. In Settings > Camera > Record Video, 1080p at 30 fps uses far less space than 4K at 60 fps."),
         ],
@@ -277,7 +329,7 @@ GUIDES = [
             {
                 "h2": "Bursts and Live Photos",
                 "paras": [
-                    "Burst photos sit in one stack that looks like a single picture. Open Collections > Media Types > Bursts, open a burst, tap Select, pick the frames you want and tap Done, then choose Keep Only Favorites. Live Photos aren't duplicates, but each one stores a short video next to the photo, so they take roughly twice the space of a normal photo.",
+                    "Burst photos sit in one stack that looks like a single picture. Open Collections > Media Types > Bursts, open a burst, tap Select, pick the frames you want and tap Done, then choose Keep Only Favorites. Live Photos aren't duplicates, but each one stores a short video next to the photo, so they take roughly twice the space of a normal photo. To see which files weigh the most, [sort your photos and videos by size](/guides/sort-iphone-photos-by-size/).",
                     "When you're done, empty Recently Deleted. If the storage number doesn't change, read [why iPhone storage stays full after deleting photos](/guides/iphone-storage-full-after-deleting-photos/).",
                 ],
             },
@@ -326,7 +378,7 @@ GUIDES = [
             {
                 "h2": "Don't forget screen recordings",
                 "paras": [
-                    "Screen recordings live in their own album under Media Types, and they are much larger than screenshots. A few minutes of recording can take hundreds of megabytes. Clear them the same way: open Screen Recordings, tap Select, then Select All, and delete.",
+                    "Screen recordings live in their own album under Media Types, and they are much larger than screenshots. A few minutes of recording can take hundreds of megabytes. Clear them the same way: open Screen Recordings, tap Select, then Select All, and delete. If you want to start with the biggest ones, [sort your videos by size](/guides/sort-iphone-photos-by-size/) first.",
                 ],
             },
             {

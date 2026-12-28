@@ -73,4 +73,4 @@ Both free the same space for the same photos. Unroller can show you the largest 
 
 - [Slidebox alternatives: other ways to clean up your iPhone photos](https://unroller.app/compare/slidebox-alternatives/)
 - [Gemini Photos alternatives, now that it's called CleanMy®Phone](https://unroller.app/compare/gemini-photos-alternatives/)
-- [How to sort iPhone photos by size and find your largest files](https://unroller.app/guides/sort-iphone-photos-by-size/)
+- [How to sort iPhone photos and videos by size](https://unroller.app/guides/sort-iphone-photos-by-size/)
