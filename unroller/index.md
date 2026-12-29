@@ -18,7 +18,7 @@ Swiping, sorting and your first 15 deletions are free. After that, deleting and 
 
 - **Month by month**: Go through your library one month at a time. Finished months get crossed off the list.
 - **Screenshots, Live Photos and more**: Jump straight to Screenshots, Live Photos, Favorites, photos that are not in any album, or a random mix.
-- **Largest files first**: The Big Size category lists the photos and videos that take up the most space, so your first swipes free the most storage.
+- **Largest files first**: The Largest Files category shows the 25 photos and videos that take up the most space. Prefer Apple's own tools? See [how to sort iPhone photos by size](https://unroller.app/guides/sort-iphone-photos-by-size/).
 - **Duplicates and similar photos**: The duplicate finder groups identical and similar shots, so you can keep one and delete the rest.
 - **Videos, albums and PDFs**: Shrink large videos, clear out old albums, turn photos into a PDF or move private photos into a hidden folder.
 - **Stats that keep you going**: See how many photos you reviewed, how much space you freed and how much of your library is done.
@@ -47,7 +47,7 @@ Usually the photos are still in Recently Deleted, or iCloud Photos has not finis
 
 ### Can I sort iPhone photos by file size?
 
-The Photos app has no sort by file size. In Unroller, the Big Size category lists your largest photos and videos first, so you can review the files that take up the most space.
+Not in the Photos app, which has no sort by file size. Apple's Shortcuts app can build an album with your largest files first, and the Largest Files category in Unroller shows your 25 largest photos and videos. The guide explains [four ways to sort photos and videos by size](https://unroller.app/guides/sort-iphone-photos-by-size/).
 
 ### How do I delete duplicate photos on iPhone?
 
@@ -72,7 +72,7 @@ No. Unroller processes your photo library on your iPhone and never uploads photo
 ## Guides
 
 - [iPhone storage still full after deleting photos? Here's why and how to fix it](https://unroller.app/guides/iphone-storage-full-after-deleting-photos/)
-- [How to sort iPhone photos by size and find your largest files](https://unroller.app/guides/sort-iphone-photos-by-size/)
+- [How to sort iPhone photos and videos by size](https://unroller.app/guides/sort-iphone-photos-by-size/)
 - [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/)
 - [How to find and delete duplicate photos on iPhone](https://unroller.app/guides/delete-duplicate-photos-iphone/)
 - [How to delete all screenshots on iPhone at once](https://unroller.app/guides/delete-all-screenshots-iphone/)

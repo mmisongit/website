@@ -53,6 +53,6 @@ Usually iCloud Photos had not finished syncing the deletion, so another device o
 
 ## Related
 
-- [How to sort iPhone photos by size and find your largest files](https://unroller.app/guides/sort-iphone-photos-by-size/)
+- [How to sort iPhone photos and videos by size](https://unroller.app/guides/sort-iphone-photos-by-size/)
 - [How to find and delete duplicate photos on iPhone](https://unroller.app/guides/delete-duplicate-photos-iphone/)
 - [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/)

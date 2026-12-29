@@ -39,7 +39,7 @@ Unroller has a duplicate finder that also groups similar photos, so you see the 
 
 ## Bursts and Live Photos
 
-Burst photos sit in one stack that looks like a single picture. Open Collections > Media Types > Bursts, open a burst, tap Select, pick the frames you want and tap Done, then choose Keep Only Favorites. Live Photos aren't duplicates, but each one stores a short video next to the photo, so they take roughly twice the space of a normal photo.
+Burst photos sit in one stack that looks like a single picture. Open Collections > Media Types > Bursts, open a burst, tap Select, pick the frames you want and tap Done, then choose Keep Only Favorites. Live Photos aren't duplicates, but each one stores a short video next to the photo, so they take roughly twice the space of a normal photo. To see which files weigh the most, [sort your photos and videos by size](https://unroller.app/guides/sort-iphone-photos-by-size/).
 
 When you're done, empty Recently Deleted. If the storage number doesn't change, read [why iPhone storage stays full after deleting photos](https://unroller.app/guides/iphone-storage-full-after-deleting-photos/).
 

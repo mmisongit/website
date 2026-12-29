@@ -168,14 +168,14 @@ def faq_html(items, with_links=False):
         if with_links and len(item) > 2:
             more = f' <a href="{guide_url(item[2])}">Read the full guide</a>'
         out.append(f'            <details>\n                <summary>{e(q)}</summary>\n'
-                   f'                <p>{e(a)}{more}</p>\n            </details>')
+                   f'                <p>{inline(a)}{more}</p>\n            </details>')
     return "\n".join(out)
 
 
 def faq_schema(url, items):
     return {"@type": "FAQPage", "@id": url + "#faq",
             "mainEntity": [{"@type": "Question", "name": i[0],
-                            "acceptedAnswer": {"@type": "Answer", "text": i[1]}} for i in items]}
+                            "acceptedAnswer": {"@type": "Answer", "text": plain(i[1])}} for i in items]}
 
 
 # ---------- landing pages ----------
@@ -209,7 +209,7 @@ def render_landing(lang, page, rating):
         links.append(("Guides", guide_url(), ""))
     links += [(nav["faq"], "#faq", ""), (sw["label"], sw["path"], f' hreflang="{sw["lang"]}" lang="{sw["lang"]}"')]
     steps = "\n".join(f"                <li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in page["how"]["steps"])
-    features = "\n".join(f"                <li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in page["features"]["items"])
+    features = "\n".join(f"                <li><h3>{e(t)}</h3><p>{inline(d)}</p></li>" for t, d in page["features"]["items"])
     feature_shots = "\n".join(f"                {shot(f, a)}" for f, a in page["features"]["images"])
     extra_foot = (f'                <a href="{guide_url()}">Guides</a>\n'
                   f'                <a href="{guide_url(base="compare")}">Compare apps</a>\n') if lang == "en" else "".join(
@@ -263,7 +263,7 @@ def render_landing(lang, page, rating):
             </div>
             <div>
                 <h2>{e(page['pricing']['h2'])}</h2>
-                <p>{e(page['pricing']['text'])}</p>
+                <p>{inline(page['pricing']['text'])}</p>
             </div>
         </section>
         <section class="section wrap faq" id="faq" aria-labelledby="faq-title">
@@ -464,7 +464,7 @@ def md_links(text):
 
 
 def md_faq(items):
-    return [line for q, a, *_ in items for line in (f"### {q}", "", a, "")]
+    return [line for q, a, *_ in items for line in (f"### {q}", "", md_links(a), "")]
 
 
 def render_landing_md(lang, page):
@@ -473,9 +473,9 @@ def render_landing_md(lang, page):
            f"[{page['badge_alt']}]({link})", "", f"## {page['how']['h2']}", ""]
     out += [f"{i}. **{t}**: {d}" for i, (t, d) in enumerate(page["how"]["steps"], 1)]
     out += ["", f"## {page['features']['h2']}", ""]
-    out += [f"- **{t}**: {d}" for t, d in page["features"]["items"]]
+    out += [f"- **{t}**: {md_links(d)}" for t, d in page["features"]["items"]]
     out += ["", f"## {page['privacy']['h2']}", "", f"{page['privacy']['text']} [{page['privacy']['link']}]({SITE}/privacy)",
-            "", f"## {page['pricing']['h2']}", "", page["pricing"]["text"], "", f"## {page['faq_h2']}", ""]
+            "", f"## {page['pricing']['h2']}", "", md_links(page["pricing"]["text"]), "", f"## {page['faq_h2']}", ""]
     out += md_faq(page["faq"])
     if lang == "en":
         out += ["## Guides", ""] + [f"- [{g['h1']}]({SITE}{guide_url(g['slug'])})" for g in GUIDES] + [""]

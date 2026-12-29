@@ -28,7 +28,7 @@ If you want to decide about each screenshot, swiping is faster than tapping thro
 
 ## Don't forget screen recordings
 
-Screen recordings live in their own album under Media Types, and they are much larger than screenshots. A few minutes of recording can take hundreds of megabytes. Clear them the same way: open Screen Recordings, tap Select, then Select All, and delete.
+Screen recordings live in their own album under Media Types, and they are much larger than screenshots. A few minutes of recording can take hundreds of megabytes. Clear them the same way: open Screen Recordings, tap Select, then Select All, and delete. If you want to start with the biggest ones, [sort your videos by size](https://unroller.app/guides/sort-iphone-photos-by-size/) first.
 
 ## Find screenshots that aren't in the Screenshots album
 

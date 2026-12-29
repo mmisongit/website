@@ -63,7 +63,7 @@ PAGES = {
             "items": [
                 ("Month by month", "Go through your library one month at a time. Finished months get crossed off the list."),
                 ("Screenshots, Live Photos and more", "Jump straight to Screenshots, Live Photos, Favorites, photos that are not in any album, or a random mix."),
-                ("Largest files first", "The Big Size category lists the photos and videos that take up the most space, so your first swipes free the most storage."),
+                ("Largest files first", "The Largest Files category shows the 25 photos and videos that take up the most space. Prefer Apple's own tools? See [how to sort iPhone photos by size](/guides/sort-iphone-photos-by-size/)."),
                 ("Duplicates and similar photos", "The duplicate finder groups identical and similar shots, so you can keep one and delete the rest."),
                 ("Videos, albums and PDFs", "Shrink large videos, clear out old albums, turn photos into a PDF or move private photos into a hidden folder."),
                 ("Stats that keep you going", "See how many photos you reviewed, how much space you freed and how much of your library is done."),
@@ -94,8 +94,7 @@ PAGES = {
              "Usually the photos are still in Recently Deleted, or iCloud Photos has not finished syncing the change. Empty Recently Deleted, restart the iPhone and check Settings > General > iPhone Storage again. If Photos is not the largest item there, apps or system data are using the space.",
              "iphone-storage-full-after-deleting-photos"),
             ("Can I sort iPhone photos by file size?",
-             "The Photos app has no sort by file size. In Unroller, the Big Size category lists your largest photos and videos first, so you can review the files that take up the most space.",
-             "sort-iphone-photos-by-size"),
+             "Not in the Photos app, which has no sort by file size. Apple's Shortcuts app can build an album with your largest files first, and the Largest Files category in Unroller shows your 25 largest photos and videos. The guide explains [four ways to sort photos and videos by size](/guides/sort-iphone-photos-by-size/)."),
             ("How do I delete duplicate photos on iPhone?",
              "On iOS 16 and later, the Photos app collects exact duplicates in the Duplicates album under Utilities, where you can merge them. The duplicate finder in Unroller also groups similar photos, like several shots of the same scene, so you can keep one and delete the rest.",
              "delete-duplicate-photos-iphone"),
@@ -164,7 +163,7 @@ PAGES = {
         },
         "pricing": {
             "h2": "Kostenlos sortieren, mit Pro weiter löschen",
-            "text": PRICING_DE,
+            "text": PRICING_DE + " Du willst kein Abo? Hier findest du [Foto-Cleaner ohne Abo im Vergleich](/compare/foto-cleaner-ohne-abo/).",
         },
         "faq_h2": "Fragen zum Aufräumen der iPhone-Fotos",
         "faq": [
@@ -183,7 +182,7 @@ PAGES = {
             ("Löscht Unroller Fotos auch aus iCloud?",
              "Wenn iCloud-Fotos aktiv ist, wird ein auf dem iPhone gelöschtes Foto auf allen Geräten und in iCloud gelöscht. Unroller nutzt das normale Löschen der Fotos-App. Gelöschte Bilder landen also zuerst in „Zuletzt gelöscht“ und lassen sich 30 Tage lang wiederherstellen."),
             ("Ist Unroller kostenlos?",
-             "Teilweise. Die ganze Mediathek durchwischen und sortieren ist kostenlos, die ersten 15 Löschungen auch. Danach brauchst du zum Löschen und für Zusatz-Tools wie Video-Kompressor und PDF-Konverter Unroller Pro. In Deutschland kostet Pro 44,99 € im Jahr, 7,99 € pro Woche oder einmalig 69,99 € (Stand Dezember 2026)."),
+             "Teilweise. Die ganze Mediathek durchwischen und sortieren ist kostenlos, die ersten 15 Löschungen auch. Danach brauchst du zum Löschen und für Zusatz-Tools wie Video-Kompressor und PDF-Konverter Unroller Pro. In Deutschland kostet Pro 44,99 € im Jahr, 7,99 € pro Woche oder einmalig 69,99 € (Stand Dezember 2026). Welche anderen Apps es als Einmalkauf gibt, zeigt der Vergleich [Foto-Cleaner fürs iPhone ohne Abo](/compare/foto-cleaner-ohne-abo/)."),
             ("Werden meine Fotos hochgeladen?",
              "Nein. Unroller verarbeitet deine Mediathek auf dem iPhone und lädt keine Fotos oder Videos hoch. Details stehen in der Datenschutzerklärung."),
         ],
