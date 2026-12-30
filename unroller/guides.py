@@ -83,6 +83,7 @@ GUIDES = [
     },
     {
         "slug": "sort-iphone-photos-by-size",
+        "group": "sort-by-size",
         "title": "How to Sort iPhone Photos & Videos by Size (4 Ways)",
         "description": "The Photos app can't sort by file size, but Apple's free Shortcuts app can. Four ways to find your largest iPhone photos and videos, with steps.",
         "h1": "How to sort iPhone photos and videos by size",
@@ -278,7 +279,7 @@ GUIDES = [
             ("What should I delete first to free up the most space?",
              "Videos, because one long 4K video can be as big as hundreds of photos. After that, duplicates and screenshots, then everything else month by month."),
         ],
-        "related": ["iphone-storage-full-after-deleting-photos", "sort-iphone-photos-by-size", "swipewipe-vs-unroller"],
+        "related": ["best-swipe-photo-cleaner-apps", "iphone-storage-full-after-deleting-photos", "sort-iphone-photos-by-size"],
     },
     {
         "slug": "delete-duplicate-photos-iphone",

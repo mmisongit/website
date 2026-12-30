@@ -63,6 +63,6 @@ Videos, because one long 4K video can be as big as hundreds of photos. After tha
 
 ## Related
 
+- [The best swipe photo cleaner apps for iPhone in 2026](https://unroller.app/compare/best-swipe-photo-cleaner-apps/)
 - [iPhone storage still full after deleting photos? Here's why and how to fix it](https://unroller.app/guides/iphone-storage-full-after-deleting-photos/)
 - [How to sort iPhone photos and videos by size](https://unroller.app/guides/sort-iphone-photos-by-size/)
-- [Swipewipe vs Unroller: which swipe photo cleaner should you use?](https://unroller.app/compare/swipewipe-vs-unroller/)

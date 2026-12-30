@@ -71,3 +71,6 @@ Ja. Ein Einmalkauf gehört zu deinem Apple Account. Melde dich auf dem neuen iPh
 
 Ja. Unroller, Swipewipe und Slidebox zeigen dir Fotos einzeln: nach links wischen zum Löschen, nach rechts zum Behalten. Clever Cleaner hat dafür einen Wisch-Modus.
 
+## Weitere Seiten
+
+- [iPhone-Fotos und Videos nach Größe sortieren](https://unroller.app/guides/iphone-fotos-nach-groesse-sortieren/)

@@ -81,7 +81,7 @@ PAGES = {
         },
         "pricing": {
             "h2": "Free to sort, Pro to keep deleting",
-            "text": PRICING_EN,
+            "text": PRICING_EN + " Prefer to pay once? Compare [photo cleaner apps without a subscription](/compare/photo-cleaner-no-subscription/) or see the [best swipe photo cleaner apps](/compare/best-swipe-photo-cleaner-apps/).",
         },
         "faq_h2": "Questions about cleaning up iPhone photos",
         "faq": [
@@ -174,7 +174,7 @@ PAGES = {
             ("Warum ist der iPhone-Speicher voll, obwohl ich Fotos gelöscht habe?",
              "Meist liegen die Fotos noch in „Zuletzt gelöscht“, oder iCloud-Fotos hat die Änderung noch nicht synchronisiert. Leer das Album, starte das iPhone neu und sieh unter Einstellungen > Allgemein > iPhone-Speicher nach. Wenn Fotos dort nicht der größte Posten ist, belegen Apps oder Systemdaten den Platz."),
             ("Kann ich iPhone-Fotos nach Größe sortieren?",
-             "In der Fotos-App gibt es keine Sortierung nach Dateigröße. In Unroller zeigt die Kategorie für große Dateien deine größten Fotos und Videos zuerst."),
+             "In der Fotos-App gibt es keine Sortierung nach Dateigröße. Mit Apples App Kurzbefehle kannst du aber ein Album anlegen, das mit den größten Dateien beginnt, und in Unroller zeigt die Kategorie „Größte Dateien“ deine 25 größten Fotos und Videos. Der Ratgeber zeigt [vier Wege, iPhone-Fotos nach Größe zu sortieren](/guides/iphone-fotos-nach-groesse-sortieren/)."),
             ("Wie lösche ich Duplikate auf dem iPhone?",
              "Ab iOS 16 sammelt die Fotos-App exakte Duplikate im Album „Duplikate“, wo du sie zusammenführen kannst. Der Duplikat-Finder in Unroller gruppiert zusätzlich ähnliche Fotos, etwa mehrere Aufnahmen derselben Szene, damit du eine behältst und den Rest löschst."),
             ("Wie lösche ich alle Bildschirmfotos auf einmal?",
