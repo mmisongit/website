@@ -73,4 +73,5 @@ Ja. Unroller, Swipewipe und Slidebox zeigen dir Fotos einzeln: nach links wische
 
 ## Weitere Seiten
 
+- [iPhone-Duplikate löschen: doppelte Fotos finden und zusammenführen](https://unroller.app/guides/iphone-duplikate-loeschen/)
 - [iPhone-Fotos und Videos nach Größe sortieren](https://unroller.app/guides/iphone-fotos-nach-groesse-sortieren/)

@@ -51,7 +51,7 @@ In der Fotos-App gibt es keine Sortierung nach Dateigröße. Mit Apples App Kurz
 
 ### Wie lösche ich Duplikate auf dem iPhone?
 
-Ab iOS 16 sammelt die Fotos-App exakte Duplikate im Album „Duplikate“, wo du sie zusammenführen kannst. Der Duplikat-Finder in Unroller gruppiert zusätzlich ähnliche Fotos, etwa mehrere Aufnahmen derselben Szene, damit du eine behältst und den Rest löschst.
+Ab iOS 16 sammelt die Fotos-App exakte Duplikate im Album „Duplikate“, wo du sie zusammenführen kannst. Unroller gruppiert zusätzlich ähnliche Fotos, etwa mehrere Aufnahmen derselben Szene, damit du eine behältst und den Rest löschst. Schritt für Schritt: [Duplikate auf dem iPhone löschen](https://unroller.app/guides/iphone-duplikate-loeschen/).
 
 ### Wie lösche ich alle Bildschirmfotos auf einmal?
 
@@ -72,4 +72,5 @@ Nein. Unroller verarbeitet deine Mediathek auf dem iPhone und lädt keine Fotos 
 ## Ratgeber
 
 - [iPhone-Fotos und Videos nach Größe sortieren](https://unroller.app/guides/iphone-fotos-nach-groesse-sortieren/)
+- [iPhone-Duplikate löschen: doppelte Fotos finden und zusammenführen](https://unroller.app/guides/iphone-duplikate-loeschen/)
 - [Foto-Cleaner fürs iPhone ohne Abo](https://unroller.app/compare/foto-cleaner-ohne-abo/)

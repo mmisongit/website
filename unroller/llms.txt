@@ -26,6 +26,8 @@ Unroller shows photos and videos one at a time. Swipe left to mark for deletion,
 - [How to delete all screenshots on iPhone at once](https://unroller.app/guides/delete-all-screenshots-iphone/index.md): Clear the Screenshots album in a few taps, keep the ones you still need and stop new ones from piling up.
 - [iPhone-Fotos und Videos nach Größe sortieren](https://unroller.app/guides/iphone-fotos-nach-groesse-sortieren/index.md): Die Fotos-App kann nicht nach Dateigröße sortieren. Vier Wege zu den Fotos und Videos, die am meisten Platz brauchen.
 - [iPhoneの写真・動画を容量の大きい順（サイズ順）に並べ替える方法](https://unroller.app/guides/iphone-shashin-youryou-jun/index.md): 「写真」アプリにはサイズ順の並べ替えがありません。容量の大きい写真や動画を見つける4つの方法を紹介します。
+- [iPhone-Duplikate löschen: doppelte Fotos finden und zusammenführen](https://unroller.app/guides/iphone-duplikate-loeschen/index.md): Doppelte Fotos kostenlos in der Fotos-App zusammenführen, und was du tust, wenn „Duplikate“ nicht angezeigt wird.
+- [iPhoneの重複した写真を削除する方法と、「重複項目」が出てこないときの対処法](https://unroller.app/guides/iphone-shashin-choufuku-sakujo/index.md): 重複した写真を「写真」アプリで無料でまとめて結合する手順と、「重複項目」が表示されない原因を紹介します。
 
 ## Comparisons
 

@@ -281,7 +281,7 @@ COMPARISONS = [
             ("Gibt es eine App, mit der man Fotos per Wischen löschen kann?",
              "Ja. Unroller, Swipewipe und Slidebox zeigen dir Fotos einzeln: nach links wischen zum Löschen, nach rechts zum Behalten. Clever Cleaner hat dafür einen Wisch-Modus."),
         ],
-        "related": ["iphone-fotos-nach-groesse-sortieren"],
+        "related": ["iphone-duplikate-loeschen", "iphone-fotos-nach-groesse-sortieren"],
     },
     {
         "slug": "swipewipe-vs-unroller",
