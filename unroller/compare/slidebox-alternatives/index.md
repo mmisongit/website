@@ -69,6 +69,7 @@ No. Slidebox and Unroller both work on your normal photo library, so albums you 
 
 ## Related
 
+- [The best swipe photo cleaner apps for iPhone in 2026](https://unroller.app/compare/best-swipe-photo-cleaner-apps/)
+- [iPhone photo cleaner apps without a subscription](https://unroller.app/compare/photo-cleaner-no-subscription/)
 - [Swipewipe vs Unroller: which swipe photo cleaner should you use?](https://unroller.app/compare/swipewipe-vs-unroller/)
-- [Gemini Photos alternatives, now that it's called CleanMy®Phone](https://unroller.app/compare/gemini-photos-alternatives/)
 - [How to clean up your iPhone camera roll fast](https://unroller.app/guides/clean-up-camera-roll-fast/)

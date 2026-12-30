@@ -71,6 +71,7 @@ Both free the same space for the same photos. Unroller can show you the largest 
 
 ## Related
 
+- [The best swipe photo cleaner apps for iPhone in 2026](https://unroller.app/compare/best-swipe-photo-cleaner-apps/)
+- [iPhone photo cleaner apps without a subscription](https://unroller.app/compare/photo-cleaner-no-subscription/)
 - [Slidebox alternatives: other ways to clean up your iPhone photos](https://unroller.app/compare/slidebox-alternatives/)
-- [Gemini Photos alternatives, now that it's called CleanMy®Phone](https://unroller.app/compare/gemini-photos-alternatives/)
 - [How to sort iPhone photos and videos by size](https://unroller.app/guides/sort-iphone-photos-by-size/)

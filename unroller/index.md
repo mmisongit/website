@@ -29,7 +29,7 @@ Unroller sorts your library on the device. Photos and videos are never uploaded,
 
 ## Free to sort, Pro to keep deleting
 
-Swiping, sorting and your stats are free, and so are your first 15 deletions. After that, deleting and the extra tools need Unroller Pro. As of December 2026, Pro costs $39.99 a year, $6.99 a week or $59.99 once for lifetime access in the US. Some offers in the app differ, and the app always shows your price before you buy. You can cancel a subscription in your Apple Account settings.
+Swiping, sorting and your stats are free, and so are your first 15 deletions. After that, deleting and the extra tools need Unroller Pro. As of December 2026, Pro costs $39.99 a year, $6.99 a week or $59.99 once for lifetime access in the US. Some offers in the app differ, and the app always shows your price before you buy. You can cancel a subscription in your Apple Account settings. Prefer to pay once? Compare [photo cleaner apps without a subscription](https://unroller.app/compare/photo-cleaner-no-subscription/) or see the [best swipe photo cleaner apps](https://unroller.app/compare/best-swipe-photo-cleaner-apps/).
 
 ## Questions about cleaning up iPhone photos
 

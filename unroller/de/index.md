@@ -47,7 +47,7 @@ Meist liegen die Fotos noch in „Zuletzt gelöscht“, oder iCloud-Fotos hat di
 
 ### Kann ich iPhone-Fotos nach Größe sortieren?
 
-In der Fotos-App gibt es keine Sortierung nach Dateigröße. In Unroller zeigt die Kategorie für große Dateien deine größten Fotos und Videos zuerst.
+In der Fotos-App gibt es keine Sortierung nach Dateigröße. Mit Apples App Kurzbefehle kannst du aber ein Album anlegen, das mit den größten Dateien beginnt, und in Unroller zeigt die Kategorie „Größte Dateien“ deine 25 größten Fotos und Videos. Der Ratgeber zeigt [vier Wege, iPhone-Fotos nach Größe zu sortieren](https://unroller.app/guides/iphone-fotos-nach-groesse-sortieren/).
 
 ### Wie lösche ich Duplikate auf dem iPhone?
 
@@ -71,4 +71,5 @@ Nein. Unroller verarbeitet deine Mediathek auf dem iPhone und lädt keine Fotos 
 
 ## Ratgeber
 
+- [iPhone-Fotos und Videos nach Größe sortieren](https://unroller.app/guides/iphone-fotos-nach-groesse-sortieren/)
 - [Foto-Cleaner fürs iPhone ohne Abo](https://unroller.app/compare/foto-cleaner-ohne-abo/)

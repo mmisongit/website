@@ -70,6 +70,7 @@ MacPaw says CleanMy®Phone works fully on the device. Unroller also sorts your l
 
 ## Related
 
+- [The best swipe photo cleaner apps for iPhone in 2026](https://unroller.app/compare/best-swipe-photo-cleaner-apps/)
+- [iPhone photo cleaner apps without a subscription](https://unroller.app/compare/photo-cleaner-no-subscription/)
 - [Swipewipe vs Unroller: which swipe photo cleaner should you use?](https://unroller.app/compare/swipewipe-vs-unroller/)
-- [Slidebox alternatives: other ways to clean up your iPhone photos](https://unroller.app/compare/slidebox-alternatives/)
 - [How to find and delete duplicate photos on iPhone](https://unroller.app/guides/delete-duplicate-photos-iphone/)

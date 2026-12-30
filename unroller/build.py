@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content import APP_ID, INDEXNOW_KEY, ONE_LINER, PAGES, PRICING_EN, PROVIDER_TOKEN, SITE  # noqa: E402
 from compare import COMPARE_INDEX, COMPARISONS  # noqa: E402
 from guides import GUIDES, GUIDES_INDEX  # noqa: E402
+from guides_i18n import GUIDES_I18N  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent          # unroller/
 REPO = ROOT.parent
@@ -22,11 +23,11 @@ ASSETS = "/unroller/assets/"
 RATINGS = ROOT / "ratings.json"
 AUTHOR = {"@type": "Person", "name": "Mohamed Makled"}
 e = html.escape
-for _g in GUIDES:
+for _g in GUIDES + GUIDES_I18N:
     _g["base"] = "guides"
 for _c in COMPARISONS:
     _c["base"] = "compare"
-ARTICLES = GUIDES + COMPARISONS
+ARTICLES = GUIDES + GUIDES_I18N + COMPARISONS
 GUIDE_BY_SLUG = {g["slug"]: g for g in ARTICLES}
 COMPARISONS_EN = [c for c in COMPARISONS if c.get("lang", "en") == "en"]  # the /compare/ index is English
 ARTICLES_DE = [a for a in ARTICLES if a.get("lang") == "de"]  # linked from the German home page instead
@@ -288,8 +289,9 @@ DE = PAGES["de"]
 GUIDE_NAV = [("Guides", guide_url(), ""), ("Compare", guide_url(base="compare"), ""), ("FAQ", "/#faq", ""),
              ("Download", store_url("web-guides"), "")]
 
-# Article pages are English unless the article sets "lang": "de". German articles link back to /de/,
-# have no section index of their own and point to their English twin via "alternate" (hreflang).
+# Article pages are English unless the article sets "lang". Other languages have no section index of their own.
+# German articles link back to /de/; Japanese has no home page, so its articles link to the English one.
+# Translations of one page share a "group" and point to each other via hreflang.
 UI = {
     "en": {
         "page": EN, "og": "en_US", "home": "/", "nav": GUIDE_NAV,
@@ -314,11 +316,30 @@ UI = {
         "md_by": "Von Mohamed Makled, Entwickler von Unroller. Aktualisiert am {date}.",
         "md_store": "Im App Store laden",
     },
+    "ja": {
+        "page": {"skip": "本文へスキップ", "badge_alt": "App Storeからダウンロード",
+                 "footer": {"support": "サポート（英語）", "privacy": "プライバシー（英語）", "terms": "利用規約（英語）",
+                            "all": "すべてのアプリ（英語）"}},
+        "og": "ja_JP", "home": "/", "nav": [("ダウンロード", store_url("web-guides-ja"), "")],
+        "byline": "Mohamed Makled（Unroller開発者）· 更新日：", "questions": "よくある質問", "related": "関連ページ",
+        "months": [str(n) for n in range(1, 13)], "date": "{y}年{m}月{d}日",
+        "pitch": "は、写真を1枚ずつ表示して整理するアプリです。左にスワイプで削除、右にスワイプで保存。ライブラリを1か月ずつ"
+                 "片づけられます。スワイプでの整理と最初の15件の削除は無料で、それ以降の削除にはUnroller Proが必要です。",
+        "md_by": "Mohamed Makled（Unroller開発者）。更新日：{date}", "md_store": "App Storeからダウンロード",
+    },
 }
+LANGUAGE_NAME = {"en": "English", "de": "Deutsch", "ja": "日本語"}
 
 
 def lang_of(article):
     return article.get("lang", "en")
+
+
+def translations(article):
+    """All language versions of a page as {lang: article}, itself included; empty when there is only one."""
+    group = article.get("group")
+    versions = {lang_of(a): a for a in ARTICLES if group and a.get("group") == group}
+    return versions if len(versions) > 1 else {}
 
 
 def callout(campaign, lang="en"):
@@ -350,15 +371,13 @@ def render_guide(guide):
     url = SITE + path
     section_url, section_name = guide_url(base=base), SECTION_NAME[base]
     alternates, nav = "", ui["nav"]
-    if guide.get("alternate"):
-        twin = GUIDE_BY_SLUG[guide["alternate"]]
-        pair = {lang: path, lang_of(twin): article_url(twin["slug"])}
-        alternates = "".join(f'    <link rel="alternate" hreflang="{code}" href="{SITE}{href}">\n'
-                             for code, href in sorted(pair.items()))
-        alternates += f'    <link rel="alternate" hreflang="x-default" href="{SITE}{pair["en"]}">\n'
-        other = lang_of(twin)
-        nav = nav + [("English" if other == "en" else "Deutsch", article_url(twin["slug"]),
-                      f' hreflang="{other}" lang="{other}"')]
+    versions = translations(guide)
+    if versions:
+        alternates = "".join(f'    <link rel="alternate" hreflang="{code}" href="{SITE}{article_url(a["slug"])}">\n'
+                             for code, a in sorted(versions.items()))
+        alternates += f'    <link rel="alternate" hreflang="x-default" href="{SITE}{article_url(versions["en"]["slug"])}">\n'
+        nav = nav + [(LANGUAGE_NAME[code], article_url(a["slug"]), f' hreflang="{code}" lang="{code}"')
+                     for code, a in sorted(versions.items()) if code != lang]
     campaign = (("guide-" if base == "guides" else "vs-") + guide["slug"])[:40]
     body = []
     for section in guide["sections"]:
@@ -539,6 +558,7 @@ def render_llms_txt():
            f"- [Comparisons]({SITE}/compare/index.md): Unroller compared with other photo cleaner apps", "",
            "## Guides", ""]
     out += [f"- [{g['h1']}]({SITE}{md_url(guide_url(g['slug']))}): {g['card']}" for g in GUIDES]
+    out += [f"- [{g['h1']}]({SITE}{md_url(guide_url(g['slug']))}): {g['card']}" for g in GUIDES_I18N]
     out += ["", "## Comparisons", ""]
     out += [f"- [{c['h1']}]({SITE}{md_url(guide_url(c['slug'], 'compare'))}): {c['card']}" for c in COMPARISONS]
     out += ["", "## Optional", "",
@@ -574,7 +594,7 @@ def outputs():
 
 
 def write_meta_files():
-    paths = [p["path"] for p in PAGES.values()] + [guide_url()] + [guide_url(g["slug"]) for g in GUIDES]
+    paths = [p["path"] for p in PAGES.values()] + [guide_url()] + [guide_url(g["slug"]) for g in GUIDES + GUIDES_I18N]
     paths += [guide_url(base="compare")] + [guide_url(c["slug"], "compare") for c in COMPARISONS]
     paths += ["/support", "/privacy", "/terms"]
     urls = "\n".join(f"  <url><loc>{SITE}{p}</loc></url>" for p in paths)
@@ -669,8 +689,13 @@ def check():
         words = sum(len(plain(t).split()) for s in g["sections"]
                     for t in s.get("paras", []) + s.get("steps", []) + s.get("after", []))
         words += sum(len(p.split()) for p in g["intro"])
+        if lang_of(g) == "ja":  # no spaces between words; about two characters count as one word
+            words = sum(len(plain(t)) for s in g["sections"]
+                        for t in s.get("paras", []) + s.get("steps", []) + s.get("after", [])) // 2
         if not 450 <= words <= 1200:
             problems.append(f"guide {g['slug']}: {words} words (aim for 450-1200)")
+        if g.get("group") and "en" not in translations(g):
+            problems.append(f"page {g['slug']}: group '{g['group']}' has no English version")
         for slug in g["related"]:
             if slug not in GUIDE_BY_SLUG:
                 problems.append(f"page {g['slug']}: unknown related page {slug}")

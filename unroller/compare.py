@@ -107,11 +107,11 @@ COMPARISONS = [
             ("Are photos deleted right away when I swipe left?",
              "No. In all of these apps, deleted photos go to Recently Deleted in the Photos app, where you can restore them for 30 days. Empty it to get the storage back right away."),
         ],
-        "related": ["swipewipe-vs-unroller", "slidebox-alternatives", "clean-up-camera-roll-fast"],
+        "related": ["swipewipe-vs-unroller", "slidebox-alternatives", "photo-cleaner-no-subscription", "clean-up-camera-roll-fast"],
     },
     {
         "slug": "photo-cleaner-no-subscription",
-        "alternate": "foto-cleaner-ohne-abo",
+        "group": "no-subscription",
         "title": "iPhone Photo Cleaner Apps Without a Subscription",
         "description": "Which iPhone photo cleaner apps you can buy once instead of paying every week: one-time prices, what you get for free and when a plan is cheaper.",
         "h1": "iPhone photo cleaner apps without a subscription",
@@ -198,7 +198,7 @@ COMPARISONS = [
     {
         "slug": "foto-cleaner-ohne-abo",
         "lang": "de",
-        "alternate": "photo-cleaner-no-subscription",
+        "group": "no-subscription",
         "footer_label": "Foto-Cleaner ohne Abo",
         "title": "Foto-Cleaner fürs iPhone ohne Abo: Apps im Vergleich",
         "description": "Welche iPhone-Apps zum Fotos-Aufräumen du einmal kaufen kannst statt jede Woche zu zahlen: Einmalpreise, was gratis geht und wann ein Abo günstiger ist.",
@@ -281,7 +281,7 @@ COMPARISONS = [
             ("Gibt es eine App, mit der man Fotos per Wischen löschen kann?",
              "Ja. Unroller, Swipewipe und Slidebox zeigen dir Fotos einzeln: nach links wischen zum Löschen, nach rechts zum Behalten. Clever Cleaner hat dafür einen Wisch-Modus."),
         ],
-        "related": [],
+        "related": ["iphone-fotos-nach-groesse-sortieren"],
     },
     {
         "slug": "swipewipe-vs-unroller",
@@ -356,7 +356,7 @@ COMPARISONS = [
             ("Which app frees up more storage?",
              "Both free the same space for the same photos. Unroller can show you the largest files first, so you usually reach a big number with fewer decisions."),
         ],
-        "related": ["slidebox-alternatives", "gemini-photos-alternatives", "sort-iphone-photos-by-size"],
+        "related": ["best-swipe-photo-cleaner-apps", "photo-cleaner-no-subscription", "slidebox-alternatives", "sort-iphone-photos-by-size"],
     },
     {
         "slug": "slidebox-alternatives",
@@ -433,7 +433,7 @@ COMPARISONS = [
             ("Will I lose anything if I switch from Slidebox?",
              "No. Slidebox and Unroller both work on your normal photo library, so albums you made in Slidebox stay in the Photos app."),
         ],
-        "related": ["swipewipe-vs-unroller", "gemini-photos-alternatives", "clean-up-camera-roll-fast"],
+        "related": ["best-swipe-photo-cleaner-apps", "photo-cleaner-no-subscription", "swipewipe-vs-unroller", "clean-up-camera-roll-fast"],
     },
     {
         "slug": "gemini-photos-alternatives",
@@ -507,6 +507,6 @@ COMPARISONS = [
             ("Do these apps upload my photos?",
              "MacPaw says CleanMy®Phone works fully on the device. Unroller also sorts your library on the iPhone and never uploads photos or videos."),
         ],
-        "related": ["swipewipe-vs-unroller", "slidebox-alternatives", "delete-duplicate-photos-iphone"],
+        "related": ["best-swipe-photo-cleaner-apps", "photo-cleaner-no-subscription", "swipewipe-vs-unroller", "delete-duplicate-photos-iphone"],
     },
 ]
