@@ -283,6 +283,8 @@ GUIDES = [
     },
     {
         "slug": "delete-duplicate-photos-iphone",
+        "group": "duplicates",
+        "modified": "2026-12-30",
         "title": "How to Find and Delete Duplicate Photos on iPhone",
         "description": "Photos finds exact duplicates and merges them in a few taps. Here is how, why the Duplicates album can be missing, and how to handle similar shots.",
         "h1": "How to find and delete duplicate photos on iPhone",
@@ -297,7 +299,7 @@ GUIDES = [
                 "steps": [
                     "Open Photos and tap Collections (Albums on older iOS versions).",
                     "Scroll to Utilities and tap Duplicates.",
-                    "Tap Merge next to a set, then confirm with Merge Exact Copies or Merge Items.",
+                    "Tap Merge next to a set, then confirm with Merge [number] Items.",
                     "To merge everything, tap Select, then Select All, then Merge at the bottom.",
                     "Open Recently Deleted and delete the extra copies to get the space back.",
                 ],
@@ -316,15 +318,17 @@ GUIDES = [
                 "h2": "Clean up similar photos the built-in tool misses",
                 "paras": [
                     "Most of the clutter isn't exact copies. It's the eight shots you took to get one good group photo, or the same sunset from slightly different angles. Photos treats those as different pictures and leaves them alone.",
-                    "Unroller has a duplicate finder that also groups similar photos, so you see the shots of one moment side by side and can keep only the best one.",
+                    "Unroller, our own app, has two tools for this: Duplicate Finder looks for identical photos, and Similar Photos groups shots taken moments apart that show the same thing, so you can compare them and keep only the best one. Both check photos, not videos.",
                 ],
                 "steps": [
                     "Open Unroller and tap Tools.",
-                    "Open the Duplicate Detector and tap Review Duplicates.",
+                    "Open Similar Photos, or Duplicate Finder for identical copies, and wait for the scan to finish.",
                     "Go through the groups and choose which photos to delete.",
                     "Confirm the deletion. The photos go to Recently Deleted for 30 days.",
                 ],
-                "figure": ("en-tools.jpg", "Unroller tools screen with the duplicate detector and album cleaner", "The duplicate detector in Unroller shows how many duplicates it found and how much space they use."),
+                "after": [
+                    "Scanning is free, and so are your first 15 deletions in the app. After that, deleting needs Unroller Pro. For exact copies, the free tool in Photos is enough.",
+                ],
                 "cta": True,
             },
             {

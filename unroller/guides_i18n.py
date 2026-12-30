@@ -6,6 +6,8 @@ names) are the ones iOS 27 shows in that language.
 
 Size guide, monthly searches (Google Ads, December 2026): Germany about 110 for photos and 90 for videos; Japan
 about 210, 170 and 110 for the main phrasings. Spanish and French had 10 or fewer, so they have no page.
+
+Duplicates guide, same source: Germany about 1,000 and 390 for the two main phrasings, Japan about 880 and 720.
 """
 
 GUIDES_I18N = [
@@ -118,7 +120,7 @@ GUIDES_I18N = [
             ("Wie werden meine iPhone-Videos in Zukunft kleiner?",
              "Wähle unter Einstellungen > Kamera > Formate die Option High Efficiency. Unter Einstellungen > Kamera > Video aufnehmen braucht 1080p mit 30 Bildern pro Sekunde deutlich weniger Platz als 4K mit 60."),
         ],
-        "related": ["foto-cleaner-ohne-abo"],
+        "related": ["iphone-duplikate-loeschen", "foto-cleaner-ohne-abo"],
     },
     {
         "slug": "iphone-shashin-youryou-jun",
@@ -227,6 +229,195 @@ GUIDES_I18N = [
             ("これから撮る動画の容量を小さくするには？",
              "「設定」>「カメラ」>「フォーマット」で「高効率」を選びます。「設定」>「カメラ」>「ビデオ撮影」で1080p・30fpsにすると、4K・60fpsよりずっと小さくなります。"),
         ],
-        "related": [],
+        "related": ["iphone-shashin-choufuku-sakujo"],
+    },
+    {
+        "slug": "iphone-duplikate-loeschen",
+        "lang": "de",
+        "group": "duplicates",
+        "footer_label": "Duplikate löschen",
+        "title": "iPhone-Duplikate löschen: doppelte Fotos finden",
+        "description": "So findest und löschst du doppelte Fotos auf dem iPhone kostenlos in der Fotos-App. Plus: was hilft, wenn „Duplikate“ nicht angezeigt wird.",
+        "h1": "iPhone-Duplikate löschen: doppelte Fotos finden und zusammenführen",
+        "card": "Doppelte Fotos kostenlos in der Fotos-App zusammenführen, und was du tust, wenn „Duplikate“ nicht angezeigt wird.",
+        "published": "2026-12-30",
+        "intro": [
+            "Ab iOS 16 findet die Fotos-App doppelte Fotos und Videos von selbst. Tippe auf Sammlungen, scrolle zu Sonstige und öffne Duplikate. Dort führst du einzelne Paare oder alle Duplikate auf einmal zusammen. Eine Version bleibt in deiner Mediathek, die übrigen landen in „Zuletzt gelöscht“. Eine zusätzliche App brauchst du dafür nicht. Ähnliche Fotos, etwa fünf Aufnahmen vom selben Moment, erkennt die Funktion nicht als Duplikate.",
+        ],
+        "sections": [
+            {
+                "h2": "Doppelte Fotos in der Fotos-App löschen",
+                "paras": [
+                    "Die Bezeichnungen entsprechen iOS 27. In älteren Versionen findest du Duplikate unter Alben, und „Sonstige“ kann dort anders heißen.",
+                ],
+                "steps": [
+                    "Öffne die Fotos-App und tippe auf Sammlungen.",
+                    "Scrolle zu Sonstige und tippe auf Duplikate.",
+                    "Tippe neben einem Paar auf Zusammenführen und bestätige.",
+                    "Für alle auf einmal: Tippe auf Auswählen, dann auf Alle auswählen und auf Zusammenführen.",
+                    "Öffne unter Sonstige „Zuletzt gelöscht“ und lösche die Kopien endgültig, wenn du den Speicher sofort brauchst.",
+                ],
+                "after": [
+                    "Ohne den letzten Schritt bleiben die Kopien noch 30 Tage in „Zuletzt gelöscht“ und belegen so lange weiter Speicher.",
+                ],
+            },
+            {
+                "h2": "Duplikate löschen oder zusammenführen?",
+                "paras": [
+                    "Zusammenführen ist meistens besser. Die Fotos-App behält die höchste Bildqualität und übernimmt wichtige Daten aus den anderen Kopien. Löschst du eine Kopie von Hand, musst du selbst darauf achten, dass du die bessere behältst.",
+                    "Mit iCloud-Fotos gilt das Ergebnis auf allen deinen Geräten. Mach vorher ein Backup, wenn du Hunderte Duplikate auf einmal zusammenführst.",
+                ],
+            },
+            {
+                "h2": "„Duplikate“ wird nicht angezeigt: vier mögliche Gründe",
+                "table": {
+                    "caption": "Warum das Album fehlt oder leer ist",
+                    "head": ["Grund", "Was du tun kannst"],
+                    "rows": [
+                        ["Es gibt keine Duplikate", "Nichts. Die Fotos-App zeigt das Album nur, wenn sie welche gefunden hat"],
+                        ["Der Scan läuft noch", "iPhone sperren und am Strom lassen, am besten über Nacht"],
+                        ["Du siehst nur eine Mediathek", "Bei einer geteilten iCloud-Mediathek die Ansicht auf Beide Mediatheken stellen"],
+                        ["iOS ist älter als 16", "iOS aktualisieren, sofern dein iPhone das unterstützt"],
+                    ],
+                },
+                "after": [
+                    "Nach einem großen Import oder einem iOS-Update kann der Scan eine Weile dauern. Er läuft weiter, wenn das iPhone gesperrt und am Strom angeschlossen ist. Einen Knopf, der ihn sofort startet, gibt es nicht.",
+                ],
+            },
+            {
+                "h2": "Warum das iPhone manche Duplikate nicht erkennt",
+                "paras": [
+                    "Die Fotos-App sucht nach exakten Kopien und nach Fotos, die gleich aussehen, sich aber in Auflösung, Dateiformat oder Kleinigkeiten unterscheiden. Zwei Aufnahmen, die du kurz nacheinander gemacht hast, sind für sie zwei verschiedene Bilder.",
+                    "Auch doppelte Serienfotos unterstützt die Funktion nicht. Eine Serie räumst du so auf: Öffne Sammlungen > Medienarten > Serien, wähle in der Serie die besten Bilder aus und behalte nur diese Favoriten.",
+                ],
+            },
+            {
+                "h2": "Ähnliche Fotos finden und löschen",
+                "paras": [
+                    "Oft sind nicht exakte Kopien das Problem, sondern acht Versuche für ein gutes Gruppenfoto. Dafür haben wir in unsere eigene App Unroller zwei Werkzeuge eingebaut: „Duplikate entfernen“ sucht gleiche Fotos, „Ähnliche Fotos“ gruppiert Aufnahmen, die kurz nacheinander entstanden sind und das Gleiche zeigen.",
+                ],
+                "steps": [
+                    "Öffne Unroller, erlaube den Zugriff auf deine Fotos und tippe auf Werkzeuge.",
+                    "Öffne Ähnliche Fotos und warte, bis die Suche fertig ist.",
+                    "Sieh dir jede Gruppe an. Unroller schlägt ein Foto zum Behalten vor, du kannst ein anderes wählen.",
+                    "Lösche die übrigen. Sie landen in „Zuletzt gelöscht“ und lassen sich dort 30 Tage lang wiederherstellen.",
+                ],
+                "after": [
+                    "Beide Werkzeuge prüfen Fotos, keine Videos. Die Suche ist kostenlos, ebenso die ersten 15 Löschungen in der App. Danach brauchst du zum Löschen Unroller Pro. Für exakte Kopien reicht die kostenlose Funktion der Fotos-App.",
+                ],
+                "cta": True,
+            },
+            {
+                "h2": "Der Speicher ist danach immer noch voll?",
+                "paras": [
+                    "Duplikate sind oft kleiner, als man denkt: Ein langes Video kann mehr Platz belegen als Hunderte doppelte Fotos. Als Nächstes lohnt es sich deshalb, [deine Fotos und Videos nach Größe zu sortieren](/guides/iphone-fotos-nach-groesse-sortieren/) und mit den größten Dateien anzufangen.",
+                ],
+            },
+        ],
+        "faq": [
+            ("Kann ich doppelte Fotos auf dem iPhone kostenlos löschen?",
+             "Ja. Ab iOS 16 ist die Funktion in der Fotos-App eingebaut: Sammlungen > Sonstige > Duplikate. Dort kannst du alle gefundenen Duplikate auswählen und in einem Schritt zusammenführen."),
+            ("Löscht das iPhone Duplikate automatisch?",
+             "Nein. Die Fotos-App sucht automatisch nach Duplikaten, zusammenführen musst du sie selbst."),
+            ("Was passiert, wenn ich Duplikate zusammenführe?",
+             "Eine Version mit der höchsten Qualität und den wichtigen Daten bleibt in der Mediathek. Die anderen kommen in „Zuletzt gelöscht“, wo du sie 30 Tage lang wiederherstellen kannst."),
+            ("Wie lösche ich doppelte Kontakte auf dem iPhone?",
+             "Öffne die App Kontakte. Wenn dein iPhone Duplikate gefunden hat, steht unter „Meine Karte“ der Hinweis „Duplikate anzeigen“. Tippe darauf und führe die Kontakte einzeln oder alle zusammen."),
+        ],
+        "related": ["iphone-fotos-nach-groesse-sortieren", "foto-cleaner-ohne-abo"],
+    },
+    {
+        "slug": "iphone-shashin-choufuku-sakujo",
+        "lang": "ja",
+        "group": "duplicates",
+        "title": "iPhoneの重複写真を削除する方法｜「重複項目」がないときの対処法も",
+        "description": "iPhoneで重複した写真を無料でまとめて削除（結合）する手順を解説。「重複項目」が出てこない原因と対処法、似た写真の整理方法も紹介します。",
+        "h1": "iPhoneの重複した写真を削除する方法と、「重複項目」が出てこないときの対処法",
+        "card": "重複した写真を「写真」アプリで無料でまとめて結合する手順と、「重複項目」が表示されない原因を紹介します。",
+        "published": "2026-12-30",
+        "intro": [
+            "iOS 16以降のiPhoneでは、「写真」アプリが重複した写真やビデオを自動で見つけます。「コレクション」をタップし、「ユーティリティ」までスクロールして「重複項目」を開くと、1組ずつ、またはまとめて結合できます。結合すると1枚がライブラリに残り、ほかは「最近削除した項目」に移動します。追加のアプリは必要ありません。ただし、同じ場面を何枚も撮ったような「似た写真」は重複項目として扱われません。",
+        ],
+        "sections": [
+            {
+                "h2": "「写真」アプリで重複した写真を一括で削除する手順",
+                "paras": [
+                    "表示名はiOS 27のものです。以前のバージョンでは「アルバム」の中に「重複項目」があります。",
+                ],
+                "steps": [
+                    "「写真」アプリを開き、「コレクション」をタップします。",
+                    "「ユーティリティ」までスクロールし、「重複項目」をタップします。",
+                    "1組だけ整理する場合は、横にある「結合」をタップして確定します。",
+                    "一括で整理する場合は、「選択」、「すべてを選択」、「結合」の順にタップします。",
+                    "すぐに空き容量を増やしたいときは、「ユーティリティ」の「最近削除した項目」を開き、不要な写真を完全に削除します。",
+                ],
+                "after": [
+                    "最後の手順を行わない場合、結合で不要になった写真は30日間「最近削除した項目」に残り、その間もストレージを使います。",
+                ],
+            },
+            {
+                "h2": "重複項目の「結合」とは？写真はどうなる？",
+                "paras": [
+                    "「結合」は、重複した写真を1枚にまとめる機能です。2枚の写真を横や縦に並べて1枚の画像にする加工とは違います。最も高い画質と関連するデータを組み合わせた1枚が残り、ほかの写真は「最近削除した項目」に移動します。",
+                    "手動で片方を削除すると、画質の良いほうを自分で見分ける必要があるため、通常は結合がおすすめです。iCloud写真を使っている場合は、結果がすべてのデバイスに反映されます。大量に結合する前には、バックアップを取っておくと安心です。",
+                ],
+            },
+            {
+                "h2": "「重複項目」がない・出てこない4つの原因",
+                "table": {
+                    "caption": "「重複項目」が表示されない原因と対処法",
+                    "head": ["原因", "対処法"],
+                    "rows": [
+                        ["重複した写真がない", "対処は不要。見つかったときだけ表示される"],
+                        ["スキャンが終わっていない", "iPhoneをロックし、電源につないでおく（一晩が目安）"],
+                        ["片方のライブラリだけを表示している", "iCloud共有写真ライブラリを使っている場合は、表示を「両方のライブラリ」に変更する"],
+                        ["iOS 15以前を使っている", "対応機種ならiOSをアップデートする"],
+                    ],
+                },
+                "after": [
+                    "写真を大量に読み込んだ後やiOSをアップデートした後は、スキャンに時間がかかることがあります。スキャンは、iPhoneがロックされていて電源に接続されているときに継続されます。手動ですぐに開始するボタンはありません。",
+                ],
+            },
+            {
+                "h2": "同じような写真なのに重複と認識されない理由",
+                "paras": [
+                    "「重複項目」の対象になるのは、完全に同じコピーと、見た目は同じで解像度やファイル形式などがわずかに違う写真です。続けて撮った2枚は、ほとんど同じに見えても別の写真として扱われます。",
+                    "バースト写真の重複にも対応していません。バーストは「コレクション」>「メディアタイプ」>「バースト」から開き、良い写真だけを選んで、お気に入りのみを残すと整理できます。",
+                ],
+            },
+            {
+                "h2": "似た写真を探してまとめて整理する",
+                "paras": [
+                    "写真が増える原因は、完全なコピーよりも、同じ場面を何枚も撮った写真であることがよくあります。私たちが開発しているアプリUnrollerには、同じ写真を探す「重複を削除」と、短い間隔で撮った似た写真をグループにまとめる「似ている写真」の2つのツールがあります。",
+                ],
+                "steps": [
+                    "Unrollerを開いて写真へのアクセスを許可し、「ツール」をタップします。",
+                    "「似ている写真」を開き、分析が終わるまで待ちます。",
+                    "グループごとに写真を見比べます。残す候補が1枚提案されますが、別の写真に変更できます。",
+                    "残りの写真を削除します。削除した写真は「最近削除した項目」に移動し、30日間は復元できます。",
+                ],
+                "after": [
+                    "どちらのツールも対象は写真のみで、動画には対応していません。検索と最初の15件の削除は無料です。それ以降の削除にはUnroller Proが必要です。完全に同じ写真を消すだけなら、無料の「写真」アプリで十分です。",
+                ],
+                "cta": True,
+            },
+            {
+                "h2": "重複を削除しても容量が空かないときは",
+                "paras": [
+                    "まず「最近削除した項目」を空にしたか確認してください。それでも足りない場合は、動画が原因かもしれません。長い動画1本が、重複写真数百枚より大きいこともあります。次は[写真と動画を容量の大きい順に並べ替えて](/guides/iphone-shashin-youryou-jun/)、大きいものから整理しましょう。",
+                ],
+            },
+        ],
+        "faq": [
+            ("iPhoneの重複写真は無料で一括削除できますか？",
+             "はい。iOS 16以降なら、「写真」アプリの「コレクション」>「ユーティリティ」>「重複項目」で、見つかった重複をすべて選択して一度に結合できます。"),
+            ("重複した写真は自動で削除されますか？",
+             "いいえ。重複の検出は自動ですが、結合は自分で行う必要があります。"),
+            ("重複項目を結合した後、元に戻せますか？",
+             "結合で取り除かれた写真は「最近削除した項目」に移動し、30日間は復元できます。完全に削除した後は、この方法では戻せません。"),
+            ("連絡先の重複も結合できますか？",
+             "はい。「連絡先」アプリで重複が見つかると、自分のカードの下に「重複項目を表示」と表示されます。タップして内容を確認し、結合してください。"),
+        ],
+        "related": ["iphone-shashin-youryou-jun"],
     },
 ]

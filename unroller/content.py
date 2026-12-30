@@ -176,7 +176,7 @@ PAGES = {
             ("Kann ich iPhone-Fotos nach Größe sortieren?",
              "In der Fotos-App gibt es keine Sortierung nach Dateigröße. Mit Apples App Kurzbefehle kannst du aber ein Album anlegen, das mit den größten Dateien beginnt, und in Unroller zeigt die Kategorie „Größte Dateien“ deine 25 größten Fotos und Videos. Der Ratgeber zeigt [vier Wege, iPhone-Fotos nach Größe zu sortieren](/guides/iphone-fotos-nach-groesse-sortieren/)."),
             ("Wie lösche ich Duplikate auf dem iPhone?",
-             "Ab iOS 16 sammelt die Fotos-App exakte Duplikate im Album „Duplikate“, wo du sie zusammenführen kannst. Der Duplikat-Finder in Unroller gruppiert zusätzlich ähnliche Fotos, etwa mehrere Aufnahmen derselben Szene, damit du eine behältst und den Rest löschst."),
+             "Ab iOS 16 sammelt die Fotos-App exakte Duplikate im Album „Duplikate“, wo du sie zusammenführen kannst. Unroller gruppiert zusätzlich ähnliche Fotos, etwa mehrere Aufnahmen derselben Szene, damit du eine behältst und den Rest löschst. Schritt für Schritt: [Duplikate auf dem iPhone löschen](/guides/iphone-duplikate-loeschen/)."),
             ("Wie lösche ich alle Bildschirmfotos auf einmal?",
              "Öffne in der Fotos-App das Album „Bildschirmfotos“, tippe auf „Auswählen“, dann auf „Alle auswählen“, und lösch sie. Wenn du ein paar behalten willst, wisch sie stattdessen in Unroller in der Kategorie Bildschirmfotos durch."),
             ("Löscht Unroller Fotos auch aus iCloud?",

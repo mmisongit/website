@@ -99,4 +99,5 @@ Wähle unter Einstellungen > Kamera > Formate die Option High Efficiency. Unter 
 
 ## Weitere Seiten
 
+- [iPhone-Duplikate löschen: doppelte Fotos finden und zusammenführen](https://unroller.app/guides/iphone-duplikate-loeschen/)
 - [Foto-Cleaner fürs iPhone ohne Abo](https://unroller.app/compare/foto-cleaner-ohne-abo/)
