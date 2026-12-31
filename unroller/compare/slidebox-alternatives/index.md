@@ -17,7 +17,7 @@ It depends on why you use Slidebox. Slidebox is built around albums: you swipe t
 | Undo and favorites | Yes | Yes |
 | Similar photos | Yes, compare and pick | Yes, duplicate and similar finder |
 | Month by month progress | Not in its listing | Yes, finished months are crossed off |
-| Largest files first | Not in its listing | Yes, the Big Size category |
+| Largest files first | Not in its listing | Yes, the Largest Files category |
 | Video compressor | Not in its listing | Yes |
 | Requires | iOS 15 or later | iOS 17 or later |
 | US App Store rating | 4.8 from about 16,800 ratings | 4.7 from about 180 ratings |
@@ -27,7 +27,7 @@ It depends on why you use Slidebox. Slidebox is built around albums: you swipe t
 
 ## Unroller: for getting storage back
 
-Unroller shows one photo at a time and works through your library month by month, crossing off each month you finish. Instead of starting at the oldest photo, you can open a category such as Screenshots, Live Photos, photos that are not in any album, or Big Size, which lists the files that take up the most space. The photos you swipe left wait in a review list, so nothing is deleted until you confirm.
+Unroller shows one photo at a time and works through your library month by month, crossing off each month you finish. Instead of starting at the oldest photo, you can open a category such as Screenshots, Live Photos, photos that are not in any album, or Largest Files, which lists the files that take up the most space. The photos you swipe left wait in a review list, so nothing is deleted until you confirm.
 
 Swiping, sorting and your first 15 deletions are free. After that, Pro costs $39.99 a year, $6.99 a week or $59.99 once. Choose Unroller over Slidebox if your iPhone storage is full and filing photos into albums is not the point.
 

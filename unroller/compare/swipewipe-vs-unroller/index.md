@@ -14,7 +14,7 @@ For most people, the deciding question is why you are cleaning up. If you want t
 |---|---|---|
 | Swipe to keep or delete | Yes, right to keep, left to delete | Yes, right to keep, left to delete |
 | Month by month | Yes | Yes, finished months are crossed off |
-| Largest files first | Not in its listing | Yes, the Big Size category |
+| Largest files first | Not in its listing | Yes, the Largest Files category |
 | Similar photos | Yes, plus blurry shots | Yes, duplicate and similar finder |
 | Video compressor | Not in its listing | Yes |
 | On This Day, widget, streaks | Yes | No |
@@ -35,13 +35,13 @@ It is also the more established app. With about 105,000 ratings in the US App St
 
 ## Where Unroller is the better choice
 
-Unroller is built around one number: how much storage you get back. The Big Size category sorts your photos and videos by file size, so the first few swipes can free gigabytes. The counter shows how much space the photos you marked take up, and the video compressor shrinks the clips you want to keep. See [how to find your largest photos](https://unroller.app/guides/sort-iphone-photos-by-size/) for the full approach.
+Unroller is built around one number: how much storage you get back. The Largest Files category sorts your photos and videos by file size, so the first few swipes can free gigabytes. The counter shows how much space the photos you marked take up, and the video compressor shrinks the clips you want to keep. See [how to find your largest photos](https://unroller.app/guides/sort-iphone-photos-by-size/) for the full approach.
 
 You can also buy it once. Your first 15 deletions are free, and Pro is available as a one-time purchase of $59.99, so you are not tied to a weekly or yearly plan. Unroller works on iOS 17, which matters if your iPhone can't update to iOS 18.
 
-![Unroller categories including Big Size, Small Size and Not in Albums](https://unroller.app/unroller/assets/en-categories.jpg)
+![Unroller categories, with Largest Files still labeled Big Size in this older version](https://unroller.app/unroller/assets/en-categories.jpg)
 
-*Start with the Big Size category to free the most space first.*
+*Start with the Largest Files category to free the most space first. It was called Big Size when this screenshot was taken.*
 
 **Unroller** shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-swipewipe-vs-unroller&mt=8)
 
