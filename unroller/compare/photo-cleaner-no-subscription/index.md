@@ -31,9 +31,9 @@ Unroller shows your photos one at a time and works through your library month by
 
 Swiping and sorting are free, and so are your first 15 deletions, so you can see whether the app fits before you pay. Pro then costs $59.99 once, or $39.99 a year or $6.99 a week if you prefer a plan. Unroller has far fewer ratings than the other apps here, so it is the less proven choice.
 
-![Unroller categories including Big Size, Small Size and Not in Albums](https://unroller.app/unroller/assets/en-categories.jpg)
+![Unroller categories, with Largest Files still labeled Big Size in this older version](https://unroller.app/unroller/assets/en-categories.jpg)
 
-*Start with the Big Size category to free the most space first.*
+*Start with the Largest Files category to free the most space first. It was called Big Size when this screenshot was taken.*
 
 **Unroller** shows your photos one at a time. Swipe left to delete, right to keep, and work through your library month by month. Swiping and your first 15 deletions are free; after that, deleting needs Unroller Pro. [Download on the App Store](https://apps.apple.com/app/apple-store/id6739699580?pt=127515296&ct=md-photo-cleaner-no-subscription&mt=8)
 

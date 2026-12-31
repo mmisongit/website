@@ -42,7 +42,7 @@ COMPARISONS = [
                     "rows": [
                         ["Swipe to keep or delete", "Yes", "Yes", "Yes", "Yes, Swipe mode"],
                         ["Month by month progress", "Yes, finished months are crossed off", "Yes", "Not in its listing", "Not in its listing"],
-                        ["Largest files first", "Yes, the Big Size category", "Not in its listing", "Not in its listing", "Large videos by size"],
+                        ["Largest files first", "Yes, the Largest Files category", "Not in its listing", "Not in its listing", "Large videos by size"],
                         ["Similar photos", "Yes", "Yes, plus blurry shots", "Yes, compare and pick", "Yes, picks the best shot"],
                         ["Video compressor", "Yes", "Not in its listing", "Not in its listing", "Yes"],
                         ["Sort into albums", "Yes, from the swipe screen", "Not in its listing", "Yes, the core of the app", "Not in its listing"],
@@ -56,7 +56,7 @@ COMPARISONS = [
             {
                 "h2": "Unroller: best for getting storage back",
                 "paras": [
-                    "Unroller works through your library one month at a time and crosses off each month you finish, so a camera roll of 20,000 photos turns into a list you can actually complete. Instead of starting at the oldest photo, you can open a category such as Big Size, which lists the files that take up the most space, or Screenshots, Live Photos and photos that are not in any album. Photos you swipe left wait in a review list, so nothing is deleted until you confirm.",
+                    "Unroller works through your library one month at a time and crosses off each month you finish, so a camera roll of 20,000 photos turns into a list you can actually complete. Instead of starting at the oldest photo, you can open a category such as Largest Files, which lists the files that take up the most space, or Screenshots, Live Photos and photos that are not in any album. Photos you swipe left wait in a review list, so nothing is deleted until you confirm.",
                     "Swiping and sorting are free, and so are your first 15 deletions. After that, Pro costs $39.99 a year, $6.99 a week or $59.99 once. Unroller is the youngest app here, with far fewer ratings than the others, so you are trying something less proven.",
                 ],
                 "figure": ("en-months.jpg", "Unroller month list with finished months crossed out", "Unroller crosses off each month you finish."),
@@ -155,7 +155,7 @@ COMPARISONS = [
                     "Unroller shows your photos one at a time and works through your library month by month, crossing off each month you finish. The Largest Files category shows your 25 largest photos and videos, and a video compressor shrinks the clips you keep. You can also [find your largest files without an extra app](/guides/sort-iphone-photos-by-size/). Photos you swipe left wait in a review list until you confirm.",
                     "Swiping and sorting are free, and so are your first 15 deletions, so you can see whether the app fits before you pay. Pro then costs $59.99 once, or $39.99 a year or $6.99 a week if you prefer a plan. Unroller has far fewer ratings than the other apps here, so it is the less proven choice.",
                 ],
-                "figure": ("en-categories.jpg", "Unroller categories including Big Size, Small Size and Not in Albums", "Start with the Big Size category to free the most space first."),
+                "figure": ("en-categories.jpg", "Unroller categories, with Largest Files still labeled Big Size in this older version", "Start with the Largest Files category to free the most space first. It was called Big Size when this screenshot was taken."),
                 "cta": True,
             },
             {
@@ -309,7 +309,7 @@ COMPARISONS = [
                     "rows": [
                         ["Swipe to keep or delete", "Yes, right to keep, left to delete", "Yes, right to keep, left to delete"],
                         ["Month by month", "Yes", "Yes, finished months are crossed off"],
-                        ["Largest files first", "Not in its listing", "Yes, the Big Size category"],
+                        ["Largest files first", "Not in its listing", "Yes, the Largest Files category"],
                         ["Similar photos", "Yes, plus blurry shots", "Yes, duplicate and similar finder"],
                         ["Video compressor", "Not in its listing", "Yes"],
                         ["On This Day, widget, streaks", "Yes", "No"],
@@ -332,10 +332,10 @@ COMPARISONS = [
             {
                 "h2": "Where Unroller is the better choice",
                 "paras": [
-                    "Unroller is built around one number: how much storage you get back. The Big Size category sorts your photos and videos by file size, so the first few swipes can free gigabytes. The counter shows how much space the photos you marked take up, and the video compressor shrinks the clips you want to keep. See [how to find your largest photos](/guides/sort-iphone-photos-by-size/) for the full approach.",
+                    "Unroller is built around one number: how much storage you get back. The Largest Files category sorts your photos and videos by file size, so the first few swipes can free gigabytes. The counter shows how much space the photos you marked take up, and the video compressor shrinks the clips you want to keep. See [how to find your largest photos](/guides/sort-iphone-photos-by-size/) for the full approach.",
                     "You can also buy it once. Your first 15 deletions are free, and Pro is available as a one-time purchase of $59.99, so you are not tied to a weekly or yearly plan. Unroller works on iOS 17, which matters if your iPhone can't update to iOS 18.",
                 ],
-                "figure": ("en-categories.jpg", "Unroller categories including Big Size, Small Size and Not in Albums", "Start with the Big Size category to free the most space first."),
+                "figure": ("en-categories.jpg", "Unroller categories, with Largest Files still labeled Big Size in this older version", "Start with the Largest Files category to free the most space first. It was called Big Size when this screenshot was taken."),
                 "cta": True,
             },
             {
@@ -387,7 +387,7 @@ COMPARISONS = [
                         ["Undo and favorites", "Yes", "Yes"],
                         ["Similar photos", "Yes, compare and pick", "Yes, duplicate and similar finder"],
                         ["Month by month progress", "Not in its listing", "Yes, finished months are crossed off"],
-                        ["Largest files first", "Not in its listing", "Yes, the Big Size category"],
+                        ["Largest files first", "Not in its listing", "Yes, the Largest Files category"],
                         ["Video compressor", "Not in its listing", "Yes"],
                         ["Requires", "iOS 15 or later", "iOS 17 or later"],
                         ["US App Store rating", "4.8 from about 16,800 ratings", "4.7 from about 180 ratings"],
@@ -398,7 +398,7 @@ COMPARISONS = [
             {
                 "h2": "Unroller: for getting storage back",
                 "paras": [
-                    "Unroller shows one photo at a time and works through your library month by month, crossing off each month you finish. Instead of starting at the oldest photo, you can open a category such as Screenshots, Live Photos, photos that are not in any album, or Big Size, which lists the files that take up the most space. The photos you swipe left wait in a review list, so nothing is deleted until you confirm.",
+                    "Unroller shows one photo at a time and works through your library month by month, crossing off each month you finish. Instead of starting at the oldest photo, you can open a category such as Screenshots, Live Photos, photos that are not in any album, or Largest Files, which lists the files that take up the most space. The photos you swipe left wait in a review list, so nothing is deleted until you confirm.",
                     "Swiping, sorting and your first 15 deletions are free. After that, Pro costs $39.99 a year, $6.99 a week or $59.99 once. Choose Unroller over Slidebox if your iPhone storage is full and filing photos into albums is not the point.",
                 ],
                 "figure": ("en-months.jpg", "Unroller month list with finished months crossed out", "Unroller crosses off each month you finish."),
@@ -462,7 +462,7 @@ COMPARISONS = [
                         ["How you clean up", "Automatic scan, then review groups", "Swipe through photos one at a time"],
                         ["Duplicates and similar photos", "Yes", "Yes"],
                         ["Blurry photos", "Yes", "No"],
-                        ["Largest files first", "Large videos group", "Yes, the Big Size category for photos and videos"],
+                        ["Largest files first", "Large videos group", "Yes, the Largest Files category for photos and videos"],
                         ["Video compressor", "Yes", "Yes"],
                         ["Month by month progress", "Not in its listing", "Yes, finished months are crossed off"],
                         ["Contacts cleanup", "Yes, merges duplicate contacts", "No"],
@@ -483,7 +483,7 @@ COMPARISONS = [
             {
                 "h2": "Where Unroller is the better choice",
                 "paras": [
-                    "Automatic scans only find what looks like clutter. Most camera rolls are full of photos that are sharp and unique but no longer needed: parking spots, product photos, twenty shots of the same sunset. Unroller shows them one at a time, so a decision takes a second, and you work month by month until the whole library is done. Start with the Big Size category to free the most space first.",
+                    "Automatic scans only find what looks like clutter. Most camera rolls are full of photos that are sharp and unique but no longer needed: parking spots, product photos, twenty shots of the same sunset. Unroller shows them one at a time, so a decision takes a second, and you work month by month until the whole library is done. Start with the Largest Files category to free the most space first.",
                     "You can also buy Unroller once. Swiping is free, the first 15 deletions are free, and Pro is available as a one-time purchase of $59.99 instead of a subscription.",
                 ],
                 "figure": ("en-delete.jpg", "Unroller with a photo swiped left to delete", "Swipe left to delete, right to keep."),

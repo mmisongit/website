@@ -15,7 +15,7 @@ If you liked Gemini Photos for its automatic scan, the best choice is CleanMy®P
 | How you clean up | Automatic scan, then review groups | Swipe through photos one at a time |
 | Duplicates and similar photos | Yes | Yes |
 | Blurry photos | Yes | No |
-| Largest files first | Large videos group | Yes, the Big Size category for photos and videos |
+| Largest files first | Large videos group | Yes, the Largest Files category for photos and videos |
 | Video compressor | Yes | Yes |
 | Month by month progress | Not in its listing | Yes, finished months are crossed off |
 | Contacts cleanup | Yes, merges duplicate contacts | No |
@@ -34,7 +34,7 @@ If you have tens of thousands of photos and mostly want the obvious clutter gone
 
 ## Where Unroller is the better choice
 
-Automatic scans only find what looks like clutter. Most camera rolls are full of photos that are sharp and unique but no longer needed: parking spots, product photos, twenty shots of the same sunset. Unroller shows them one at a time, so a decision takes a second, and you work month by month until the whole library is done. Start with the Big Size category to free the most space first.
+Automatic scans only find what looks like clutter. Most camera rolls are full of photos that are sharp and unique but no longer needed: parking spots, product photos, twenty shots of the same sunset. Unroller shows them one at a time, so a decision takes a second, and you work month by month until the whole library is done. Start with the Largest Files category to free the most space first.
 
 You can also buy Unroller once. Swiping is free, the first 15 deletions are free, and Pro is available as a one-time purchase of $59.99 instead of a subscription.
 

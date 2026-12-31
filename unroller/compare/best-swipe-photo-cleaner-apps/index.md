@@ -14,7 +14,7 @@ It depends on what you want from the cleanup. If your iPhone storage is full and
 |---|---|---|---|---|
 | Swipe to keep or delete | Yes | Yes | Yes | Yes, Swipe mode |
 | Month by month progress | Yes, finished months are crossed off | Yes | Not in its listing | Not in its listing |
-| Largest files first | Yes, the Big Size category | Not in its listing | Not in its listing | Large videos by size |
+| Largest files first | Yes, the Largest Files category | Not in its listing | Not in its listing | Large videos by size |
 | Similar photos | Yes | Yes, plus blurry shots | Yes, compare and pick | Yes, picks the best shot |
 | Video compressor | Yes | Not in its listing | Not in its listing | Yes |
 | Sort into albums | Yes, from the swipe screen | Not in its listing | Yes, the core of the app | Not in its listing |
@@ -27,7 +27,7 @@ It depends on what you want from the cleanup. If your iPhone storage is full and
 
 ## Unroller: best for getting storage back
 
-Unroller works through your library one month at a time and crosses off each month you finish, so a camera roll of 20,000 photos turns into a list you can actually complete. Instead of starting at the oldest photo, you can open a category such as Big Size, which lists the files that take up the most space, or Screenshots, Live Photos and photos that are not in any album. Photos you swipe left wait in a review list, so nothing is deleted until you confirm.
+Unroller works through your library one month at a time and crosses off each month you finish, so a camera roll of 20,000 photos turns into a list you can actually complete. Instead of starting at the oldest photo, you can open a category such as Largest Files, which lists the files that take up the most space, or Screenshots, Live Photos and photos that are not in any album. Photos you swipe left wait in a review list, so nothing is deleted until you confirm.
 
 Swiping and sorting are free, and so are your first 15 deletions. After that, Pro costs $39.99 a year, $6.99 a week or $59.99 once. Unroller is the youngest app here, with far fewer ratings than the others, so you are trying something less proven.
 
