@@ -1,19 +1,19 @@
 # iPhone photo cleaner apps without a subscription
 
-By Mohamed Makled, developer of Unroller. Updated 2026-12-28.
+By Mohamed Makled, developer of Unroller. Updated 2027-01-01.
 
-Three well-known iPhone photo cleaners sell a one-time purchase instead of only a subscription: Clever Cleaner for $19.99, Unroller for $59.99 and Slidebox from $29.99, based on their US App Store listings in December 2026. Swipewipe and CleanMy®Phone are sold mainly as weekly, monthly or yearly plans. If you only need one cleanup, a free option may be enough: the Photos app handles duplicates and screenshots, Clever Cleaner is free within daily limits, and Unroller lets you delete your first 15 photos for free. We make Unroller, so each section says when another app is the better buy.
+Three well-known iPhone photo cleaners sell a one-time purchase instead of only a subscription: Clever Cleaner for $19.99, Unroller for $24.99 and Slidebox from $29.99, based on US App Store listings (Unroller updated January 2027, others checked December 2026). Swipewipe and CleanMy®Phone are sold mainly as weekly, monthly or yearly plans. If you only need one cleanup, a free option may be enough: the Photos app handles duplicates and screenshots, Clever Cleaner is free within daily limits, and Unroller lets you delete your first 15 photos for free. We make Unroller, so each section says when another app is the better buy.
 
 ## Which photo cleaner app has a one-time purchase?
 
-Clever Cleaner has the cheapest one-time purchase at $19.99 and suits you if duplicates and similar shots are the main problem, because it finds them automatically. Unroller costs $59.99 once and suits you if you want to swipe through your whole library month by month and start with the files that take up the most space. Slidebox sells a lifetime unlock listed at $29.99 or $49.99 and is the best choice for sorting photos into albums. Swipewipe lists no one-time purchase, and CleanMy®Phone describes only subscriptions. A weekly plan adds up fast: at $6.99 a week, Clever Cleaner's plan costs more than its lifetime unlock after three weeks.
+Clever Cleaner has the cheapest one-time purchase at $19.99 and suits you if duplicates and similar shots are the main problem, because it finds them automatically. Unroller costs $24.99 once and suits you if you want to swipe through your whole library month by month and start with the files that take up the most space. Slidebox sells a lifetime unlock listed at $29.99 or $49.99 and is the best choice for sorting photos into albums. Swipewipe lists no one-time purchase, and CleanMy®Phone describes only subscriptions. A weekly plan adds up fast: at $6.99 a week, Clever Cleaner's plan costs more than its lifetime unlock after three weeks.
 
 ## One-time purchases and plans side by side
 
 |  | One-time purchase | Plans | Free without paying |
 |---|---|---|---|
 | Clever Cleaner | $19.99 lifetime | $6.99 a week with a 3-day trial | Yes, within daily limits |
-| Unroller | $59.99 lifetime | $39.99 a year or $6.99 a week | Swiping, sorting and your first 15 deletions |
+| Unroller | $24.99 lifetime | $19.99 a year or $3.99 a week | Swiping, sorting and your first 15 deletions |
 | Slidebox | Lifetime unlock listed at $29.99 or $49.99 | Weekly, monthly and yearly, no free trial | Not in its listing |
 | CleanMy®Phone | An item called Unlimited access at $34.99; the description mentions only plans | $36.99 a year or $7.99 a month, 3-day trial | Not in its listing |
 | Swipewipe | Not in its listing | Weekly plans from $3.99 to $9.99, $29.99 a year | Not in its listing |
@@ -29,7 +29,7 @@ Clever Cleaner scans your library for duplicates and similar photos, picks the b
 
 Unroller shows your photos one at a time and works through your library month by month, crossing off each month you finish. The Largest Files category shows your 25 largest photos and videos, and a video compressor shrinks the clips you keep. You can also [find your largest files without an extra app](https://unroller.app/guides/sort-iphone-photos-by-size/). Photos you swipe left wait in a review list until you confirm.
 
-Swiping and sorting are free, and so are your first 15 deletions, so you can see whether the app fits before you pay. Pro then costs $59.99 once, or $39.99 a year or $6.99 a week if you prefer a plan. Unroller has far fewer ratings than the other apps here, so it is the less proven choice.
+Swiping and sorting are free, and so are your first 15 deletions, so you can see whether the app fits before you pay. Pro then costs $24.99 once, or $19.99 a year or $3.99 a week if you prefer a plan. Unroller has far fewer ratings than the other apps here, so it is the less proven choice.
 
 ![Unroller categories, with Largest Files still labeled Big Size in this older version](https://unroller.app/unroller/assets/en-categories.jpg)
 
@@ -51,13 +51,13 @@ The Photos app does two jobs for free. On iOS 16 and later, the Duplicates album
 
 ## Is a one-time purchase worth it?
 
-If you keep cleaning up every few months, yes: a lifetime unlock pays for itself within a few months compared with a weekly plan. At $6.99 a week, Unroller's weekly plan costs more than its $59.99 lifetime purchase after nine weeks. If you only need one big cleanup and finish it within a week or two, the weekly plan can be cheaper; cancel in your Apple Account settings right after the cleanup.
+If you keep cleaning up every few months, yes: a lifetime unlock pays for itself within a couple of months compared with a weekly plan. At $3.99 a week, Unroller's weekly plan costs more than its $24.99 lifetime purchase after seven weeks. If you only need one big cleanup and finish it within a week or two, the weekly plan can be cheaper; cancel in your Apple Account settings right after the cleanup.
 
 ## Questions
 
 ### Which iPhone photo cleaner app has no subscription?
 
-Clever Cleaner, Unroller and Slidebox sell a one-time purchase besides their plans. In the US App Store in December 2026 they cost $19.99, $59.99 and from $29.99.
+Clever Cleaner, Unroller and Slidebox sell a one-time purchase besides their plans. In the US App Store they cost $19.99, $24.99 and from $29.99.
 
 ### Is there a free photo cleaner app for iPhone?
 

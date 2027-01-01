@@ -1,6 +1,6 @@
 # Slidebox alternatives: other ways to clean up your iPhone photos
 
-By Mohamed Makled, developer of Unroller. Updated 2026-12-28.
+By Mohamed Makled, developer of Unroller. Updated 2027-01-01.
 
 The closest alternatives to Slidebox are Unroller and Swipewipe, which also let you swipe through photos one at a time. Unroller suits you if you want storage back and like to work month by month. Swipewipe adds memories features such as On This Day. If you would rather have an app scan for clutter automatically, look at CleanMy®Phone. And if your main job is sorting photos into albums, Slidebox itself is still the best tool for it.
 
@@ -21,7 +21,7 @@ It depends on why you use Slidebox. Slidebox is built around albums: you swipe t
 | Video compressor | Not in its listing | Yes |
 | Requires | iOS 15 or later | iOS 17 or later |
 | US App Store rating | 4.8 from about 16,800 ratings | 4.7 from about 180 ratings |
-| Price | $4.99 a month or $49.99 a year, no free trial; lifetime unlock available | First 15 deletions free, then $39.99 a year, $6.99 a week or $59.99 once |
+| Price | $4.99 a month or $49.99 a year, no free trial; lifetime unlock available | First 15 deletions free, then $24.99 once, $19.99 a year or $3.99 a week |
 
 *Based on each app's US App Store listing, checked in November 2026.*
 
@@ -29,7 +29,7 @@ It depends on why you use Slidebox. Slidebox is built around albums: you swipe t
 
 Unroller shows one photo at a time and works through your library month by month, crossing off each month you finish. Instead of starting at the oldest photo, you can open a category such as Screenshots, Live Photos, photos that are not in any album, or Largest Files, which lists the files that take up the most space. The photos you swipe left wait in a review list, so nothing is deleted until you confirm.
 
-Swiping, sorting and your first 15 deletions are free. After that, Pro costs $39.99 a year, $6.99 a week or $59.99 once. Choose Unroller over Slidebox if your iPhone storage is full and filing photos into albums is not the point.
+Swiping, sorting and your first 15 deletions are free. After that, Pro costs $24.99 once, $19.99 a year or $3.99 a week. Choose Unroller over Slidebox if your iPhone storage is full and filing photos into albums is not the point.
 
 ![Unroller month list with finished months crossed out](https://unroller.app/unroller/assets/en-months.jpg)
 
